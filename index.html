@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AUREA CONCIERGE | Arquitetura 3D, Gestão & Serviços Prime — Eng° Produção Alan Gondim</title>
+  <title>AUREA CONCIERGE | Global 3D Architecture, Management & Prime Services — Eng° Produção Alan Gondim</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,21 +21,21 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (inclui suporte estendido Latino, Árabe, Chinês e Japonês) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     .font-serif-luxury { font-family: 'Playfair Display', Georgia, serif; }
-    .font-sans-clean { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-sans-clean { font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif; }
     .gold-gradient-text {
       background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8220 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .glass-panel {
-      background: rgba(20, 23, 29, 0.88);
+      background: rgba(20, 23, 29, 0.90);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
@@ -44,6 +44,9 @@
       filter: invert(0.85) sepia(0.4) saturate(3) hue-rotate(10deg);
       cursor: pointer;
     }
+    /* Custom scrollbar discreta para barra de idiomas */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-[#0B0D10] text-[#F5F3EF] antialiased">
@@ -51,13 +54,1239 @@
 
   <script type="text/babel">
     /**
-     * AUREA CONCIERGE | Arquitetura 3D, Gestão & Serviços Prime
+     * AUREA CONCIERGE | Global 3D Architecture, Management & Prime Services
      * Designed by Eng° Produção Alan Gondim
      */
     const { useState, useEffect, useMemo, useRef } = React;
 
     const OFFICIAL_WHATSAPP_NUMBER = '5581987091982';
     const OFFICIAL_WHATSAPP_DISPLAY = '+55 (81) 98709-1982';
+
+    // =========================================================================
+    // CONFIGURAÇÃO DE IDIOMAS GLOBAIS (i18n — 9 PRINCIPAIS IDIOMAS DO MUNDO)
+    // =========================================================================
+    const LANGUAGES = [
+      { id: 'pt-BR', flag: '🇧🇷', nationality: 'Brasil', label: 'Português', dir: 'ltr' },
+      { id: 'en-US', flag: '🇺🇸', nationality: 'USA / Global', label: 'English', dir: 'ltr' },
+      { id: 'es-ES', flag: '🇪🇸', nationality: 'España', label: 'Español', dir: 'ltr' },
+      { id: 'fr-FR', flag: '🇫🇷', nationality: 'France', label: 'Français', dir: 'ltr' },
+      { id: 'it-IT', flag: '🇮🇹', nationality: 'Italia', label: 'Italiano', dir: 'ltr' },
+      { id: 'de-DE', flag: '🇩🇪', nationality: 'Deutschland', label: 'Deutsch', dir: 'ltr' },
+      { id: 'zh-CN', flag: '🇨🇳', nationality: '中国', label: '中文', dir: 'ltr' },
+      { id: 'ja-JP', flag: '🇯🇵', nationality: '日本', label: '日本語', dir: 'ltr' },
+      { id: 'ar-AE', flag: '🇦🇪', nationality: 'الإمارات', label: 'العربية', dir: 'rtl' }
+    ];
+
+    const TRANSLATIONS = {
+      'pt-BR': {
+        brandSub: 'Arquitetura 3D & Gestão Residencial',
+        sim3dNav: 'Simulador 3D Raio-X',
+        portalBtn: 'Portal Prime',
+        workspaceBtn: 'Workspace + WhatsApp Hub',
+        workspaceBtnShort: 'Workspace',
+        heroBadge: 'Arquitetura 3D • Engenharia • Governança & Gestão Residencial',
+        heroTitle1: 'Projetamos, transformamos e cuidamos do seu lar',
+        heroTitleHighlight: 'pronto para viver.',
+        heroDesc: 'De projetos arquitetônicos com mapeamento 3D de instalações ocultas ao housekeeping pós-obra, paisagismo, pintura fina e estética de frota no condomínio. Agende uma visita técnica e receba uma proposta sob medida.',
+        ctaVisit: 'Agendar Visita & Orçamento',
+        cta3d: 'Explorar Maquete 3D Raio-X',
+        kpi1Title: 'BIM 3D',
+        kpi1Desc: 'Mapeamento de hidráulica, gás e elétrica antes de furar ou reformar',
+        kpi2Title: 'Sob Medida',
+        kpi2Desc: 'Visita diagnóstica com especialista titular e orçamento detalhado',
+        kpi3Title: '100% Seguro',
+        kpi3Desc: 'Envio prévio de RG/Placa da equipe para liberação em condomínios',
+        kpi4Title: 'Workspace',
+        kpi4Desc: 'Cronograma, plantas 3D e relatórios salvos no Google Drive VIP',
+        s3dBadge: 'Tecnologia BIM & Raio-X Predial Interativo',
+        s3dTitle1: 'Explore seu Imóvel em',
+        s3dTitle2: 'Dimensão 3D',
+        s3dDesc: 'Visualize ambientes, abra armários e ative a visão Raio-X de Hidráulica, Gás e Elétrica antes de qualquer reforma ou instalação — evitando perfurações acidentais.',
+        s3dCta: 'Solicitar Mapeamento 3D do Meu Imóvel',
+        s3dRoomsLabel: 'Ambientes:',
+        roomCozinha: 'Cozinha Gourmet',
+        roomLiving: 'Living & Varanda',
+        roomSuite: 'Suíte Master',
+        roomPlanta: 'Planta Aérea 3D',
+        layerHydraulics: 'Hidráulica & Gás',
+        layerElectrical: 'Rede Elétrica',
+        layerCabinetsOpen: 'Abrir Armários & Gavetas',
+        layerCabinetsClose: 'Fechar Armários',
+        layerWallsOn: 'Paredes Raio-X: ON',
+        layerWallsOff: 'Paredes Sólidas',
+        legendTitle: 'Legenda Técnica BIM',
+        legendWater: 'Água Fria (Coluna / Pia)',
+        legendDrain: 'Esgoto / Drenagem',
+        legendGas: 'Ramal de Gás → Cooktop',
+        legendElec: 'Eletrodutos & Quadro',
+        s3dHint: '🖱️ Arraste para girar em 360° • Use o scroll para Zoom',
+        s3dSafety: '✓ Segurança Zero Furo Acidental • Aurea Arquitetura & Engenharia',
+        catTag: 'Curadoria Arquitetônica & Operacional',
+        catTitle: 'Cinco Pilares do Cuidado Residencial',
+        catSub: 'Cada frente é conduzida por um especialista titular com vistoria técnica personalizada e proposta elaborada conforme a realidade do seu imóvel.',
+        selectedBadge: 'Selecionado',
+        projectsLabel: 'projetos',
+        exclusiveService: 'Atendimento Exclusivo',
+        diagnosticLabel: 'Visita diagnóstica & orçamento personalizado',
+        cardCta: 'Agendar Visita & Orçamento',
+        bookTag: 'Concierge Scheduling • Visita Técnica & Orçamento',
+        bookTitle: 'Agende sua Visita Técnica & Solicite Orçamento',
+        bookSub: 'Escolha a especialidade, o escopo desejado e a melhor data na janela de 60 dias do Google Calendar do especialista titular.',
+        step1Title: '1. Selecione o Escopo da Visita / Projeto',
+        step1Note: 'Orçamento sem compromisso',
+        step2Title: '2. Data & Horário da Visita Técnica (Janela 60 Dias)',
+        agendaOnline: 'online',
+        exactDate: 'Data exata:',
+        step3Title: '3. Dados do Titular & Liberação em Condomínio',
+        fieldName: 'Nome Completo do Titular *',
+        fieldNamePh: 'Ex: Dr. Roberto Andrade',
+        fieldPhone: 'Seu WhatsApp para Envio da Proposta *',
+        fieldCondo: 'Condomínio / Edifício / Torre e Unidade *',
+        fieldCondoPh: 'Ex: Condomínio Reserva do Paiva, Quadra C, Casa 08',
+        fieldScent: 'Assinatura Olfativa Final (Aromatização do Imóvel Pronto para Morar)',
+        submitBtn: 'Agendar Visita Técnica & Solicitar Orçamento',
+        sync1: 'Bloqueando horário no Google Calendar...',
+        sync2: 'Registrando Solicitação de Orçamento no Sheets...',
+        sync3: 'Conectando ao WhatsApp Concierge...',
+        leadSpecialist: 'Especialista Titular',
+        summarySpec: 'Especialidade:',
+        summaryScope: 'Escopo:',
+        summaryDate: 'Data da Visita:',
+        summaryMod: 'Modalidade:',
+        summaryModVal: 'Visita Técnica + Proposta Sob Medida',
+        protoTitle: 'Protocolo de Atendimento Prime',
+        protoSub: 'Como funciona após a solicitação da sua visita técnica:',
+        proto1: 'Google Calendar: Reserva o horário do especialista titular e envia o convite oficial.',
+        proto2: 'WhatsApp Portaria: Envia credenciais e documento do profissional 1h antes para liberação no condomínio.',
+        proto3: 'Diagnóstico & Orçamento: Levantamento técnico no local (com opção de Maquete 3D Raio-X) e envio da proposta detalhada.',
+        wsLive: 'Google Workspace & WhatsApp Conectados',
+        wsTitle: 'Centro de Comando Operacional',
+        wsSub: 'Gestão integrada de visitas técnicas, projetos 3D BIM, orçamentos sob medida e ordens de serviço sincronizadas com Google Workspace e WhatsApp.',
+        wsNewBtn: '+ Nova Visita / Orçamento',
+        wsFilterAll: 'Todas as Solicitações',
+        wsVisitAt: 'Visita em',
+        wsReleaseGate: 'Liberar Portaria',
+        wsSendWa: 'Enviar Proposta / WhatsApp',
+        modalTag: 'Visita Técnica Agendada • Protocolo',
+        modalTitle: 'Solicitação Registrada',
+        modalDesc: 'Sua solicitação de visita e orçamento foi registrada no Aurea Google Workspace. Envie agora o resumo diretamente para o WhatsApp para confirmação imediata.',
+        modalWaBtn: 'Concluir via WhatsApp',
+        modalWsBtn: 'Ver no Painel Workspace',
+        floatBadge: 'Orçamento & Visita VIP',
+        footerDesc: 'Arquitetura 3D BIM, Paisagismo, Frota em Condomínio, Pintura Fina & Housekeeping Pós-Obra.',
+        weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+        months: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+        statusAvail: 'Disponível',
+        statusConsult: 'Sob Consulta',
+        statusPrime: 'Plantão Prime',
+        statusSlots: '2 horários',
+        occupied: 'Ocupado'
+      },
+      'en-US': {
+        brandSub: '3D Architecture & Residential Management',
+        sim3dNav: '3D X-Ray Simulator',
+        portalBtn: 'Prime Portal',
+        workspaceBtn: 'Workspace + WhatsApp Hub',
+        workspaceBtnShort: 'Workspace',
+        heroBadge: '3D Architecture • Engineering • Residential Governance',
+        heroTitle1: 'We design, transform and care for your home',
+        heroTitleHighlight: 'ready to live in.',
+        heroDesc: 'From bespoke architectural projects with 3D mapping of hidden utilities to post-construction housekeeping, landscaping, odorless fine painting, and in-condo fleet detailing. Schedule a technical visit for a tailored proposal.',
+        ctaVisit: 'Schedule Visit & Quote',
+        cta3d: 'Explore 3D X-Ray Model',
+        kpi1Title: '3D BIM',
+        kpi1Desc: 'Plumbing, gas & electrical mapping before drilling or renovating',
+        kpi2Title: 'Tailor-Made',
+        kpi2Desc: 'Diagnostic visit with lead specialist & detailed proposal',
+        kpi3Title: '100% Secure',
+        kpi3Desc: 'Prior ID & vehicle plate clearance for gated communities',
+        kpi4Title: 'Workspace',
+        kpi4Desc: 'Schedules, 3D models & reports saved on VIP Google Drive',
+        s3dBadge: 'Interactive BIM & Building X-Ray Technology',
+        s3dTitle1: 'Explore your Property in',
+        s3dTitle2: '3D Dimension',
+        s3dDesc: 'Inspect rooms, open cabinetry, and activate X-Ray layers for Plumbing, Gas, and Electrical systems prior to any renovation or installation — preventing accidental pipe damage.',
+        s3dCta: 'Request 3D Mapping for My Property',
+        s3dRoomsLabel: 'Rooms:',
+        roomCozinha: 'Gourmet Kitchen',
+        roomLiving: 'Living & Balcony',
+        roomSuite: 'Master Suite',
+        roomPlanta: '3D Aerial Plan',
+        layerHydraulics: 'Plumbing & Gas',
+        layerElectrical: 'Electrical Grid',
+        layerCabinetsOpen: 'Open Cabinets & Drawers',
+        layerCabinetsClose: 'Close Cabinets',
+        layerWallsOn: 'X-Ray Walls: ON',
+        layerWallsOff: 'Solid Walls',
+        legendTitle: 'BIM Technical Legend',
+        legendWater: 'Cold Water (Riser / Sink)',
+        legendDrain: 'Drainage / Sewage',
+        legendGas: 'Gas Line → Cooktop',
+        legendElec: 'Conduits & Breaker Box',
+        s3dHint: '🖱️ Drag to rotate 360° • Scroll to Zoom',
+        s3dSafety: '✓ Zero Accidental Drilling • Aurea Architecture & Engineering',
+        catTag: 'Architectural & Operational Curation',
+        catTitle: 'Five Pillars of Residential Care',
+        catSub: 'Each vertical is led by a certified senior specialist with on-site diagnostic inspection and a customized quote tailored to your residence.',
+        selectedBadge: 'Selected',
+        projectsLabel: 'projects',
+        exclusiveService: 'Exclusive Service',
+        diagnosticLabel: 'Diagnostic visit & custom quote',
+        cardCta: 'Schedule Visit & Quote',
+        bookTag: 'Concierge Scheduling • Technical Visit & Quote',
+        bookTitle: 'Schedule Technical Visit & Request Quote',
+        bookSub: 'Select the specialty, desired scope, and preferred date across a 60-day Google Calendar window.',
+        step1Title: '1. Select Visit / Project Scope',
+        step1Note: 'No-obligation quote',
+        step2Title: '2. Technical Visit Date & Time (60-Day Window)',
+        agendaOnline: 'online',
+        exactDate: 'Exact date:',
+        step3Title: '3. Owner Details & Condo Gate Clearance',
+        fieldName: 'Full Name *',
+        fieldNamePh: 'e.g., Dr. Robert Anderson',
+        fieldPhone: 'Your WhatsApp for Proposal Delivery *',
+        fieldCondo: 'Condominium / Building / Tower & Unit *',
+        fieldCondoPh: 'e.g., Oceanfront Residences, Tower A, Penthouse 01',
+        fieldScent: 'Final Olfactory Signature (Turnkey Home Scenting)',
+        submitBtn: 'Schedule Technical Visit & Request Quote',
+        sync1: 'Reserving slot on Google Calendar...',
+        sync2: 'Logging Quote Request on Google Sheets...',
+        sync3: 'Connecting to WhatsApp Concierge...',
+        leadSpecialist: 'Lead Specialist',
+        summarySpec: 'Specialty:',
+        summaryScope: 'Scope:',
+        summaryDate: 'Visit Date:',
+        summaryMod: 'Modality:',
+        summaryModVal: 'Technical Visit + Custom Proposal',
+        protoTitle: 'Prime Service Protocol',
+        protoSub: 'What happens after you request your technical visit:',
+        proto1: 'Google Calendar: Books the lead specialist slot and sends an official calendar invite.',
+        proto2: 'Gatehouse WhatsApp: Sends team credentials & ID 1 hour prior for seamless condo access.',
+        proto3: 'Diagnosis & Quote: On-site technical assessment (with optional 3D X-Ray) and detailed proposal.',
+        wsLive: 'Google Workspace & WhatsApp Connected',
+        wsTitle: 'Operational Command Center',
+        wsSub: 'Integrated management of technical visits, 3D BIM projects, bespoke quotes, and work orders synced with Google Workspace & WhatsApp.',
+        wsNewBtn: '+ New Visit / Quote',
+        wsFilterAll: 'All Requests',
+        wsVisitAt: 'Visit on',
+        wsReleaseGate: 'Clear Gatehouse',
+        wsSendWa: 'Send Quote / WhatsApp',
+        modalTag: 'Technical Visit Scheduled • Protocol',
+        modalTitle: 'Request Registered',
+        modalDesc: 'Your visit and quote request has been logged in Aurea Google Workspace. Send the summary directly via WhatsApp for immediate confirmation.',
+        modalWaBtn: 'Complete via WhatsApp',
+        modalWsBtn: 'View in Workspace Hub',
+        floatBadge: 'VIP Quote & Visit',
+        footerDesc: '3D BIM Architecture, Landscaping, In-Condo Fleet Care, Odorless Fine Painting & Post-Construction Housekeeping.',
+        weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        statusAvail: 'Available',
+        statusConsult: 'On Request',
+        statusPrime: 'Prime Shift',
+        statusSlots: '2 slots',
+        occupied: 'Booked'
+      },
+      'es-ES': {
+        brandSub: 'Arquitectura 3D y Gestión Residencial',
+        sim3dNav: 'Simulador 3D Rayos-X',
+        portalBtn: 'Portal Prime',
+        workspaceBtn: 'Workspace + WhatsApp Hub',
+        workspaceBtnShort: 'Workspace',
+        heroBadge: 'Arquitectura 3D • Ingeniería • Gobernanza Residencial',
+        heroTitle1: 'Diseñamos, transformamos y cuidamos tu hogar',
+        heroTitleHighlight: 'listo para vivir.',
+        heroDesc: 'Desde proyectos arquitectónicos con mapeo 3D de instalaciones ocultas hasta limpieza post-obra, paisajismo, pintura sin olor y estética automotriz en condominio. Agenda una visita técnica a medida.',
+        ctaVisit: 'Agendar Visita y Presupuesto',
+        cta3d: 'Explorar Maqueta 3D Rayos-X',
+        kpi1Title: 'BIM 3D',
+        kpi1Desc: 'Mapeo de fontanería, gas y electricidad antes de perforar o reformar',
+        kpi2Title: 'A Medida',
+        kpi2Desc: 'Visita diagnóstica con especialista titular y presupuesto detallado',
+        kpi3Title: '100% Seguro',
+        kpi3Desc: 'Envío previo de identidad y matrícula del equipo para portería',
+        kpi4Title: 'Workspace',
+        kpi4Desc: 'Cronogramas, planos 3D e informes guardados en Google Drive VIP',
+        s3dBadge: 'Tecnología BIM y Rayos-X Predial Interactivo',
+        s3dTitle1: 'Explora tu Inmueble en',
+        s3dTitle2: 'Dimensión 3D',
+        s3dDesc: 'Visualiza espacios, abre armarios y activa la vista Rayos-X de Fontanería, Gas y Electricidad antes de cualquier reforma — evitando perforaciones accidentales.',
+        s3dCta: 'Solicitar Mapeo 3D de Mi Inmueble',
+        s3dRoomsLabel: 'Ambientes:',
+        roomCozinha: 'Cocina Gourmet',
+        roomLiving: 'Salón y Terraza',
+        roomSuite: 'Suite Principal',
+        roomPlanta: 'Planta Aérea 3D',
+        layerHydraulics: 'Fontanería y Gas',
+        layerElectrical: 'Red Eléctrica',
+        layerCabinetsOpen: 'Abrir Armarios y Cajones',
+        layerCabinetsClose: 'Cerrar Armarios',
+        layerWallsOn: 'Paredes Rayos-X: ON',
+        layerWallsOff: 'Paredes Sólidas',
+        legendTitle: 'Leyenda Técnica BIM',
+        legendWater: 'Agua Fría (Columna / Fregadero)',
+        legendDrain: 'Desagüe / Saneamiento',
+        legendGas: 'Tubería de Gas → Cocina',
+        legendElec: 'Conductos y Cuadro Eléctrico',
+        s3dHint: '🖱️ Arrastra para girar 360° • Usa la rueda para Zoom',
+        s3dSafety: '✓ Seguridad Cero Perforación Accidental • Aurea Arquitectura',
+        catTag: 'Curaduría Arquitectónica y Operativa',
+        catTitle: 'Cinco Pilares del Cuidado Residencial',
+        catSub: 'Cada área está liderada por un especialista titular con inspección técnica personalizada y propuesta adaptada a tu propiedad.',
+        selectedBadge: 'Seleccionado',
+        projectsLabel: 'proyectos',
+        exclusiveService: 'Atención Exclusiva',
+        diagnosticLabel: 'Visita diagnóstica y presupuesto a medida',
+        cardCta: 'Agendar Visita y Presupuesto',
+        bookTag: 'Concierge Scheduling • Visita Técnica y Presupuesto',
+        bookTitle: 'Agenda tu Visita Técnica y Solicita Presupuesto',
+        bookSub: 'Elige la especialidad, el alcance deseado y la mejor fecha en la ventana de 60 días de Google Calendar.',
+        step1Title: '1. Selecciona el Alcance de la Visita / Proyecto',
+        step1Note: 'Presupuesto sin compromiso',
+        step2Title: '2. Fecha y Hora de la Visita Técnica (Ventana 60 Días)',
+        agendaOnline: 'en línea',
+        exactDate: 'Fecha exacta:',
+        step3Title: '3. Datos del Titular y Autorización en Condominio',
+        fieldName: 'Nombre Completo del Titular *',
+        fieldNamePh: 'Ej: Dr. Roberto Andrade',
+        fieldPhone: 'Tu WhatsApp para Envío de Propuesta *',
+        fieldCondo: 'Condominio / Edificio / Torre y Unidad *',
+        fieldCondoPh: 'Ej: Residencial Reserva, Bloque C, Casa 08',
+        fieldScent: 'Firma Olfativa Final (Aromatización Listo para Vivir)',
+        submitBtn: 'Agendar Visita Técnica y Solicitar Presupuesto',
+        sync1: 'Reservando horario en Google Calendar...',
+        sync2: 'Registrando solicitud en Google Sheets...',
+        sync3: 'Conectando con WhatsApp Concierge...',
+        leadSpecialist: 'Especialista Titular',
+        summarySpec: 'Especialidad:',
+        summaryScope: 'Alcance:',
+        summaryDate: 'Fecha de Visita:',
+        summaryMod: 'Modalidad:',
+        summaryModVal: 'Visita Técnica + Propuesta a Medida',
+        protoTitle: 'Protocolo de Atención Prime',
+        protoSub: 'Cómo funciona tras solicitar tu visita técnica:',
+        proto1: 'Google Calendar: Reserva el horario del especialista y envía la invitación oficial.',
+        proto2: 'WhatsApp Portería: Envía credenciales del equipo 1h antes para el acceso.',
+        proto3: 'Diagnóstico y Presupuesto: Relevamiento técnico (con opción 3D Rayos-X) y propuesta detallada.',
+        wsLive: 'Google Workspace y WhatsApp Conectados',
+        wsTitle: 'Centro de Comando Operativo',
+        wsSub: 'Gestión integrada de visitas técnicas, proyectos 3D BIM y presupuestos sincronizados con Google Workspace y WhatsApp.',
+        wsNewBtn: '+ Nueva Visita / Presupuesto',
+        wsFilterAll: 'Todas las Solicitudes',
+        wsVisitAt: 'Visita el',
+        wsReleaseGate: 'Autorizar Portería',
+        wsSendWa: 'Enviar Propuesta / WhatsApp',
+        modalTag: 'Visita Técnica Agendada • Protocolo',
+        modalTitle: 'Solicitud Registrada',
+        modalDesc: 'Tu solicitud ha sido registrada en Aurea Google Workspace. Envía ahora el resumen por WhatsApp para confirmación inmediata.',
+        modalWaBtn: 'Concluir vía WhatsApp',
+        modalWsBtn: 'Ver en Panel Workspace',
+        floatBadge: 'Presupuesto y Visita VIP',
+        footerDesc: 'Arquitectura 3D BIM, Paisajismo, Flota en Condominio, Pintura Fina y Limpieza Post-Obra.',
+        weekdays: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+        months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        statusAvail: 'Disponible',
+        statusConsult: 'Bajo Consulta',
+        statusPrime: 'Guardia Prime',
+        statusSlots: '2 horarios',
+        occupied: 'Ocupado'
+      },
+      'fr-FR': {
+        brandSub: 'Architecture 3D & Gestion Résidentielle',
+        sim3dNav: 'Simulateur 3D Rayons-X',
+        portalBtn: 'Portail Prime',
+        workspaceBtn: 'Workspace + WhatsApp Hub',
+        workspaceBtnShort: 'Workspace',
+        heroBadge: 'Architecture 3D • Ingénierie • Gouvernance Résidentielle',
+        heroTitle1: 'Nous concevons, transformons et prenons soin de votre demeure',
+        heroTitleHighlight: 'prête à vivre.',
+        heroDesc: 'Des projets architecturaux avec cartographie 3D des réseaux cachés au nettoyage après-travaux, paysagisme, peinture sans odeur et esthétique automobile en résidence. Planifiez une visite technique sur mesure.',
+        ctaVisit: 'Planifier Visite & Devis',
+        cta3d: 'Explorer la Maquette 3D',
+        kpi1Title: 'BIM 3D',
+        kpi1Desc: 'Cartographie eau, gaz et électricité avant tout perçage ou rénovation',
+        kpi2Title: 'Sur Mesure',
+        kpi2Desc: 'Visite diagnostique avec spécialiste dédié et devis détaillé',
+        kpi3Title: '100% Sécurisé',
+        kpi3Desc: 'Envoi préalable des identités et plaques au poste de garde',
+        kpi4Title: 'Workspace',
+        kpi4Desc: 'Plannings, plans 3D et rapports sur Google Drive VIP',
+        s3dBadge: 'Technologie BIM & Rayons-X Interactif',
+        s3dTitle1: 'Explorez votre Propriété en',
+        s3dTitle2: 'Dimension 3D',
+        s3dDesc: 'Visualisez les pièces, ouvrez les placards et activez la vue Rayons-X Plomberie, Gaz et Électricité avant toute intervention.',
+        s3dCta: 'Demander la Cartographie 3D',
+        s3dRoomsLabel: 'Espaces :',
+        roomCozinha: 'Cuisine Gourmet',
+        roomLiving: 'Séjour & Terrasse',
+        roomSuite: 'Suite Parentale',
+        roomPlanta: 'Plan Aérien 3D',
+        layerHydraulics: 'Plomberie & Gaz',
+        layerElectrical: 'Réseau Électrique',
+        layerCabinetsOpen: 'Ouvrir Placards & Tiroirs',
+        layerCabinetsClose: 'Fermer Placards',
+        layerWallsOn: 'Murs Rayons-X : ON',
+        layerWallsOff: 'Murs Pleins',
+        legendTitle: 'Légende Technique BIM',
+        legendWater: 'Eau Froide (Colonne / Évier)',
+        legendDrain: 'Évacuation / Drainage',
+        legendGas: 'Conduite de Gaz → Cuisson',
+        legendElec: 'Gaines & Tableau Électrique',
+        s3dHint: '🖱️ Faites glisser pour pivoter à 360° • Molette pour Zoomer',
+        s3dSafety: '✓ Zéro Perçage Accidentel • Aurea Architecture & Ingénierie',
+        catTag: 'Curation Architecturale & Opérationnelle',
+        catTitle: 'Cinq Piliers du Soin Résidentiel',
+        catSub: 'Chaque domaine est dirigé par un spécialiste certifié avec diagnostic sur place et proposition personnalisée.',
+        selectedBadge: 'Sélectionné',
+        projectsLabel: 'projets',
+        exclusiveService: 'Service Exclusif',
+        diagnosticLabel: 'Visite diagnostique & devis personnalisé',
+        cardCta: 'Planifier Visite & Devis',
+        bookTag: 'Concierge Scheduling • Visite Technique & Devis',
+        bookTitle: 'Planifiez votre Visite Technique & Demandez un Devis',
+        bookSub: 'Choisissez la spécialité, la prestation et la date sur une fenêtre de 60 jours Google Calendar.',
+        step1Title: '1. Sélectionnez le Périmètre de la Visite / Projet',
+        step1Note: 'Devis sans engagement',
+        step2Title: '2. Date & Heure de Visite Technique (60 Jours)',
+        agendaOnline: 'en ligne',
+        exactDate: 'Date exacte :',
+        step3Title: '3. Coordonnées & Accès Résidence',
+        fieldName: 'Nom Complet du Titulaire *',
+        fieldNamePh: 'Ex : Dr. Laurent Moreau',
+        fieldPhone: 'Votre WhatsApp pour Réception du Devis *',
+        fieldCondo: 'Résidence / Immeuble / Bâtiment & Lot *',
+        fieldCondoPh: 'Ex : Résidence du Parc, Villa 08',
+        fieldScent: 'Signature Olfactive Finale (Maison Prête à Vivre)',
+        submitBtn: 'Confirmer la Visite & Demander un Devis',
+        sync1: 'Réservation sur Google Calendar...',
+        sync2: 'Enregistrement sur Google Sheets...',
+        sync3: 'Connexion à WhatsApp Concierge...',
+        leadSpecialist: 'Spécialiste Titulaire',
+        summarySpec: 'Spécialité :',
+        summaryScope: 'Périmètre :',
+        summaryDate: 'Date de Visite :',
+        summaryMod: 'Modalité :',
+        summaryModVal: 'Visite Technique + Devis Sur Mesure',
+        protoTitle: 'Protocole de Service Prime',
+        protoSub: 'Déroulement après votre demande de visite :',
+        proto1: 'Google Calendar : Réserve le créneau du spécialiste et envoie l’invitation officielle.',
+        proto2: 'WhatsApp Sécurité : Envoie les accréditations 1h avant pour l’accès résidence.',
+        proto3: 'Diagnostic & Devis : Relevé technique sur place (option 3D Rayons-X) et offre détaillée.',
+        wsLive: 'Google Workspace & WhatsApp Connectés',
+        wsTitle: 'Centre de Commandement Opérationnel',
+        wsSub: 'Gestion intégrée des visites techniques, projets 3D BIM et devis synchronisés avec Google Workspace.',
+        wsNewBtn: '+ Nouvelle Visite / Devis',
+        wsFilterAll: 'Toutes les Demandes',
+        wsVisitAt: 'Visite le',
+        wsReleaseGate: 'Autoriser Accès',
+        wsSendWa: 'Envoyer Devis / WhatsApp',
+        modalTag: 'Visite Technique Planifiée • Protocole',
+        modalTitle: 'Demande Enregistrée',
+        modalDesc: 'Votre demande a été enregistrée dans Aurea Google Workspace. Transmettez le récapitulatif sur WhatsApp pour confirmation immédiate.',
+        modalWaBtn: 'Conclure via WhatsApp',
+        modalWsBtn: 'Voir dans Workspace',
+        floatBadge: 'Devis & Visite VIP',
+        footerDesc: 'Architecture 3D BIM, Paysagisme, Flotte Automobile, Peinture Fine & Nettoyage Après-Travaux.',
+        weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+        months: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
+        statusAvail: 'Disponible',
+        statusConsult: 'Sur Demande',
+        statusPrime: 'Garde Prime',
+        statusSlots: '2 créneaux',
+        occupied: 'Réservé'
+      },
+      'it-IT': {
+        brandSub: 'Architettura 3D & Gestione Residenziale',
+        sim3dNav: 'Simulatore 3D Raggi-X',
+        portalBtn: 'Portale Prime',
+        workspaceBtn: 'Workspace + WhatsApp Hub',
+        workspaceBtnShort: 'Workspace',
+        heroBadge: 'Architettura 3D • Ingegneria • Governance Residenziale',
+        heroTitle1: 'Progettiamo, trasformiamo e curiamo la tua casa',
+        heroTitleHighlight: 'pronta da vivere.',
+        heroDesc: 'Dai progetti architettonici con mappatura 3D degli impianti nascosti alle pulizie post-ristrutturazione, paesaggistica, pittura inodore e cura auto in condominio. Prenota una visita tecnica su misura.',
+        ctaVisit: 'Prenota Visita e Preventivo',
+        cta3d: 'Esplora Modello 3D Raggi-X',
+        kpi1Title: 'BIM 3D',
+        kpi1Desc: 'Mappatura idraulica, gas ed elettrica prima di forare o ristrutturare',
+        kpi2Title: 'Su Misura',
+        kpi2Desc: 'Sopralluogo diagnostico con specialista e preventivo dettagliato',
+        kpi3Title: '100% Sicuro',
+        kpi3Desc: 'Invio preventivo di documenti e targhe alla portineria',
+        kpi4Title: 'Workspace',
+        kpi4Desc: 'Cronoprogrammi, piani 3D e report su Google Drive VIP',
+        s3dBadge: 'Tecnologia BIM & Raggi-X Edile Interattivo',
+        s3dTitle1: 'Esplora il tuo Immobile in',
+        s3dTitle2: 'Dimensione 3D',
+        s3dDesc: 'Visualizza gli ambienti, apri i pensili e attiva la vista Raggi-X di Idraulica, Gas ed Elettricità prima di qualsiasi intervento.',
+        s3dCta: 'Richiedi Mappatura 3D del Mio Immobile',
+        s3dRoomsLabel: 'Ambienti:',
+        roomCozinha: 'Cucina Gourmet',
+        roomLiving: 'Living & Terrazza',
+        roomSuite: 'Suite Padronale',
+        roomPlanta: 'Pianta Aerea 3D',
+        layerHydraulics: 'Idraulica & Gas',
+        layerElectrical: 'Rete Elettrica',
+        layerCabinetsOpen: 'Apri Pensili e Cassetti',
+        layerCabinetsClose: 'Chiudi Pensili',
+        layerWallsOn: 'Pareti Raggi-X: ON',
+        layerWallsOff: 'Pareti Solide',
+        legendTitle: 'Legenda Tecnica BIM',
+        legendWater: 'Acqua Fredda (Colonna / Lavello)',
+        legendDrain: 'Scarico / Drenaggio',
+        legendGas: 'Tubazione Gas → Piano Cottura',
+        legendElec: 'Canalina & Quadro Elettrico',
+        s3dHint: '🖱️ Trascina per ruotare a 360° • Scorri per Zoom',
+        s3dSafety: '✓ Zero Forature Accidentali • Aurea Architettura & Ingegneria',
+        catTag: 'Curatela Architettonica & Operativa',
+        catTitle: 'Cinque Pilastri della Cura Residenziale',
+        catSub: 'Ogni area è guidata da uno specialista certificato con sopralluogo tecnico e preventivo personalizzato.',
+        selectedBadge: 'Selezionato',
+        projectsLabel: 'progetti',
+        exclusiveService: 'Servizio Esclusivo',
+        diagnosticLabel: 'Visita diagnostica e preventivo su misura',
+        cardCta: 'Prenota Visita e Preventivo',
+        bookTag: 'Concierge Scheduling • Visita Tecnica e Preventivo',
+        bookTitle: 'Prenota Visita Tecnica e Richiedi Preventivo',
+        bookSub: 'Scegli la specialità, lo scopo e la data preferita nella finestra di 60 giorni su Google Calendar.',
+        step1Title: '1. Seleziona lo Scopo della Visita / Progetto',
+        step1Note: 'Preventivo senza impegno',
+        step2Title: '2. Data e Orario Sopralluogo (Finestra 60 Giorni)',
+        agendaOnline: 'online',
+        exactDate: 'Data esatta:',
+        step3Title: '3. Dati del Titolare e Accesso Condominio',
+        fieldName: 'Nome Completo del Titolare *',
+        fieldNamePh: 'Es: Dott. Marco Visconti',
+        fieldPhone: 'Il tuo WhatsApp per Invio Preventivo *',
+        fieldCondo: 'Condominio / Palazzo / Scala e Interno *',
+        fieldCondoPh: 'Es: Residenze Parco, Villa 08',
+        fieldScent: 'Firma Olfattiva Finale (Casa Pronta da Vivere)',
+        submitBtn: 'Prenota Sopralluogo e Richiedi Preventivo',
+        sync1: 'Prenotazione su Google Calendar...',
+        sync2: 'Registrazione su Google Sheets...',
+        sync3: 'Connessione a WhatsApp Concierge...',
+        leadSpecialist: 'Specialista Titolare',
+        summarySpec: 'Specialità:',
+        summaryScope: 'Scopo:',
+        summaryDate: 'Data Visita:',
+        summaryMod: 'Modalità:',
+        summaryModVal: 'Sopralluogo + Preventivo Su Misura',
+        protoTitle: 'Protocollo Servizio Prime',
+        protoSub: 'Come funziona dopo la richiesta di sopralluogo:',
+        proto1: 'Google Calendar: Blocca l’orario dello specialista e invia l’invito ufficiale.',
+        proto2: 'WhatsApp Portineria: Invia credenziali del team 1 ora prima per l’accesso.',
+        proto3: 'Diagnosi & Preventivo: Rilievo tecnico (con opzione 3D Raggi-X) e proposta dettagliata.',
+        wsLive: 'Google Workspace & WhatsApp Connessi',
+        wsTitle: 'Centro di Comando Operativo',
+        wsSub: 'Gestione integrata di sopralluoghi, progetti 3D BIM e preventivi sincronizzati con Google Workspace.',
+        wsNewBtn: '+ Nuova Visita / Preventivo',
+        wsFilterAll: 'Tutte le Richieste',
+        wsVisitAt: 'Visita il',
+        wsReleaseGate: 'Autorizza Portineria',
+        wsSendWa: 'Invia Preventivo / WhatsApp',
+        modalTag: 'Sopralluogo Prenotato • Protocollo',
+        modalTitle: 'Richiesta Registrata',
+        modalDesc: 'La tua richiesta è stata registrata su Aurea Google Workspace. Invia ora il riepilogo su WhatsApp per conferma immediata.',
+        modalWaBtn: 'Concludi via WhatsApp',
+        modalWsBtn: 'Vedi nel Pannello Workspace',
+        floatBadge: 'Preventivo & Visita VIP',
+        footerDesc: 'Architettura 3D BIM, Paesaggistica, Cura Auto in Condominio, Pittura Fine & Pulizie Post-Cantiere.',
+        weekdays: ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'],
+        months: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+        statusAvail: 'Disponibile',
+        statusConsult: 'Su Richiesta',
+        statusPrime: 'Turno Prime',
+        statusSlots: '2 orari',
+        occupied: 'Occupato'
+      },
+      'de-DE': {
+        brandSub: '3D-Architektur & Residenz-Management',
+        sim3dNav: '3D-Röntgen-Simulator',
+        portalBtn: 'Prime-Portal',
+        workspaceBtn: 'Workspace + WhatsApp Hub',
+        workspaceBtnShort: 'Workspace',
+        heroBadge: '3D-Architektur • Ingenieurwesen • Residenz-Governance',
+        heroTitle1: 'Wir planen, gestalten und pflegen Ihr Zuhause',
+        heroTitleHighlight: 'bezugsfertig.',
+        heroDesc: 'Von Architekturprojekten mit 3D-Kartierung verdeckter Leitungen bis hin zu Bauendreinigung, Landschaftspflege, geruchloser Feinmalerei und Fahrzeugpflege vor Ort. Vereinbaren Sie einen Vor-Ort-Termin.',
+        ctaVisit: 'Termin & Angebot anfordern',
+        cta3d: '3D-Röntgenmodell erkunden',
+        kpi1Title: '3D-BIM',
+        kpi1Desc: 'Wasser-, Gas- & Stromkartierung vor jedem Bohren oder Umbau',
+        kpi2Title: 'Maßgeschneidert',
+        kpi2Desc: 'Diagnosetermin mit leitendem Spezialisten & Detailangebot',
+        kpi3Title: '100% Sicher',
+        kpi3Desc: 'Vorab-Übermittlung von Ausweis & Kennzeichen an die Pforte',
+        kpi4Title: 'Workspace',
+        kpi4Desc: 'Zeitpläne, 3D-Pläne & Berichte auf VIP Google Drive',
+        s3dBadge: 'Interaktive BIM- & Gebäude-Röntgentechnologie',
+        s3dTitle1: 'Erkunden Sie Ihre Immobilie in',
+        s3dTitle2: '3D-Dimension',
+        s3dDesc: 'Betrachten Sie Räume, öffnen Sie Schränke und aktivieren Sie die Röntgenansicht für Wasser, Gas und Elektrik vor jedem Umbau.',
+        s3dCta: '3D-Kartierung für meine Immobilie anfragen',
+        s3dRoomsLabel: 'Räume:',
+        roomCozinha: 'Gourmetküche',
+        roomLiving: 'Wohnbereich & Balkon',
+        roomSuite: 'Master-Suite',
+        roomPlanta: '3D-Grundriss',
+        layerHydraulics: 'Wasser & Gas',
+        layerElectrical: 'Stromnetz',
+        layerCabinetsOpen: 'Schränke & Schubladen öffnen',
+        layerCabinetsClose: 'Schränke schließen',
+        layerWallsOn: 'Röntgenwände: AN',
+        layerWallsOff: 'Massive Wände',
+        legendTitle: 'Technische BIM-Legende',
+        legendWater: 'Kaltwasser (Steigleitung / Spüle)',
+        legendDrain: 'Abwasser / Entwässerung',
+        legendGas: 'Gasleitung → Kochfeld',
+        legendElec: 'Leerrohre & Sicherungskasten',
+        s3dHint: '🖱️ Ziehen für 360°-Drehung • Scrollen zum Zoomen',
+        s3dSafety: '✓ Null Fehlbohrungen • Aurea Architektur & Ingenieurwesen',
+        catTag: 'Architektonische & Operative Kuration',
+        catTitle: 'Fünf Säulen der Residenzpflege',
+        catSub: 'Jeder Bereich wird von einem zertifizierten Spezialisten mit individueller Vor-Ort-Analyse betreut.',
+        selectedBadge: 'Ausgewählt',
+        projectsLabel: 'Projekte',
+        exclusiveService: 'Exklusiv-Service',
+        diagnosticLabel: 'Diagnosetermin & individuelles Angebot',
+        cardCta: 'Termin & Angebot anfordern',
+        bookTag: 'Concierge Scheduling • Vor-Ort-Termin & Angebot',
+        bookTitle: 'Vor-Ort-Termin buchen & Angebot anfordern',
+        bookSub: 'Wählen Sie Fachbereich, Leistungsumfang und Wunschdatum im 60-Tage-Kalender.',
+        step1Title: '1. Besuchs- / Projektumfang wählen',
+        step1Note: 'Unverbindliches Angebot',
+        step2Title: '2. Datum & Uhrzeit des Termins (60-Tage-Fenster)',
+        agendaOnline: 'online',
+        exactDate: 'Genaues Datum:',
+        step3Title: '3. Kontaktdaten & Pfortenfreigabe',
+        fieldName: 'Vollständiger Name *',
+        fieldNamePh: 'z. B. Dr. Thomas Weber',
+        fieldPhone: 'Ihre WhatsApp-Nummer für das Angebot *',
+        fieldCondo: 'Wohnanlage / Gebäude / Einheit *',
+        fieldCondoPh: 'z. B. Residenz am Park, Villa 08',
+        fieldScent: 'Duftsignatur (Bezugsfertige Raumbeduftung)',
+        submitBtn: 'Termin buchen & Angebot anfordern',
+        sync1: 'Termin wird im Google Calendar reserviert...',
+        sync2: 'Anfrage wird in Google Sheets erfasst...',
+        sync3: 'Verbindung zu WhatsApp Concierge...',
+        leadSpecialist: 'Leitender Spezialist',
+        summarySpec: 'Fachbereich:',
+        summaryScope: 'Umfang:',
+        summaryDate: 'Besuchsdatum:',
+        summaryMod: 'Modalität:',
+        summaryModVal: 'Vor-Ort-Termin + Maßgeschneidertes Angebot',
+        protoTitle: 'Prime-Service-Protokoll',
+        protoSub: 'Ablauf nach Ihrer Terminanfrage:',
+        proto1: 'Google Calendar: Reserviert den Termin und sendet eine offizielle Einladung.',
+        proto2: 'Pforten-WhatsApp: Sendet Ausweisdaten des Teams 1 Stunde vorab.',
+        proto3: 'Diagnose & Angebot: Technische Aufnahme (optional 3D-Röntgen) und Detailangebot.',
+        wsLive: 'Google Workspace & WhatsApp Verbunden',
+        wsTitle: 'Operatives Kommandozentrum',
+        wsSub: 'Integrierte Steuerung von Vor-Ort-Terminen, 3D-BIM-Projekten und Angeboten.',
+        wsNewBtn: '+ Neuer Termin / Angebot',
+        wsFilterAll: 'Alle Anfragen',
+        wsVisitAt: 'Termin am',
+        wsReleaseGate: 'Pforte freigeben',
+        wsSendWa: 'Angebot / WhatsApp senden',
+        modalTag: 'Termin gebucht • Protokoll',
+        modalTitle: 'Anfrage registriert',
+        modalDesc: 'Ihre Anfrage wurde im Aurea Google Workspace gespeichert. Senden Sie die Zusammenfassung jetzt per WhatsApp zur sofortigen Bestätigung.',
+        modalWaBtn: 'Per WhatsApp abschließen',
+        modalWsBtn: 'Im Workspace anzeigen',
+        floatBadge: 'VIP-Angebot & Termin',
+        footerDesc: '3D-BIM-Architektur, Landschaftsbau, Fuhrparkpflege, Feinmalerei & Bauendreinigung.',
+        weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+        months: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        statusAvail: 'Verfügbar',
+        statusConsult: 'Auf Anfrage',
+        statusPrime: 'Prime-Dienst',
+        statusSlots: '2 Termine',
+        occupied: 'Belegt'
+      },
+      'zh-CN': {
+        brandSub: '3D建筑设计与豪宅管家服务',
+        sim3dNav: '3D X射线模拟器',
+        portalBtn: '尊享门户',
+        workspaceBtn: 'Workspace + WhatsApp 中心',
+        workspaceBtnShort: '控制中心',
+        heroBadge: '3D建筑 • 精密工程 • 豪宅综合管理',
+        heroTitle1: '为您设计、焕新并守护理想居所',
+        heroTitleHighlight: '即刻拎包入住。',
+        heroDesc: '从隐蔽管线3D数字孪生建筑设计，到竣工精细保洁、园林养护、无味艺术涂装及地库豪车护理。预约专家上门评估，获取定制方案。',
+        ctaVisit: '预约上门评估与报价',
+        cta3d: '体验 3D X射线数字模型',
+        kpi1Title: 'BIM 3D',
+        kpi1Desc: '钻孔或翻新前精确定位水路、燃气与电路管线',
+        kpi2Title: '专属定制',
+        kpi2Desc: '首席专家亲临诊断并提供详尽定制方案',
+        kpi3Title: '100% 安全',
+        kpi3Desc: '提前向物业门岗报备团队证件与车牌信息',
+        kpi4Title: '云端协同',
+        kpi4Desc: '工程进度、3D模型与验收报告同步至 VIP 云盘',
+        s3dBadge: '交互式 BIM 与建筑管线 X射线技术',
+        s3dTitle1: '以全新视角探索您的房产',
+        s3dTitle2: '3D 立体透视',
+        s3dDesc: '360°旋转查看空间、开启橱柜，并在装修前激活水路、燃气与电路 X射线图层，彻底杜绝意外钻损管线。',
+        s3dCta: '申请我的房产 3D 管线测绘',
+        s3dRoomsLabel: '空间区域：',
+        roomCozinha: '美食厨房',
+        roomLiving: '客厅与露台',
+        roomSuite: '主卧套房',
+        roomPlanta: '3D 俯视平面',
+        layerHydraulics: '水路与燃气',
+        layerElectrical: '强弱电管线',
+        layerCabinetsOpen: '打开橱柜与抽屉',
+        layerCabinetsClose: '关闭橱柜',
+        layerWallsOn: '墙体透视：开启',
+        layerWallsOff: '实体墙面',
+        legendTitle: 'BIM 技术图例',
+        legendWater: '冷水管线（立管 / 水槽）',
+        legendDrain: '排水 / 排污管道',
+        legendGas: '燃气管线 → 灶具',
+        legendElec: '电线套管与配电箱',
+        s3dHint: '🖱️ 拖动鼠标 360° 旋转 • 滚动缩放视角',
+        s3dSafety: '✓ 零意外钻孔风险 • Aurea 建筑与工程',
+        catTag: '建筑美学与精细化运营',
+        catTitle: '五大豪宅养护核心板块',
+        catSub: '每项服务均由认证首席专家领衔，提供一对一现场勘察与量身定制报价。',
+        selectedBadge: '已选择',
+        projectsLabel: '个项目',
+        exclusiveService: '尊享定制服务',
+        diagnosticLabel: '现场勘察与定制化方案报价',
+        cardCta: '预约上门评估与报价',
+        bookTag: 'Concierge Scheduling • 专家上门与定制报价',
+        bookTitle: '预约技术上门评估并获取报价',
+        bookSub: '选择专业领域、服务范围，并在未来60天 Google 日历窗口中锁定时间。',
+        step1Title: '1. 选择上门评估 / 项目范围',
+        step1Note: '免费初步评估报价',
+        step2Title: '2. 预约日期与时段（60天日历窗口）',
+        agendaOnline: '在线预约',
+        exactDate: '指定日期：',
+        step3Title: '3. 业主信息与物业门岗报备',
+        fieldName: '业主全名 *',
+        fieldNamePh: '例如：陈先生 / Dr. Chen',
+        fieldPhone: '接收方案的 WhatsApp 号码 *',
+        fieldCondo: '别墅区 / 公寓大楼 / 楼栋与房号 *',
+        fieldCondoPh: '例如：海景一号公馆 A栋 顶层复式',
+        fieldScent: '竣工专属空间香氛定制（拎包入住体验）',
+        submitBtn: '确认预约上门评估与报价',
+        sync1: '正在锁定 Google 日历时段...',
+        sync2: '正在同步至 Google Sheets 管理系统...',
+        sync3: '正在连接 WhatsApp 礼宾专线...',
+        leadSpecialist: '首席负责专家',
+        summarySpec: '专业板块：',
+        summaryScope: '服务范围：',
+        summaryDate: '预约时间：',
+        summaryMod: '服务模式：',
+        summaryModVal: '专家上门勘察 + 定制化报价',
+        protoTitle: 'Prime 尊享服务流程',
+        protoSub: '提交上门评估预约后的标准流程：',
+        proto1: 'Google 日历：锁定首席专家日程并发送正式邀请函。',
+        proto2: '物业报备：提前1小时通过 WhatsApp 发送团队证件与车牌。',
+        proto3: '现场诊断与报价：实地勘测（可选 3D X射线建模）并出具详尽方案。',
+        wsLive: 'Google Workspace 与 WhatsApp 已连接',
+        wsTitle: '运营指挥中心',
+        wsSub: '统筹管理专家上门、3D BIM 建模项目及定制报价单。',
+        wsNewBtn: '+ 新增预约 / 报价',
+        wsFilterAll: '全部预约请求',
+        wsVisitAt: '预约时间',
+        wsReleaseGate: '通知门岗放行',
+        wsSendWa: '发送报价 / WhatsApp',
+        modalTag: '技术上门已预约 • 编号',
+        modalTitle: '预约请求已登记',
+        modalDesc: '您的评估与报价请求已同步至 Aurea Google Workspace。点击下方按钮立即通过 WhatsApp 确认。',
+        modalWaBtn: '通过 WhatsApp 完成确认',
+        modalWsBtn: '在控制中心查看',
+        floatBadge: 'VIP 预约与报价',
+        footerDesc: '3D BIM 建筑设计、高端园林、地库车队护理、无味艺术涂装与竣工精保洁。',
+        weekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+        months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        statusAvail: '可预约',
+        statusConsult: '需咨询',
+        statusPrime: '尊享专班',
+        statusSlots: '余2时段',
+        occupied: '已满'
+      },
+      'ja-JP': {
+        brandSub: '3D建築設計・レジデンス管理',
+        sim3dNav: '3D X線シミュレーター',
+        portalBtn: 'プライムポータル',
+        workspaceBtn: 'Workspace + WhatsApp ハブ',
+        workspaceBtnShort: '管理ハブ',
+        heroBadge: '3D建築 • エンジニアリング • レジデンス統括管理',
+        heroTitle1: '理想の住まいを設計し、磨き上げ、',
+        heroTitleHighlight: 'そのまま暮らせる状態へ。',
+        heroDesc: '隠蔽配管の3Dデジタルツイン設計から、竣工後ハウスキーピング、造園、無臭ファイン塗装、マンション内愛車ケアまで。現地調査をご予約いただき、オーダーメイドのお見積りをご提案します。',
+        ctaVisit: '現地調査・お見積り予約',
+        cta3d: '3D X線モデルを体験する',
+        kpi1Title: 'BIM 3D',
+        kpi1Desc: '穴あけやリフォーム前に給排水・ガス・電気配管を可視化',
+        kpi2Title: 'オーダーメイド',
+        kpi2Desc: '専任スペシャリストによる現地診断と詳細なお見積り',
+        kpi3Title: '100% 安全管理',
+        kpi3Desc: '管理室・ゲートへのスタッフ身分証・車両番号の事前申請',
+        kpi4Title: 'Workspace連携',
+        kpi4Desc: '工程表・3D図面・完了報告書をVIP Googleドライブに保存',
+        s3dBadge: 'インタラクティブ BIM & 建物X線テクノロジー',
+        s3dTitle1: 'お住まいを立体的に探索する',
+        s3dTitle2: '3D ディメンション',
+        s3dDesc: '360°回転や収納の開閉に加え、給排水・ガス・電気配線のX線レイヤーを表示。リフォーム時の配管破損リスクをゼロにします。',
+        s3dCta: '自宅の3D配管マッピングを依頼する',
+        s3dRoomsLabel: 'エリア：',
+        roomCozinha: 'グルメキッチン',
+        roomLiving: 'リビング＆バルコニー',
+        roomSuite: 'マスタースイート',
+        roomPlanta: '3D 俯瞰プラン',
+        layerHydraulics: '給排水・ガス配管',
+        layerElectrical: '電気配線・分電盤',
+        layerCabinetsOpen: '収納扉・引き出しを開ける',
+        layerCabinetsClose: '収納扉を閉じる',
+        layerWallsOn: '壁面X線透過：ON',
+        layerWallsOff: '通常壁面表示',
+        legendTitle: 'BIM 技術凡例',
+        legendWater: '給水管（立管・シンク）',
+        legendDrain: '排水・ドレン管',
+        legendGas: 'ガス配管 → コンロ',
+        legendElec: '電線管・分電盤',
+        s3dHint: '🖱️ ドラッグで360°回転 • スクロールでズーム',
+        s3dSafety: '✓ 誤穿孔ゼロの安全性 • Aurea 建築＆エンジニアリング',
+        catTag: '建築美学とオペレーションの融合',
+        catTitle: 'レジデンスケアの5つの柱',
+        catSub: '各分野の認定チーフスペシャリストが現地診断を行い、物件特性に合わせた最適なご提案を作成します。',
+        selectedBadge: '選択中',
+        projectsLabel: '件の実績',
+        exclusiveService: 'エクスクルーシブ対応',
+        diagnosticLabel: '現地診断・オーダーメイドお見積り',
+        cardCta: '現地調査・お見積り予約',
+        bookTag: 'Concierge Scheduling • 現地調査・お見積り',
+        bookTitle: '現地技術調査のご予約・お見積り依頼',
+        bookSub: 'ご希望の分野と内容を選び、Googleカレンダーの60日間枠からご都合の良い日時をご指定ください。',
+        step1Title: '1. 調査・プロジェクト内容を選択',
+        step1Note: 'お見積り無料',
+        step2Title: '2. 現地調査の日時選択（60日間カレンダー）',
+        agendaOnline: '予約受付中',
+        exactDate: '日付指定：',
+        step3Title: '3. オーナー様情報・マンション入館申請',
+        fieldName: 'お名前（フルネーム）*',
+        fieldNamePh: '例：佐藤 健一',
+        fieldPhone: '提案書送付用 WhatsApp 番号 *',
+        fieldCondo: 'レジデンス名・棟・号室 *',
+        fieldCondoPh: '例：パークレジデンス A棟 ペントハウス',
+        fieldScent: '仕上げの空間フレグランス（入居直前アロマ演出）',
+        submitBtn: '現地調査を予約してお見積りを依頼',
+        sync1: 'Googleカレンダーに仮予約中...',
+        sync2: 'Googleスプレッドシートへ記録中...',
+        sync3: 'WhatsAppコンシェルジュへ接続中...',
+        leadSpecialist: '担当チーフスペシャリスト',
+        summarySpec: '専門分野：',
+        summaryScope: '依頼内容：',
+        summaryDate: '訪問希望日時：',
+        summaryMod: '対応形式：',
+        summaryModVal: '現地技術調査 ＋ 個別お見積り',
+        protoTitle: 'プライムサービスの流れ',
+        protoSub: '現地調査ご予約後のステップ：',
+        proto1: 'Googleカレンダー：担当専門家のスケジュールを確保し招待状を送付。',
+        proto2: '管理室連携：訪問1時間前にスタッフ証と車両情報をWhatsAppで共有。',
+        proto3: '現地診断・ご提案：精密調査（3D X線オプション可）後に詳細見積書を提出。',
+        wsLive: 'Google Workspace & WhatsApp 連携中',
+        wsTitle: 'オペレーション司令センター',
+        wsSub: '現地調査、3D BIM案件、個別見積りをGoogle Workspaceとリアルタイム同期。',
+        wsNewBtn: '＋ 新規調査・見積り依頼',
+        wsFilterAll: 'すべての依頼',
+        wsVisitAt: '訪問予定：',
+        wsReleaseGate: '入館許可を送信',
+        wsSendWa: '提案書送信 / WhatsApp',
+        modalTag: '現地調査予約完了 • 受付番号',
+        modalTitle: 'ご依頼を受け付けました',
+        modalDesc: 'Aurea Google Workspaceへ登録されました。即時確定のため、下記よりWhatsAppへ内容をお送りください。',
+        modalWaBtn: 'WhatsAppで送信して完了',
+        modalWsBtn: '管理ハブで確認する',
+        floatBadge: 'VIP 見積り・訪問予約',
+        footerDesc: '3D BIM建築設計、造園、マンション内愛車ケア、無臭ファイン塗装、竣工後ハウスキーピング。',
+        weekdays: ['日', '月', '火', '水', '木', '金', '土'],
+        months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        statusAvail: '予約可能',
+        statusConsult: '要相談',
+        statusPrime: 'プライム枠',
+        statusSlots: '残り2枠',
+        occupied: '予約済'
+      },
+      'ar-AE': {
+        brandSub: 'العمارة ثلاثية الأبعاد وإدارة العقارات الفاخرة',
+        sim3dNav: 'محاكي الأشعة ثلاثي الأبعاد',
+        portalBtn: 'بوابة النخبة',
+        workspaceBtn: 'مركز Workspace وواتساب',
+        workspaceBtnShort: 'مركز التحكم',
+        heroBadge: 'عمارة 3D • هندسة • إدارة وحوكمة المنازل الفاخرة',
+        heroTitle1: 'نصمم ونطور ونعتني بمنزلك ليكون',
+        heroTitleHighlight: 'جاهزاً للسكن الفوري.',
+        heroDesc: 'من المشاريع المعمارية والتخطيط ثلاثي الأبعاد للتمديدات المخفية إلى التنظيف بعد البناء، تنسيق الحدائق، الطلاء بدون رائحة والعناية بالسيارات في المجمع. احجز زيارة فنية للحصول على عرض مخصص.',
+        ctaVisit: 'حجز زيارة فنية وطلب عرض سعر',
+        cta3d: 'استكشف النموذج ثلاثي الأبعاد',
+        kpi1Title: 'BIM 3D',
+        kpi1Desc: 'تخطيط تمديدات المياه والغاز والكهرباء قبل أي حفر أو ترميم',
+        kpi2Title: 'تصميم مخصص',
+        kpi2Desc: 'زيارة تشخيصية مع كبير المتخصصين وعرض سعر مفصل',
+        kpi3Title: 'أمان 100%',
+        kpi3Desc: 'إرسال مسبق لهويات الفريق ولوحات المركبات لأمن المجمع',
+        kpi4Title: 'Workspace',
+        kpi4Desc: 'الجداول الزمنية والمخططات 3D محفوظة في Google Drive VIP',
+        s3dBadge: 'تقنية BIM والأشعة السينية التفاعلية للمباني',
+        s3dTitle1: 'استكشف عقارك بـ',
+        s3dTitle2: 'الأبعاد الثلاثية 3D',
+        s3dDesc: 'استعرض الغرف، افتح الخزائن، وفعّل طبقة الأشعة السينية لتمديدات المياه والغاز والكهرباء قبل أي أعمال ترميم لتجنب أي تلف عرضي.',
+        s3dCta: 'اطلب مسحاً ثلاثي الأبعاد لعقاري',
+        s3dRoomsLabel: 'المساحات:',
+        roomCozinha: 'المطبخ الفاخر',
+        roomLiving: 'الصالة والشرفة',
+        roomSuite: 'الجناح الرئيسي',
+        roomPlanta: 'مخطط علوي 3D',
+        layerHydraulics: 'المياه والغاز',
+        layerElectrical: 'الشبكة الكهربائية',
+        layerCabinetsOpen: 'فتح الخزائن والأدراج',
+        layerCabinetsClose: 'إغلاق الخزائن',
+        layerWallsOn: 'جدران الأشعة: مفعّل',
+        layerWallsOff: 'جدران صلبة',
+        legendTitle: 'دليل BIM الفني',
+        legendWater: 'المياه الباردة (العمود / الحوض)',
+        legendDrain: 'الصرف الصحي والتصريف',
+        legendGas: 'خط الغاز ← الموقد',
+        legendElec: 'الأنابيب الكهربائية ولوحة القواطع',
+        s3dHint: '🖱️ اسحب للتدوير 360° • استخدم العجلة للتكبير',
+        s3dSafety: '✓ حماية كاملة من الثقب العرضي • أوريا للعمارة والهندسة',
+        catTag: 'إشراف معماري وتشغيلي متكامل',
+        catTitle: 'الركائز الخمس للعناية السكنية',
+        catSub: 'يقود كل تخصص خبير معتمد مع معاينة ميدانية مخصصة وعرض سعر يناسب طبيعة عقارك.',
+        selectedBadge: 'مُختار',
+        projectsLabel: 'مشاريع',
+        exclusiveService: 'خدمة حصرية',
+        diagnosticLabel: 'زيارة تشخيصية وعرض سعر مخصص',
+        cardCta: 'حجز زيارة وطلب عرض سعر',
+        bookTag: 'Concierge Scheduling • الزيارة الفنية وعرض السعر',
+        bookTitle: 'احجز زيارتك الفنية واطلب عرض سعر',
+        bookSub: 'اختر التخصص والنطاق المطلوب والوقت المناسب ضمن نافذة 60 يوماً في تقويم Google.',
+        step1Title: '1. اختر نطاق الزيارة / المشروع',
+        step1Note: 'عرض سعر بدون التزام',
+        step2Title: '2. تاريخ ووقت الزيارة الفنية (نافذة 60 يوماً)',
+        agendaOnline: 'متاح الآن',
+        exactDate: 'تاريخ محدد:',
+        step3Title: '3. بيانات المالك وتصريح دخول المجمع',
+        fieldName: 'الاسم الكامل للمالك *',
+        fieldNamePh: 'مثال: د. طارق المنصور',
+        fieldPhone: 'رقم واتساب لاستلام العرض *',
+        fieldCondo: 'اسم المجمع / البرج / رقم الفيلا أو الشقة *',
+        fieldCondoPh: 'مثال: مجمع الواحة، فيلا 08',
+        fieldScent: 'التوقيع العطري النهائي (تعطير المنزل الجاهز للسكن)',
+        submitBtn: 'تأكيد الزيارة الفنية وطلب عرض السعر',
+        sync1: 'جاري حجز الموعد في تقويم Google...',
+        sync2: 'جاري تسجيل الطلب في Google Sheets...',
+        sync3: 'جاري الاتصال بكونسيرج واتساب...',
+        leadSpecialist: 'الأخصائي المسؤول',
+        summarySpec: 'التخصص:',
+        summaryScope: 'النطاق:',
+        summaryDate: 'موعد الزيارة:',
+        summaryMod: 'النظام:',
+        summaryModVal: 'زيارة فنية + عرض سعر مخصص',
+        protoTitle: 'بروتوكول خدمة النخبة',
+        protoSub: 'خطوات العمل بعد طلب الزيارة الفنية:',
+        proto1: 'تقويم Google: حجز موعد الأخصائي وإرسال دعوة رسمية.',
+        proto2: 'أمن المجمع: إرسال بيانات وهويات الفريق عبر واتساب قبل ساعة من الوصول.',
+        proto3: 'التشخيص والعرض: معاينة فنية (مع خيار الأشعة 3D) وتقديم عرض مفصل.',
+        wsLive: 'Google Workspace وواتساب متصلان',
+        wsTitle: 'مركز القيادة التشغيلية',
+        wsSub: 'إدارة متكاملة للزيارات الفنية ومشاريع BIM 3D وعروض الأسعار المخصصة.',
+        wsNewBtn: '+ زيارة / عرض جديد',
+        wsFilterAll: 'جميع الطلبات',
+        wsVisitAt: 'زيارة في',
+        wsReleaseGate: 'تصريح البوابة',
+        wsSendWa: 'إرسال العرض / واتساب',
+        modalTag: 'تم حجز الزيارة الفنية • رقم المرجع',
+        modalTitle: 'تم تسجيل الطلب بنجاح',
+        modalDesc: 'تم تسجيل طلب الزيارة وعرض السعر في Aurea Google Workspace. أرسل الملخص الآن عبر واتساب للتأكيد الفوري.',
+        modalWaBtn: 'إتمام عبر واتساب',
+        modalWsBtn: 'عرض في لوحة التحكم',
+        floatBadge: 'عرض سعر وزيارة VIP',
+        footerDesc: 'عمارة 3D BIM، تنسيق الحدائق، العناية بالسيارات، الطلاء الفاخر والتنظيف بعد البناء.',
+        weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
+        months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        statusAvail: 'متاح',
+        statusConsult: 'حسب الطلب',
+        statusPrime: 'مناوبة النخبة',
+        statusSlots: 'موعدان',
+        occupied: 'محجوز'
+      }
+    };
+
+    // Traduções dos 5 Serviços por Idioma (com fallback elegante para pt-BR/en-US)
+    const SERVICE_LOCALES = {
+      'pt-BR': {
+        arquitetura: {
+          category: 'Arquitetura, Interiores & BIM 3D',
+          title: 'Arquitetura & Gêmeo Digital 3D',
+          fullDesc: 'Concepção arquitetônica de alto padrão aliada à engenharia de precisão. Entregamos seu imóvel mapeado em 3D interativo com todas as tubulações ocultas (água, gás, elétrica) e marcenaria articulada para reformas seguras e sem imprevistos.',
+          role: 'Arquiteta Titular & Especialista BIM 3D',
+          certs: ['CAU Ativo', 'Modelagem 3D & Raio-X Predial', 'Gestão de Obras Prime'],
+          extraLabel: 'Metragem estimada e objetivo (ex: Reforma, Projeto Novo, Mapeamento 3D)',
+          extraPh: 'Ex: Apartamento 280m² - Projeto de interiores + Raio-X 3D da cozinha e suítes',
+          pkgs: [
+            { name: 'Projeto Arquitetônico & Design de Interiores', duration: 'Visita Diagnóstica (2h)', badge: 'Orçamento Sob Medida', includes: ['Estudo preliminar e layout humanizado em 3D', 'Detalhamento completo de marcenaria e luminotécnica', 'Compatibilização de instalações (hidráulica, gás e climatização)', 'Acompanhamento técnico de execução'] },
+            { name: 'Mapeamento 3D As-Built & Raio-X Predial', duration: 'Levantamento Técnico (3h)', badge: 'Tecnologia Exclusiva', includes: ['Escaneamento e maquete 3D interativa do apartamento/casa', 'Mapeamento de tubulações de água, esgoto, gás e rede elétrica', 'Prevenção total contra perfurações em instalações', 'Acesso vitalício via link web e Google Drive'] },
+            { name: 'Reforma Residencial "Chave na Mão"', duration: 'Visita Executiva (2h)', badge: 'Gestão Integral', includes: ['Cronograma físico-financeiro integrado no Google Sheets', 'Curadoria de fornecedores e acabamentos nobres', 'Integração automática com pintura fina e limpeza pós-obra', 'Relatórios semanais em vídeo e foto'] }
+          ]
+        },
+        housekeeping: {
+          category: 'Hotelaria & Pós-Obra',
+          title: 'Housekeeping & Pós-Obra Pronto para Morar',
+          fullDesc: 'Padrão de governança de hotelaria 5 estrelas na sua residência. Removemos resíduos finos de obra sem agredir metais dourados, mármores importados ou esquadrias. Finalizamos com sanitização a vapor e aromatização exclusiva Aurea.',
+          role: 'Governanta Executiva & Especialista Pós-Obra',
+          certs: ['Hospitalidade de Luxo & Superfícies Nobres', 'Protocolo Zero Risco em Mármores e Metais', 'Curadoria Olfativa Residencial'],
+          extraLabel: 'Metragem do imóvel e tipos de revestimento (ex: Mármore, Madeira)',
+          extraPh: 'Ex: Apartamento 320m² pós-reforma, piso em Mármore Travertino',
+          pkgs: [
+            { name: 'Protocolo Pós-Obra "Chave na Mão"', duration: 'Vistoria Técnica (1h)', badge: 'Sob Orçamento', includes: ['Remoção técnica de respingos de tinta, gesso e silicone', 'Limpeza interna detalhada de marcenaria e trilhos', 'Polimento e proteção de mármores, granitos e metais', 'Aromatização exclusiva (Chá Branco & Figo) pronta para morar'] },
+            { name: 'Deep Cleaning & Sanitização Residencial', duration: 'Avaliação In Loco (1h)', badge: 'Sob Orçamento', includes: ['Higienização a vapor de estofados, cortinas e colchões', 'Limpeza de vidros altos, lustres e áreas gourmet', 'Organização padrão hotelaria e aromatização', 'Checklist de 85 pontos no Google Drive'] },
+            { name: 'Concierge Pré & Pós-Recepção / Eventos', duration: 'Briefing & Visita (1h)', badge: 'Atendimento VIP', includes: ['Preparação impecável do imóvel antes dos convidados', 'Polimento de cristais, prataria e lavabos', 'Restauração completa do ambiente na manhã seguinte', 'Discrição absoluta com termo de confidencialidade'] }
+          ]
+        },
+        paisagismo: {
+          category: 'Áreas Externas & Biofilia',
+          title: 'Paisagismo & Jardinagem Prime',
+          fullDesc: 'Cuidado botânico especializado para residências, coberturas e mansões. Nossa equipe utiliza equipamentos silenciosos a bateria e insumos orgânicos importados, preservando a tranquilidade e a estética impecável do seu jardim.',
+          role: 'Arquiteto Paisagista & Botânico Sênior',
+          certs: ['CREA Ativo', 'Especialista em Irrigação Hunter/RainBird', 'Poda Ornamental'],
+          extraLabel: 'Área aproximada do jardim ou cobertura (m²)',
+          extraPh: 'Ex: 250m² + Jardim Vertical na varanda gourmet',
+          pkgs: [
+            { name: 'Manutenção Estética & Poda Fina', duration: 'Visita Técnica (1h)', badge: 'Sob Orçamento', includes: ['Poda de formação e topiaria', 'Adubação foliar orgânica', 'Limpeza e recolhimento 100% ensacado', 'Relatório fotográfico no Google Drive'] },
+            { name: 'Plano de Conservação Mensal (Quinzenal)', duration: 'Vistoria Botânica (1h)', badge: 'Proposta Personalizada', includes: ['Visitas quinzenais programadas no Google Calendar', 'Controle preventivo de pragas sem odor', 'Calibração de irrigação automatizada', 'Suporte prioritário via WhatsApp'] },
+            { name: 'Implantação & Revitalização de Jardim Vertical', duration: 'Visita & Projeto (1h30)', badge: 'Sob Orçamento', includes: ['Substituição e curadoria de espécies nobres', 'Tratamento de substrato e drenagem', 'Check-up de iluminação cênica', 'Garantia botânica assistida'] }
+          ]
+        },
+        automotivo: {
+          category: 'Estética & Frota In Loco',
+          title: 'Estética Automotiva & Gestão de Frota',
+          fullDesc: 'Atendimento exclusivo na vaga da sua residência ou condomínio com unidade móvel autônoma (energia e água desmineralizada próprias). Produtos pH neutro certificados para superesportivos, blindados e SUVs de luxo.',
+          role: 'Master Detailer & Gestor de Frotas Prime',
+          certs: ['Certificação Gtechniq / CarPro', 'Tratamento em Vidros Blindados', 'Unidade Móvel Autônoma'],
+          extraLabel: 'Veículo(s), Modelo(s) e Nível de Blindagem',
+          extraPh: 'Ex: Porsche Cayenne + BMW X5 Blindada (Subsolo G1)',
+          pkgs: [
+            { name: 'Detalhamento Técnico & Higienização Interna', duration: 'Avaliação na Vaga (40min)', badge: 'Orçamento Sob Medida', includes: ['Lavagem técnica sem riscos (método dois baldes/vapor)', 'Hidratação de couro nobre com acabamento fosco original', 'Oxi-sanitização do ar-condicionado', 'Proteção de pintura com selante SiO2'] },
+            { name: 'Gestão de Frota Familiar (Múltiplos Veículos)', duration: 'Inspeção de Frota (1h)', badge: 'Plano Customizado', includes: ['Atendimento programado na garagem do condomínio', 'Calibragem com nitrogênio e check-up de fluidos/bateria', 'Planilha de controle preventivo no Google Sheets', 'Alerta automático de revisão via WhatsApp'] },
+            { name: 'Vitrificação Cerâmica & Vidros Blindados', duration: 'Avaliação de Verniz (45min)', badge: 'Sob Orçamento', includes: ['Correção técnica de verniz (polimento fino)', 'Coating cerâmico de alta dureza', 'Cristalização hidrófoba de para-brisa e teto panorâmico', 'Certificado digital no Google Drive'] }
+          ]
+        },
+        pintura: {
+          category: 'Acabamento Fino & Arquitetura',
+          title: 'Pintura Residencial Interna & Externa',
+          fullDesc: 'Transformação arquitetônica sem transtornos. Isolamos 100% do piso, obras de arte e marcenaria com filmes eletrostáticos e mantas acolchoadas. Tintas premium laváveis sem odor e lixamento com aspiração simultânea livre de poeira.',
+          role: 'Especialista em Acabamento Fino & Texturas',
+          certs: ['Sistema Airless & Lixamento Zero Poeira', 'Tintas Linha Acrílica Toque de Seda', 'NR-35 Trabalho em Altura'],
+          extraLabel: 'Ambientes, metragem ou preferência de cor/acabamento',
+          extraPh: 'Ex: Living integrado (65m²) - Branco Neve Fosco Aveludado',
+          pkgs: [
+            { name: 'Refresh de Ambientes (Living / Suítes)', duration: 'Vistoria Técnica (1h)', badge: 'Orçamento Sob Medida', includes: ['Proteção integral de móveis, pisos e luminárias', 'Correção de microfissuras e nivelamento fino', 'Aplicação de tinta premium sem odor (secagem rápida)', 'Entrega com limpeza fina do ambiente'] },
+            { name: 'Parede Assinatura (Velvet / Cimento / Marmorizado)', duration: 'Visita & Amostras (1h)', badge: 'Sob Orçamento', includes: ['Consultoria de paleta integrada ao projeto luminotécnico', 'Aplicação artesanal de efeito decorativo exclusivo', 'Resina protetora hidro-repelente', 'Amostra física aprovada previamente no local'] },
+            { name: 'Restauração de Fachada & Muros Externos', duration: 'Inspeção Técnica (1h30)', badge: 'Proposta Detalhada', includes: ['Hidrojateamento controlado e tratamento anti-fungos', 'Selador elastomérico impermeabilizante', 'Pintura externa resistente a maresia e raios UV', 'Cronograma compartilhado no Google Sheets'] }
+          ]
+        }
+      },
+      'en-US': {
+        arquitetura: {
+          category: 'Architecture, Interiors & 3D BIM',
+          title: 'Architecture & 3D Digital Twin',
+          fullDesc: 'High-end architectural design combined with precision engineering. We deliver your property mapped in interactive 3D with all hidden utilities (water, gas, electrical) and articulated cabinetry for safe, surprise-free renovations.',
+          role: 'Lead Architect & 3D BIM Specialist',
+          certs: ['Licensed Architect', '3D Modeling & Building X-Ray', 'Prime Construction Management'],
+          extraLabel: 'Estimated area & goal (e.g., Renovation, New Design, 3D Mapping)',
+          extraPh: 'e.g., 3,000 sq ft Penthouse - Interior design + 3D X-Ray of kitchen & suites',
+          pkgs: [
+            { name: 'Architectural & Interior Design Project', duration: 'Diagnostic Visit (2h)', badge: 'Custom Quote', includes: ['Preliminary study & humanized 3D layout', 'Full custom millwork & lighting detailing', 'MEP compatibility (plumbing, gas & HVAC)', 'Technical execution oversight'] },
+            { name: '3D As-Built Mapping & Building X-Ray', duration: 'Technical Survey (3h)', badge: 'Exclusive Tech', includes: ['Interactive 3D scan & digital twin of your home', 'Mapping of cold water, drainage, gas & electrical lines', 'Total prevention against accidental pipe drilling', 'Lifetime web link & Google Drive access'] },
+            { name: 'Turnkey Residential Renovation', duration: 'Executive Visit (2h)', badge: 'Full Management', includes: ['Integrated physical-financial schedule on Google Sheets', 'Curation of luxury suppliers & finishes', 'Seamless handoff to fine painting & post-obra cleaning', 'Weekly photo & video progress reports'] }
+          ]
+        },
+        housekeeping: {
+          category: 'Hospitality & Post-Construction',
+          title: 'Housekeeping & Turnkey Post-Construction',
+          fullDesc: '5-star hotel housekeeping standards in your residence. We remove fine construction residues without harming brushed gold fixtures, imported marble, or minimalist frames, finishing with steam sanitization and Aurea’s signature scent.',
+          role: 'Executive Housekeeper & Post-Obra Specialist',
+          certs: ['Luxury Hospitality & Noble Surfaces', 'Zero-Risk Marble & Metal Protocol', 'Residential Olfactory Curation'],
+          extraLabel: 'Property size & surface materials (e.g., Marble, Hardwood)',
+          extraPh: 'e.g., 3,400 sq ft post-renovation apartment, Travertine Marble floors',
+          pkgs: [
+            { name: 'Turnkey Post-Construction Protocol', duration: 'Technical Inspection (1h)', badge: 'Custom Quote', includes: ['Technical removal of paint, plaster & silicone specks', 'Detailed interior cleaning of cabinetry & tracks', 'Polishing & sealing of marble, granite & fixtures', 'Exclusive scenting (White Tea & Fig) ready to live in'] },
+            { name: 'Deep Cleaning & Residential Sanitization', duration: 'On-Site Assessment (1h)', badge: 'Custom Quote', includes: ['Steam sanitization of upholstery, drapery & mattresses', 'High glass, chandelier & gourmet terrace cleaning', '5-star hotel organization & scenting', '85-point quality checklist on Google Drive'] },
+            { name: 'Pre & Post-Event VIP Concierge', duration: 'Briefing & Visit (1h)', badge: 'VIP Service', includes: ['Impeccable home preparation prior to guests arriving', 'Crystal, silverware & powder room polishing', 'Complete restoration the following morning', 'Strict NDA confidentiality for all staff'] }
+          ]
+        },
+        paisagismo: {
+          category: 'Outdoors & Biophilia',
+          title: 'Prime Landscaping & Botanical Care',
+          fullDesc: 'Specialized botanical care for estates, penthouses, and villas. Our team uses whisper-quiet battery equipment and organic inputs, preserving tranquility and impeccable garden aesthetics.',
+          role: 'Landscape Architect & Senior Botanist',
+          certs: ['Licensed Landscape Engineer', 'Hunter/RainBird Irrigation Specialist', 'Ornamental Pruning'],
+          extraLabel: 'Approximate garden or terrace area (sq ft / m²)',
+          extraPh: 'e.g., 2,700 sq ft garden + Vertical Garden on gourmet balcony',
+          pkgs: [
+            { name: 'Aesthetic Maintenance & Fine Pruning', duration: 'Technical Visit (1h)', badge: 'Custom Quote', includes: ['Formative pruning & topiary', 'Organic foliar fertilization', '100% bagged debris removal', 'Photo report saved on Google Drive'] },
+            { name: 'Bi-Weekly Conservation Plan', duration: 'Botanical Survey (1h)', badge: 'Tailored Proposal', includes: ['Scheduled bi-weekly visits on Google Calendar', 'Odorless preventive pest control', 'Automated irrigation calibration', 'Priority WhatsApp concierge support'] },
+            { name: 'Vertical Garden Installation & Revitalization', duration: 'Visit & Design (1h30)', badge: 'Custom Quote', includes: ['Noble plant species curation & replacement', 'Substrate & drainage treatment', 'Scenic garden lighting check-up', 'Assisted botanical warranty'] }
+          ]
+        },
+        automotivo: {
+          category: 'In-Condo Detailing & Fleet',
+          title: 'Automotive Detailing & Fleet Management',
+          fullDesc: 'Exclusive service right in your private garage stall with a self-contained mobile unit (own power & deionized water). pH-neutral certified products safe for supercars, armored vehicles, and luxury SUVs.',
+          role: 'Master Detailer & Prime Fleet Manager',
+          certs: ['Gtechniq / CarPro Certified', 'Armored Glass Treatment', 'Self-Contained Mobile Unit'],
+          extraLabel: 'Vehicle(s), Model(s) & Armor Level',
+          extraPh: 'e.g., Porsche Cayenne + Armored BMW X5 (Garage Level B1)',
+          pkgs: [
+            { name: 'Technical Detailing & Interior Sanitization', duration: 'Garage Assessment (40m)', badge: 'Custom Quote', includes: ['Scratch-free two-bucket / steam wash', 'Fine leather conditioning with factory matte finish', 'AC ozone sanitization', 'SiO2 paint sealant protection'] },
+            { name: 'Family Fleet Management (Multiple Vehicles)', duration: 'Fleet Inspection (1h)', badge: 'Custom Plan', includes: ['Scheduled in-condo garage servicing', 'Nitrogen tire inflation & fluid/battery check-up', 'Preventive maintenance log on Google Sheets', 'Automated WhatsApp service alerts'] },
+            { name: 'Ceramic Coating & Armored Glass Care', duration: 'Paint Inspection (45m)', badge: 'Custom Quote', includes: ['Multi-stage paint correction', 'High-hardness ceramic coating', 'Hydrophobic windshield & panoramic roof sealing', 'Digital warranty certificate on Google Drive'] }
+          ]
+        },
+        pintura: {
+          category: 'Fine Finishes & Architecture',
+          title: 'Interior & Exterior Residential Painting',
+          fullDesc: 'Architectural transformation without disruption. We shield 100% of floors, artwork, and millwork with electrostatic films and padded blankets, using zero-odor washable paints and dust-free vacuum sanding.',
+          role: 'Fine Finishes & Decorative Textures Master',
+          certs: ['Airless & Zero-Dust Sanding System', 'Zero-Odor Silk Touch Paints', 'Certified High-Altitude Safety'],
+          extraLabel: 'Rooms, area, or preferred finish/palette',
+          extraPh: 'e.g., Open Living Room (700 sq ft) - Velvet Matte Snow White',
+          pkgs: [
+            { name: 'Room Refresh (Living / Master Suites)', duration: 'Technical Inspection (1h)', badge: 'Custom Quote', includes: ['Full protection of furniture, floors & lighting', 'Micro-crack repair & fine skim coating', 'Zero-odor quick-dry premium paint application', 'Delivered with fine room cleaning'] },
+            { name: 'Signature Feature Wall (Velvet / Microcement)', duration: 'Visit & Samples (1h)', badge: 'Custom Quote', includes: ['Color palette consultation matched to lighting', 'Artisanal application of bespoke decorative textures', 'Water-repellent protective topcoat', 'Physical sample board approved on-site'] },
+            { name: 'Facade & Exterior Wall Restoration', duration: 'Technical Survey (1h30)', badge: 'Detailed Proposal', includes: ['Controlled pressure washing & anti-fungal treatment', 'Elastomeric waterproofing primer', 'UV & coastal salt-resistant exterior coatings', 'Shared timeline on Google Sheets'] }
+          ]
+        }
+      }
+    };
+
+    const SERVICES_BASE = [
+      {
+        id: 'arquitetura',
+        iconName: 'Compass',
+        heroImage: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Arq. Mariana Valença',
+          rating: '5.0',
+          reviews: 128,
+          avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.arquitetura@aureaconcierge.com.br'
+        },
+        pkgIds: ['arq-projeto-interiores', 'arq-mapeamento-3d', 'arq-reforma-turnkey']
+      },
+      {
+        id: 'housekeeping',
+        iconName: 'Sparkles',
+        heroImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Beatriz Alencar',
+          rating: '5.0',
+          reviews: 184,
+          avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.housekeeping@aureaconcierge.com.br'
+        },
+        pkgIds: ['hk-pos-obra', 'hk-deep-clean', 'hk-pre-evento']
+      },
+      {
+        id: 'paisagismo',
+        iconName: 'Trees',
+        heroImage: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Eng. Henrique Vasconcellos',
+          rating: '5.0',
+          reviews: 142,
+          avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.paisagismo@aureaconcierge.com.br'
+        },
+        pkgIds: ['paisagismo-pontual', 'paisagismo-mensal', 'paisagismo-revitalizacao']
+      },
+      {
+        id: 'automotivo',
+        iconName: 'Car',
+        heroImage: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Rafael Monteiro',
+          rating: '5.0',
+          reviews: 218,
+          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.frota@aureaconcierge.com.br'
+        },
+        pkgIds: ['auto-detail', 'auto-frota', 'auto-vitrificacao']
+      },
+      {
+        id: 'pintura',
+        iconName: 'Paintbrush',
+        heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Mestre Carlos Eduardo Lima',
+          rating: '4.98',
+          reviews: 96,
+          avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.pintura@aureaconcierge.com.br'
+        },
+        pkgIds: ['pintura-refresh', 'pintura-efeitos', 'pintura-fachada']
+      }
+    ];
+
+    const INITIAL_BOOKINGS = [
+      {
+        id: 'AUR-2026-901',
+        clientName: 'Dr. Eduardo & Dra. Camila Montenegro',
+        condo: 'Condomínio Reserva do Paiva • Casa 14',
+        phone: '+55 (81) 98709-1982',
+        serviceId: 'arquitetura',
+        serviceTitle: 'Arquitetura & Gêmeo Digital 3D',
+        packageName: 'Mapeamento 3D As-Built & Raio-X Predial',
+        date: '2026-12-02',
+        time: '10:00',
+        specialistName: 'Arq. Mariana Valença',
+        details: 'Levantamento 3D com mapeamento hidráulico/gás da cozinha gourmet e suíte master',
+        status: 'Visita Agendada',
+        workspaceSync: {
+          calendarEventId: 'cal_9928401aurea',
+          sheetRow: 'Linha #142 • Aba Visitas & Orçamentos',
+          driveFolder: 'Drive/Projetos3D/Montenegro_BIM',
+          whatsappSent: true
+        }
+      },
+      {
+        id: 'AUR-2026-902',
+        clientName: 'Marcelo Albuquerque',
+        condo: 'Edifício Pier Maurício de Nassau • Cob. 2801',
+        phone: '+55 (81) 98709-1982',
+        serviceId: 'automotivo',
+        serviceTitle: 'Estética Automotiva & Gestão de Frota',
+        packageName: 'Gestão de Frota Familiar (Múltiplos Veículos)',
+        date: '2026-12-03',
+        time: '14:30',
+        specialistName: 'Rafael Monteiro',
+        details: 'Porsche 911 Carrera + Volvo XC90 Blindado (Subsolo G1)',
+        status: 'Visita Agendada',
+        workspaceSync: {
+          calendarEventId: 'cal_9928402aurea',
+          sheetRow: 'Linha #143 • Aba Visitas & Orçamentos',
+          driveFolder: 'Drive/Clientes/Albuquerque_Frota',
+          whatsappSent: true
+        }
+      }
+    ];
+
+    const TIME_SLOTS = [
+      { time: '08:30', available: true },
+      { time: '10:00', available: true },
+      { time: '11:30', available: false },
+      { time: '14:30', available: true },
+      { time: '16:30', available: true }
+    ];
 
     const LucideIcon = ({ name, className = "w-4 h-4" }) => {
       const svgHtml = useMemo(() => {
@@ -78,321 +1307,9 @@
     };
 
     // =========================================================================
-    // CATÁLOGO DE SERVIÇOS PRIME (SEM VALORES FIXOS — VISITA & ORÇAMENTO)
-    // =========================================================================
-    const SERVICES_DATA = [
-      {
-        id: 'arquitetura',
-        category: 'Arquitetura, Interiores & BIM 3D',
-        title: 'Arquitetura & Gêmeo Digital 3D',
-        shortDesc: 'Projetos autorais, reformas chave na mão e mapeamento 3D com Raio-X de hidráulica, gás e elétrica.',
-        fullDesc: 'Concepção arquitetônica de alto padrão aliada à engenharia de precisão. Entregamos seu imóvel mapeado em 3D interativo com todas as tubulações ocultas (água, gás, elétrica) e marcenaria articulada para reformas seguras e sem imprevistos.',
-        iconName: 'Compass',
-        heroImage: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85',
-        specialist: {
-          name: 'Arq. Mariana Valença',
-          role: 'Arquiteta Titular & Especialista BIM 3D',
-          rating: '5.0',
-          reviews: 128,
-          certifications: ['CAU Ativo', 'Modelagem 3D & Raio-X Predial', 'Gestão de Obras Prime'],
-          avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=85',
-          actionImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85',
-          calendarId: 'agenda.arquitetura@aureaconcierge.com.br'
-        },
-        packages: [
-          {
-            id: 'arq-projeto-interiores',
-            name: 'Projeto Arquitetônico & Design de Interiores',
-            duration: 'Visita Diagnóstica (2h)',
-            badge: 'Orçamento Sob Medida',
-            includes: ['Estudo preliminar e layout humanizado em 3D', 'Detalhamento completo de marcenaria e luminotécnica', 'Compatibilização de instalações (hidráulica, gás e climatização)', 'Acompanhamento técnico de execução']
-          },
-          {
-            id: 'arq-mapeamento-3d',
-            name: 'Mapeamento 3D As-Built & Raio-X Predial',
-            duration: 'Levantamento Técnico (3h)',
-            badge: 'Tecnologia Exclusiva',
-            includes: ['Escaneamento e maquete 3D interativa do apartamento/casa', 'Mapeamento de tubulações de água, esgoto, gás e rede elétrica', 'Prevenção total contra perfurações em instalações', 'Acesso vitalício via link web e Google Drive']
-          },
-          {
-            id: 'arq-reforma-turnkey',
-            name: 'Reforma Residencial "Chave na Mão"',
-            duration: 'Visita Executiva (2h)',
-            badge: 'Gestão Integral',
-            includes: ['Cronograma físico-financeiro integrado no Google Sheets', 'Curadoria de fornecedores e acabamentos nobres', 'Integração automática com pintura fina e limpeza pós-obra', 'Relatórios semanais em vídeo e foto']
-          }
-        ],
-        extraFieldLabel: 'Metragem estimada e objetivo (ex: Reforma, Projeto Novo, Mapeamento 3D)',
-        extraFieldPlaceholder: 'Ex: Apartamento 280m² - Projeto de interiores + Raio-X 3D da cozinha e suítes'
-      },
-      {
-        id: 'housekeeping',
-        category: 'Hotelaria & Pós-Obra',
-        title: 'Housekeeping & Pós-Obra Pronto para Morar',
-        shortDesc: 'Higienização cirúrgica pós-reforma, tratamento de mármores e assinatura olfativa exclusiva.',
-        fullDesc: 'Padrão de governança de hotelaria 5 estrelas na sua residência. Removemos resíduos finos de obra sem agredir metais dourados, mármores importados ou esquadrias. Finalizamos com sanitização a vapor e aromatização exclusiva Aurea.',
-        iconName: 'Sparkles',
-        heroImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85',
-        specialist: {
-          name: 'Beatriz Alencar',
-          role: 'Governanta Executiva & Especialista Pós-Obra',
-          rating: '5.0',
-          reviews: 184,
-          certifications: ['Hospitalidade de Luxo & Superfícies Nobres', 'Protocolo Zero Risco em Mármores e Metais', 'Curadoria Olfativa Residencial'],
-          avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=85',
-          actionImage: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=85',
-          calendarId: 'agenda.housekeeping@aureaconcierge.com.br'
-        },
-        packages: [
-          {
-            id: 'hk-pos-obra',
-            name: 'Protocolo Pós-Obra "Chave na Mão"',
-            duration: 'Vistoria Técnica (1h)',
-            badge: 'Sob Orçamento',
-            includes: ['Remoção técnica de respingos de tinta, gesso e silicone', 'Limpeza interna detalhada de marcenaria e trilhos', 'Polimento e proteção de mármores, granitos e metais', 'Aromatização exclusiva (Chá Branco & Figo) pronta para morar']
-          },
-          {
-            id: 'hk-deep-clean',
-            name: 'Deep Cleaning & Sanitização Residencial',
-            duration: 'Avaliação In Loco (1h)',
-            badge: 'Sob Orçamento',
-            includes: ['Higienização a vapor de estofados, cortinas e colchões', 'Limpeza de vidros altos, lustres e áreas gourmet', 'Organização padrão hotelaria e aromatização', 'Checklist de 85 pontos no Google Drive']
-          },
-          {
-            id: 'hk-pre-evento',
-            name: 'Concierge Pré & Pós-Recepção / Eventos',
-            duration: 'Briefing & Visita (1h)',
-            badge: 'Atendimento VIP',
-            includes: ['Preparação impecável do imóvel antes dos convidados', 'Polimento de cristais, prataria e lavabos', 'Restauração completa do ambiente na manhã seguinte', 'Discrição absoluta com termo de confidencialidade']
-          }
-        ],
-        extraFieldLabel: 'Metragem do imóvel e tipos de revestimento (ex: Mármore, Madeira)',
-        extraFieldPlaceholder: 'Ex: Apartamento 320m² pós-reforma, piso em Mármore Travertino'
-      },
-      {
-        id: 'paisagismo',
-        category: 'Áreas Externas & Biofilia',
-        title: 'Paisagismo & Jardinagem Prime',
-        shortDesc: 'Poda artística, manutenção de jardins verticais, irrigação automatizada e revitalização botânica.',
-        fullDesc: 'Cuidado botânico especializado para residências, coberturas e mansões. Nossa equipe utiliza equipamentos silenciosos a bateria e insumos orgânicos importados, preservando a tranquilidade e a estética impecável do seu jardim.',
-        iconName: 'Trees',
-        heroImage: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1400&q=85',
-        specialist: {
-          name: 'Eng. Henrique Vasconcellos',
-          role: 'Arquiteto Paisagista & Botânico Sênior',
-          rating: '5.0',
-          reviews: 142,
-          certifications: ['CREA Ativo', 'Especialista em Irrigação Hunter/RainBird', 'Poda Ornamental'],
-          avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=85',
-          actionImage: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85',
-          calendarId: 'agenda.paisagismo@aureaconcierge.com.br'
-        },
-        packages: [
-          {
-            id: 'paisagismo-pontual',
-            name: 'Manutenção Estética & Poda Fina',
-            duration: 'Visita Técnica (1h)',
-            badge: 'Sob Orçamento',
-            includes: ['Poda de formação e topiaria', 'Adubação foliar orgânica', 'Limpeza e recolhimento 100% ensacado', 'Relatório fotográfico no Google Drive']
-          },
-          {
-            id: 'paisagismo-mensal',
-            name: 'Plano de Conservação Mensal (Quinzenal)',
-            duration: 'Vistoria Botânica (1h)',
-            badge: 'Proposta Personalizada',
-            includes: ['Visitas quinzenais programadas no Google Calendar', 'Controle preventivo de pragas sem odor', 'Calibração de irrigação automatizada', 'Suporte prioritário via WhatsApp']
-          },
-          {
-            id: 'paisagismo-revitalizacao',
-            name: 'Implantação & Revitalização de Jardim Vertical',
-            duration: 'Visita & Projeto (1h30)',
-            badge: 'Sob Orçamento',
-            includes: ['Substituição e curadoria de espécies nobres', 'Tratamento de substrato e drenagem', 'Check-up de iluminação cênica', 'Garantia botânica assistida']
-          }
-        ],
-        extraFieldLabel: 'Área aproximada do jardim ou cobertura (m²)',
-        extraFieldPlaceholder: 'Ex: 250m² + Jardim Vertical na varanda gourmet'
-      },
-      {
-        id: 'automotivo',
-        category: 'Estética & Frota In Loco',
-        title: 'Estética Automotiva & Gestão de Frota',
-        shortDesc: 'Detalhamento ecológico a vapor na garagem do condomínio, vitrificação cerâmica e gestão preventiva.',
-        fullDesc: 'Atendimento exclusivo na vaga da sua residência ou condomínio com unidade móvel autônoma (energia e água desmineralizada próprias). Produtos pH neutro certificados para superesportivos, blindados e SUVs de luxo.',
-        iconName: 'Car',
-        heroImage: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1400&q=85',
-        specialist: {
-          name: 'Rafael Monteiro',
-          role: 'Master Detailer & Gestor de Frotas Prime',
-          rating: '5.0',
-          reviews: 218,
-          certifications: ['Certificação Gtechniq / CarPro', 'Tratamento em Vidros Blindados', 'Unidade Móvel Autônoma'],
-          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=85',
-          actionImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=85',
-          calendarId: 'agenda.frota@aureaconcierge.com.br'
-        },
-        packages: [
-          {
-            id: 'auto-detail',
-            name: 'Detalhamento Técnico & Higienização Interna',
-            duration: 'Avaliação na Vaga (40min)',
-            badge: 'Orçamento Sob Medida',
-            includes: ['Lavagem técnica sem riscos (método dois baldes/vapor)', 'Hidratação de couro nobre com acabamento fosco original', 'Oxi-sanitização do ar-condicionado', 'Proteção de pintura com selante SiO2']
-          },
-          {
-            id: 'auto-frota',
-            name: 'Gestão de Frota Familiar (Múltiplos Veículos)',
-            duration: 'Inspeção de Frota (1h)',
-            badge: 'Plano Customizado',
-            includes: ['Atendimento programado na garagem do condomínio', 'Calibragem com nitrogênio e check-up de fluidos/bateria', 'Planilha de controle preventivo no Google Sheets', 'Alerta automático de revisão via WhatsApp']
-          },
-          {
-            id: 'auto-vitrificacao',
-            name: 'Vitrificação Cerâmica & Vidros Blindados',
-            duration: 'Avaliação de Verniz (45min)',
-            badge: 'Sob Orçamento',
-            includes: ['Correção técnica de verniz (polimento fino)', 'Coating cerâmico de alta dureza', 'Cristalização hidrófoba de para-brisa e teto panorâmico', 'Certificado digital no Google Drive']
-          }
-        ],
-        extraFieldLabel: 'Veículo(s), Modelo(s) e Nível de Blindagem',
-        extraFieldPlaceholder: 'Ex: Porsche Cayenne + BMW X5 Blindada (Subsolo G1)'
-      },
-      {
-        id: 'pintura',
-        category: 'Acabamento Fino & Arquitetura',
-        title: 'Pintura Residencial Interna & Externa',
-        shortDesc: 'Acabamento impecável sem odor, proteção integral do mobiliário e efeitos decorativos contemporâneos.',
-        fullDesc: 'Transformação arquitetônica sem transtornos. Isolamos 100% do piso, obras de arte e marcenaria com filmes eletrostáticos e mantas acolchoadas. Tintas premium laváveis sem odor e lixamento com aspiração simultânea livre de poeira.',
-        iconName: 'Paintbrush',
-        heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        specialist: {
-          name: 'Mestre Carlos Eduardo Lima',
-          role: 'Especialista em Acabamento Fino & Texturas',
-          rating: '4.98',
-          reviews: 96,
-          certifications: ['Sistema Airless & Lixamento Zero Poeira', 'Tintas Linha Acrílica Toque de Seda', 'NR-35 Trabalho em Altura'],
-          avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=85',
-          actionImage: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=85',
-          calendarId: 'agenda.pintura@aureaconcierge.com.br'
-        },
-        packages: [
-          {
-            id: 'pintura-refresh',
-            name: 'Refresh de Ambientes (Living / Suítes)',
-            duration: 'Vistoria Técnica (1h)',
-            badge: 'Orçamento Sob Medida',
-            includes: ['Proteção integral de móveis, pisos e luminárias', 'Correção de microfissuras e nivelamento fino', 'Aplicação de tinta premium sem odor (secagem rápida)', 'Entrega com limpeza fina do ambiente']
-          },
-          {
-            id: 'pintura-efeitos',
-            name: 'Parede Assinatura (Velvet / Cimento / Marmorizado)',
-            duration: 'Visita & Amostras (1h)',
-            badge: 'Sob Orçamento',
-            includes: ['Consultoria de paleta integrada ao projeto luminotécnico', 'Aplicação artesanal de efeito decorativo exclusivo', 'Resina protetora hidro-repelente', 'Amostra física aprovada previamente no local']
-          },
-          {
-            id: 'pintura-fachada',
-            name: 'Restauração de Fachada & Muros Externos',
-            duration: 'Inspeção Técnica (1h30)',
-            badge: 'Proposta Detalhada',
-            includes: ['Hidrojateamento controlado e tratamento anti-fungos', 'Selador elastomérico impermeabilizante', 'Pintura externa resistente a maresia e raios UV', 'Cronograma compartilhado no Google Sheets']
-          }
-        ],
-        extraFieldLabel: 'Ambientes, metragem ou preferência de cor/acabamento',
-        extraFieldPlaceholder: 'Ex: Living integrado (65m²) - Branco Neve Fosco Aveludado'
-      }
-    ];
-
-    const INITIAL_BOOKINGS = [
-      {
-        id: 'AUR-2026-901',
-        clientName: 'Dr. Eduardo & Dra. Camila Montenegro',
-        condo: 'Condomínio Reserva do Paiva • Casa 14',
-        phone: '+55 (81) 98709-1982',
-        serviceId: 'arquitetura',
-        serviceTitle: 'Arquitetura & Gêmeo Digital 3D',
-        packageName: 'Mapeamento 3D As-Built & Raio-X Predial',
-        requestType: 'Visita Técnica & Orçamento',
-        date: '2026-12-02',
-        time: '09:30',
-        specialistName: 'Arq. Mariana Valença',
-        details: 'Levantamento 3D com mapeamento hidráulico/gás da cozinha gourmet e suíte master',
-        status: 'Visita Agendada',
-        workspaceSync: {
-          calendarEventId: 'cal_9928401aurea',
-          sheetRow: 'Linha #142 • Aba Visitas & Orçamentos',
-          driveFolder: 'Drive/Projetos3D/Montenegro_BIM',
-          whatsappSent: true
-        }
-      },
-      {
-        id: 'AUR-2026-902',
-        clientName: 'Marcelo Albuquerque',
-        condo: 'Edifício Pier Maurício de Nassau • Cob. 2801',
-        phone: '+55 (81) 98709-1982',
-        serviceId: 'automotivo',
-        serviceTitle: 'Estética Automotiva & Gestão de Frota',
-        packageName: 'Gestão de Frota Familiar (Múltiplos Veículos)',
-        requestType: 'Inspeção de Frota & Proposta',
-        date: '2026-12-03',
-        time: '14:00',
-        specialistName: 'Rafael Monteiro',
-        details: 'Porsche 911 Carrera + Volvo XC90 Blindado (Subsolo G1)',
-        status: 'Visita Agendada',
-        workspaceSync: {
-          calendarEventId: 'cal_9928402aurea',
-          sheetRow: 'Linha #143 • Aba Visitas & Orçamentos',
-          driveFolder: 'Drive/Clientes/Albuquerque_Frota',
-          whatsappSent: true
-        }
-      }
-    ];
-
-    const TIME_SLOTS = [
-      { time: '08:30', label: '08:30 • Primeira Visita', available: true },
-      { time: '10:00', label: '10:00 • Manhã Prime', available: true },
-      { time: '11:30', label: '11:30 • Manhã Tardia', available: false },
-      { time: '14:30', label: '14:30 • Tarde Técnica', available: true },
-      { time: '16:30', label: '16:30 • Tarde Executiva', available: true }
-    ];
-
-    function generateExtendedCalendarDays() {
-      const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-      const monthsShort = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-      const result = [];
-      const startDate = new Date(2026, 11, 1);
-
-      for (let i = 0; i < 60; i++) {
-        const d = new Date(startDate);
-        d.setDate(startDate.getDate() + i);
-
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        const iso = `${yyyy}-${mm}-${dd}`;
-        const dayOfWeek = d.getDay();
-
-        let status = 'Disponível';
-        if (dayOfWeek === 0) status = 'Sob Consulta';
-        else if (dayOfWeek === 6) status = 'Plantão Prime';
-        else if (i % 5 === 1) status = '2 horários';
-
-        result.push({
-          date: iso,
-          weekday: weekdays[dayOfWeek],
-          day: dd,
-          month: monthsShort[d.getMonth()],
-          monthKey: `${yyyy}-${mm}`,
-          status
-        });
-      }
-      return result;
-    }
-
-    // =========================================================================
     // COMPONENTE INTERATIVO 3D (THREE.JS / WEBGL — MAQUETE + RAIO-X PREDIAL)
     // =========================================================================
-    function Interactive3DStudio({ onRequestVisit }) {
+    function Interactive3DStudio({ onRequestVisit, t }) {
       const mountRef = useRef(null);
       const sceneStateRef = useRef({
         activeRoom: 'cozinha',
@@ -408,7 +1325,6 @@
       const [openCabinets, setOpenCabinets] = useState(false);
       const [xrayWalls, setXrayWalls] = useState(true);
 
-      // Atualiza refs para animação em tempo real no loop Three.js
       useEffect(() => {
         sceneStateRef.current = {
           activeRoom,
@@ -440,7 +1356,6 @@
         container.innerHTML = '';
         container.appendChild(renderer.domElement);
 
-        // Iluminação Arquitetônica
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
         scene.add(ambientLight);
 
@@ -453,30 +1368,23 @@
         warmAccentLight.position.set(0, 3.2, 0);
         scene.add(warmAccentLight);
 
-        // Grid Arquitetônico no Chão
         const gridHelper = new THREE.GridHelper(22, 22, 0xd4af37, 0x1f2530);
         gridHelper.position.y = -0.01;
         gridHelper.material.opacity = 0.25;
         gridHelper.material.transparent = true;
         scene.add(gridHelper);
 
-        // Grupo Principal do Apartamento 3D
         const apartmentGroup = new THREE.Group();
         scene.add(apartmentGroup);
 
-        // Piso Porcelanato / Mármore
-        const floorGeo = new THREE.BoxGeometry(10, 0.15, 7);
-        const floorMat = new THREE.MeshStandardMaterial({
-          color: 0x262b34,
-          roughness: 0.25,
-          metalness: 0.15
-        });
-        const floor = new THREE.Mesh(floorGeo, floorMat);
+        const floor = new THREE.Mesh(
+          new THREE.BoxGeometry(10, 0.15, 7),
+          new THREE.MeshStandardMaterial({ color: 0x262b34, roughness: 0.25, metalness: 0.15 })
+        );
         floor.position.y = -0.075;
         floor.receiveShadow = true;
         apartmentGroup.add(floor);
 
-        // Paredes Estruturais (com suporte a transparência Raio-X)
         const wallMat = new THREE.MeshStandardMaterial({
           color: 0xe6e1d6,
           roughness: 0.7,
@@ -496,14 +1404,11 @@
         dividerWall.position.set(0.4, 1.6, -1.15);
         apartmentGroup.add(dividerWall);
 
-        // ---------------------------------------------------------------------
-        // ZONA 1: COZINHA GOURMET (Inspirada no vídeo de referência)
-        // ---------------------------------------------------------------------
+        // Cozinha Gourmet
         const kitchenGroup = new THREE.Group();
         kitchenGroup.position.set(-2.3, 0, -2.5);
         apartmentGroup.add(kitchenGroup);
 
-        // Bancada em Granito Preto São Gabriel / Quartzo
         const counterBase = new THREE.Mesh(
           new THREE.BoxGeometry(4.4, 0.88, 0.75),
           new THREE.MeshStandardMaterial({ color: 0x1e2229, roughness: 0.5 })
@@ -518,7 +1423,6 @@
         stoneTop.position.set(0, 0.91, 0.02);
         kitchenGroup.add(stoneTop);
 
-        // Cuba da Pia + Torneira Gourmet
         const sinkBasin = new THREE.Mesh(
           new THREE.BoxGeometry(0.75, 0.03, 0.45),
           new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.8, roughness: 0.2 })
@@ -526,7 +1430,6 @@
         sinkBasin.position.set(-0.9, 0.94, 0);
         kitchenGroup.add(sinkBasin);
 
-        // Cooktop
         const cooktop = new THREE.Mesh(
           new THREE.BoxGeometry(0.8, 0.02, 0.5),
           new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.1 })
@@ -534,7 +1437,6 @@
         cooktop.position.set(0.8, 0.95, 0);
         kitchenGroup.add(cooktop);
 
-        // Armários Aéreos em Laca Dourada / Mostarda Prime (como no vídeo) com portas articuláveis
         const cabinetDoors = [];
         const upperCabinetBody = new THREE.Mesh(
           new THREE.BoxGeometry(3.8, 0.75, 0.42),
@@ -543,12 +1445,7 @@
         upperCabinetBody.position.set(0.1, 2.25, -0.18);
         kitchenGroup.add(upperCabinetBody);
 
-        const doorMat = new THREE.MeshStandardMaterial({
-          color: 0xd4af37,
-          roughness: 0.28,
-          metalness: 0.25
-        });
-
+        const doorMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.28, metalness: 0.25 });
         for (let i = 0; i < 4; i++) {
           const pivot = new THREE.Group();
           pivot.position.set(-1.32 + i * 0.95 - 0.45, 2.25, 0.04);
@@ -559,7 +1456,6 @@
           cabinetDoors.push(pivot);
         }
 
-        // Gavetas inferiores articuláveis
         const lowerDrawers = [];
         for (let i = 0; i < 3; i++) {
           const drawer = new THREE.Mesh(
@@ -571,9 +1467,7 @@
           lowerDrawers.push(drawer);
         }
 
-        // ---------------------------------------------------------------------
-        // ZONA 2: LIVING & VARANDA INTEGRADA
-        // ---------------------------------------------------------------------
+        // Living
         const livingGroup = new THREE.Group();
         livingGroup.position.set(-2.1, 0, 1.3);
         apartmentGroup.add(livingGroup);
@@ -599,9 +1493,7 @@
         coffeeTable.position.set(0, 0.16, -1.15);
         livingGroup.add(coffeeTable);
 
-        // ---------------------------------------------------------------------
-        // ZONA 3: SUÍTE MASTER
-        // ---------------------------------------------------------------------
+        // Suíte Master
         const suiteGroup = new THREE.Group();
         suiteGroup.position.set(2.6, 0, -1.2);
         apartmentGroup.add(suiteGroup);
@@ -627,9 +1519,7 @@
         headboard.position.set(0, 0.68, -1.18);
         suiteGroup.add(headboard);
 
-        // ---------------------------------------------------------------------
-        // CAMADA RAIO-X 1: HIDRÁULICA (ÁGUA FRIA / ESGOTO) & TUBULAÇÃO DE GÁS
-        // ---------------------------------------------------------------------
+        // Raio-X Hidráulica & Gás
         const hydraulicsGroup = new THREE.Group();
         apartmentGroup.add(hydraulicsGroup);
 
@@ -645,43 +1535,15 @@
           return new THREE.Mesh(geo, mat);
         };
 
-        // Água Fria (Azul Ciano) -> Coluna até Pia da Cozinha e Suíte
-        hydraulicsGroup.add(createPipe([
-          [-4.6, 2.9, -3.22],
-          [-3.2, 2.9, -3.22],
-          [-3.2, 0.72, -3.22],
-          [-3.2, 0.72, -2.6]
-        ], 0x38bdf8, 0.042));
+        hydraulicsGroup.add(createPipe([[-4.6, 2.9, -3.22], [-3.2, 2.9, -3.22], [-3.2, 0.72, -3.22], [-3.2, 0.72, -2.6]], 0x38bdf8, 0.042));
+        hydraulicsGroup.add(createPipe([[-3.2, 0.55, -2.55], [-3.2, 0.25, -3.22], [-4.7, 0.15, -3.22]], 0x34d399, 0.055));
+        hydraulicsGroup.add(createPipe([[-4.6, 0.35, -3.18], [-1.5, 0.35, -3.18], [-1.5, 0.78, -3.18], [-1.5, 0.78, -2.5]], 0xfbbf24, 0.04));
+        hydraulicsGroup.add(createPipe([[0.65, 2.8, -3.22], [0.65, 0.65, -3.22], [1.4, 0.65, -3.22]], 0x38bdf8, 0.042));
 
-        // Esgoto / Ramal de Drenagem (Verde Esmeralda)
-        hydraulicsGroup.add(createPipe([
-          [-3.2, 0.55, -2.55],
-          [-3.2, 0.25, -3.22],
-          [-4.7, 0.15, -3.22]
-        ], 0x34d399, 0.055));
-
-        // Tubulação de Gás -> Cooktop (Amarelo/Laranja Alerta)
-        hydraulicsGroup.add(createPipe([
-          [-4.6, 0.35, -3.18],
-          [-1.5, 0.35, -3.18],
-          [-1.5, 0.78, -3.18],
-          [-1.5, 0.78, -2.5]
-        ], 0xfbbf24, 0.04));
-
-        // Ramal Hidráulico Suíte Master
-        hydraulicsGroup.add(createPipe([
-          [0.65, 2.8, -3.22],
-          [0.65, 0.65, -3.22],
-          [1.4, 0.65, -3.22]
-        ], 0x38bdf8, 0.042));
-
-        // ---------------------------------------------------------------------
-        // CAMADA RAIO-X 2: REDE ELÉTRICA & AUTOMAÇÃO (CONDUÍTES VERMELHO/VIOLETA)
-        // ---------------------------------------------------------------------
+        // Raio-X Rede Elétrica
         const electricalGroup = new THREE.Group();
         apartmentGroup.add(electricalGroup);
 
-        // Quadro de Distribuição
         const breakerBox = new THREE.Mesh(
           new THREE.BoxGeometry(0.45, 0.6, 0.1),
           new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x9f1239, emissiveIntensity: 0.6 })
@@ -689,23 +1551,9 @@
         breakerBox.position.set(-4.75, 1.65, -1.2);
         electricalGroup.add(breakerBox);
 
-        // Conduítes Elétricos Teto -> Pontos de Iluminação e Tomadas
-        electricalGroup.add(createPipe([
-          [-4.75, 1.95, -1.2],
-          [-4.75, 3.05, -1.2],
-          [-2.3, 3.05, -2.3],
-          [-2.3, 1.25, -3.25]
-        ], 0xf43f5e, 0.032));
+        electricalGroup.add(createPipe([[-4.75, 1.95, -1.2], [-4.75, 3.05, -1.2], [-2.3, 3.05, -2.3], [-2.3, 1.25, -3.25]], 0xf43f5e, 0.032));
+        electricalGroup.add(createPipe([[-4.75, 3.05, -1.2], [-2.1, 3.05, 1.3], [2.6, 3.05, -1.2]], 0xc084fc, 0.032));
 
-        electricalGroup.add(createPipe([
-          [-4.75, 3.05, -1.2],
-          [-2.1, 3.05, 1.3],
-          [2.6, 3.05, -1.2]
-        ], 0xc084fc, 0.032));
-
-        // ---------------------------------------------------------------------
-        // CONTROLE DE CÂMERA ORBITAL (MOUSE & TOUCH) + TRANSIÇÕES SUAVES
-        // ---------------------------------------------------------------------
         let isDragging = false;
         let prevMouse = { x: 0, y: 0 };
         let spherical = { theta: 0.45, phi: 0.92, radius: 11.5 };
@@ -739,10 +1587,7 @@
           spherical.phi = Math.max(0.18, Math.min(1.42, spherical.phi - dy * 0.008));
         };
 
-        const onPointerUp = () => {
-          isDragging = false;
-        };
-
+        const onPointerUp = () => { isDragging = false; };
         const onWheel = (e) => {
           e.preventDefault();
           spherical.radius = Math.max(5.5, Math.min(17, spherical.radius + e.deltaY * 0.006));
@@ -772,7 +1617,6 @@
           animationFrameId = requestAnimationFrame(animate);
           const st = sceneStateRef.current;
 
-          // Aplica preset de câmera quando o usuário troca de ambiente
           if (st.activeRoom !== lastRoomApplied && roomPresets[st.activeRoom]) {
             const p = roomPresets[st.activeRoom];
             spherical.theta += (p.theta - spherical.theta) * 0.08;
@@ -782,20 +1626,15 @@
             targetLookAt.y += (p.target[1] - targetLookAt.y) * 0.08;
             targetLookAt.z += (p.target[2] - targetLookAt.z) * 0.08;
 
-            if (
-              Math.abs(p.theta - spherical.theta) < 0.01 &&
-              Math.abs(p.radius - spherical.radius) < 0.05
-            ) {
+            if (Math.abs(p.theta - spherical.theta) < 0.01 && Math.abs(p.radius - spherical.radius) < 0.05) {
               lastRoomApplied = st.activeRoom;
             }
           }
 
-          // Visibilidade das camadas técnicas
           hydraulicsGroup.visible = st.showHydraulics;
           electricalGroup.visible = st.showElectrical;
           wallMat.opacity = st.xrayWalls ? 0.34 : 0.92;
 
-          // Animação suave de abertura de portas e gavetas
           const targetDoorAngle = st.openCabinets ? -1.15 : 0;
           cabinetDoors.forEach((pivot, idx) => {
             const dir = idx % 2 === 0 ? 1 : -1;
@@ -807,7 +1646,6 @@
             drawer.position.z += (targetDrawerZ - drawer.position.z) * 0.1;
           });
 
-          // Posiciona câmera esférica
           camera.position.x = targetLookAt.x + spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
           camera.position.y = targetLookAt.y + spherical.radius * Math.cos(spherical.phi);
           camera.position.z = targetLookAt.z + spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta);
@@ -839,13 +1677,14 @@
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs text-[#E8D595] font-semibold mb-3">
                   <LucideIcon name="Box" className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Tecnologia BIM & Raio-X Predial Interativo</span>
+                  <span>{t.s3dBadge}</span>
                 </div>
                 <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-white">
-                  Explore seu Imóvel em <span className="gold-gradient-text italic">Dimensão 3D</span>
+                  {t.s3dTitle1}{' '}
+                  <span className="gold-gradient-text italic">{t.s3dTitle2}</span>
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
-                  Visualize ambientes, abra armários e ative a visão <strong className="text-neutral-200">Raio-X de Hidráulica, Gás e Elétrica</strong> antes de qualquer reforma ou instalação — evitando perfurações acidentais.
+                  {t.s3dDesc}
                 </p>
               </div>
 
@@ -854,24 +1693,21 @@
                 className="self-start lg:self-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B89225] text-[#0B0D10] font-bold text-xs sm:text-sm shadow-lg shadow-[#D4AF37]/20 hover:brightness-110 transition-all flex items-center gap-2"
               >
                 <LucideIcon name="Compass" className="w-4 h-4" />
-                <span>Solicitar Mapeamento 3D do Meu Imóvel</span>
+                <span>{t.s3dCta}</span>
               </button>
             </div>
 
-            {/* Painel Interativo 3D */}
             <div className="bg-[#11141B] border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
-              {/* Barra Superior de Ambientes & Camadas (Estilo App BIM 3D) */}
               <div className="p-4 bg-[#161A23] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
-                {/* Seletor de Ambientes */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[11px] uppercase tracking-wider text-neutral-400 mr-1.5 font-semibold">
-                    Ambientes:
+                    {t.s3dRoomsLabel}
                   </span>
                   {[
-                    { id: 'cozinha', label: 'Cozinha Gourmet' },
-                    { id: 'living', label: 'Living & Varanda' },
-                    { id: 'suite', label: 'Suíte Master' },
-                    { id: 'planta', label: 'Planta Aérea 3D' }
+                    { id: 'cozinha', label: t.roomCozinha },
+                    { id: 'living', label: t.roomLiving },
+                    { id: 'suite', label: t.roomSuite },
+                    { id: 'planta', label: t.roomPlanta }
                   ].map((room) => (
                     <button
                       key={room.id}
@@ -887,7 +1723,6 @@
                   ))}
                 </div>
 
-                {/* Interruptores de Camadas Técnicas (Raio-X) */}
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => setShowHydraulics((v) => !v)}
@@ -898,7 +1733,7 @@
                     }`}
                   >
                     <span className="w-2 h-2 rounded-full bg-sky-400" />
-                    <span>Hidráulica & Gás</span>
+                    <span>{t.layerHydraulics}</span>
                   </button>
 
                   <button
@@ -910,7 +1745,7 @@
                     }`}
                   >
                     <span className="w-2 h-2 rounded-full bg-rose-400" />
-                    <span>Rede Elétrica</span>
+                    <span>{t.layerElectrical}</span>
                   </button>
 
                   <button
@@ -921,7 +1756,7 @@
                         : 'bg-[#0B0D10] text-neutral-400 border-white/10'
                     }`}
                   >
-                    <span>{openCabinets ? 'Fechar Armários' : 'Abrir Armários & Gavetas'}</span>
+                    <span>{openCabinets ? t.layerCabinetsClose : t.layerCabinetsOpen}</span>
                   </button>
 
                   <button
@@ -932,45 +1767,42 @@
                         : 'bg-[#0B0D10] text-neutral-400 border-white/10'
                     }`}
                   >
-                    {xrayWalls ? 'Paredes Raio-X: ON' : 'Paredes Sólidas'}
+                    {xrayWalls ? t.layerWallsOn : t.layerWallsOff}
                   </button>
                 </div>
               </div>
 
-              {/* Viewport 3D WebGL */}
-              <div className="relative h-[430px] sm:h-[500px] w-full cursor-grab active:cursor-grabbing">
+              <div className="relative h-[430px] sm:h-[500px] w-full cursor-grab active:cursor-grabbing" dir="ltr">
                 <div ref={mountRef} className="w-full h-full" />
 
-                {/* Legenda Flutuante das Tubulações (como no vídeo) */}
                 <div className="absolute top-4 left-4 bg-[#0B0D10]/85 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 text-xs space-y-2 pointer-events-none">
                   <p className="font-bold text-white uppercase tracking-wider text-[10px]">
-                    Legenda Técnica BIM
+                    {t.legendTitle}
                   </p>
                   <div className="flex items-center gap-2 text-sky-300">
                     <span className="w-3 h-1.5 rounded-full bg-sky-400" />
-                    <span>Água Fria (Coluna / Pia)</span>
+                    <span>{t.legendWater}</span>
                   </div>
                   <div className="flex items-center gap-2 text-emerald-300">
                     <span className="w-3 h-1.5 rounded-full bg-emerald-400" />
-                    <span>Esgoto / Drenagem</span>
+                    <span>{t.legendDrain}</span>
                   </div>
                   <div className="flex items-center gap-2 text-amber-300">
                     <span className="w-3 h-1.5 rounded-full bg-amber-400" />
-                    <span>Ramal de Gás → Cooktop</span>
+                    <span>{t.legendGas}</span>
                   </div>
                   <div className="flex items-center gap-2 text-rose-300">
                     <span className="w-3 h-1.5 rounded-full bg-rose-400" />
-                    <span>Eletrodutos & Quadro</span>
+                    <span>{t.legendElec}</span>
                   </div>
                 </div>
 
-                {/* Dica de Interação */}
                 <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
                   <span className="px-3.5 py-1.5 rounded-full bg-[#0B0D10]/85 backdrop-blur-md border border-white/15 text-[11px] text-neutral-300">
-                    🖱️ Arraste para girar em 360° • Use o scroll para Zoom
+                    {t.s3dHint}
                   </span>
                   <span className="px-3.5 py-1.5 rounded-full bg-[#102A24]/90 border border-emerald-500/30 text-[11px] text-emerald-300 font-medium">
-                    ✓ Segurança Zero Furo Acidental • Aurea Arquitetura & Engenharia
+                    {t.s3dSafety}
                   </span>
                 </div>
               </div>
@@ -981,9 +1813,48 @@
     }
 
     // =========================================================================
-    // APLICAÇÃO PRINCIPAL
+    // APLICAÇÃO PRINCIPAL COM I18N GLOBAL
     // =========================================================================
     function App() {
+      const [lang, setLang] = useState('pt-BR');
+      const currentLangObj = useMemo(
+        () => LANGUAGES.find((l) => l.id === lang) || LANGUAGES[0],
+        [lang]
+      );
+
+      // Atualiza atributos <html lang="..." dir="..."> dinamicamente
+      useEffect(() => {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = currentLangObj.dir;
+      }, [lang, currentLangObj]);
+
+      const t = useMemo(() => TRANSLATIONS[lang] || TRANSLATIONS['pt-BR'], [lang]);
+
+      // Constrói catálogo localizado dinamicamente
+      const localizedServices = useMemo(() => {
+        const dict = SERVICE_LOCALES[lang] || SERVICE_LOCALES['en-US'];
+        return SERVICES_BASE.map((base) => {
+          const loc = dict[base.id] || SERVICE_LOCALES['en-US'][base.id];
+          return {
+            ...base,
+            category: loc.category,
+            title: loc.title,
+            fullDesc: loc.fullDesc,
+            specialist: {
+              ...base.specialist,
+              role: loc.role,
+              certifications: loc.certs
+            },
+            extraFieldLabel: loc.extraLabel,
+            extraFieldPlaceholder: loc.extraPh,
+            packages: base.pkgIds.map((pid, index) => ({
+              id: pid,
+              ...loc.pkgs[index]
+            }))
+          };
+        });
+      }, [lang]);
+
       const [activeView, setActiveView] = useState('concierge');
       const [selectedServiceId, setSelectedServiceId] = useState('arquitetura');
       const [selectedPackageId, setSelectedPackageId] = useState('arq-projeto-interiores');
@@ -1004,7 +1875,35 @@
       const [toastMessage, setToastMessage] = useState(null);
       const [workspaceFilter, setWorkspaceFilter] = useState('all');
 
-      const extendedDays = useMemo(() => generateExtendedCalendarDays(), []);
+      // Calendário de 60 dias localizado para o idioma ativo
+      const extendedDays = useMemo(() => {
+        const result = [];
+        const startDate = new Date(2026, 11, 1);
+        for (let i = 0; i < 60; i++) {
+          const d = new Date(startDate);
+          d.setDate(startDate.getDate() + i);
+          const yyyy = d.getFullYear();
+          const mm = String(d.getMonth() + 1).padStart(2, '0');
+          const dd = String(d.getDate()).padStart(2, '0');
+          const iso = `${yyyy}-${mm}-${dd}`;
+          const dayOfWeek = d.getDay();
+
+          let status = t.statusAvail;
+          if (dayOfWeek === 0) status = t.statusConsult;
+          else if (dayOfWeek === 6) status = t.statusPrime;
+          else if (i % 5 === 1) status = t.statusSlots;
+
+          result.push({
+            date: iso,
+            weekday: t.weekdays[dayOfWeek],
+            day: dd,
+            month: t.months[d.getMonth()],
+            monthKey: `${yyyy}-${mm}`,
+            status
+          });
+        }
+        return result;
+      }, [t]);
 
       const visibleDays = useMemo(() => {
         const startIdx = weekOffset * 6;
@@ -1031,8 +1930,8 @@
       };
 
       const currentService = useMemo(
-        () => SERVICES_DATA.find((s) => s.id === selectedServiceId) || SERVICES_DATA[0],
-        [selectedServiceId]
+        () => localizedServices.find((s) => s.id === selectedServiceId) || localizedServices[0],
+        [localizedServices, selectedServiceId]
       );
 
       const currentPackage = useMemo(
@@ -1043,7 +1942,7 @@
       );
 
       const handleSelectService = (serviceId, scrollToBooking = false, specificPkgId = null) => {
-        const srv = SERVICES_DATA.find((s) => s.id === serviceId);
+        const srv = localizedServices.find((s) => s.id === serviceId);
         setSelectedServiceId(serviceId);
         if (specificPkgId) {
           setSelectedPackageId(specificPkgId);
@@ -1058,18 +1957,13 @@
 
       const triggerToast = (title, subtitle) => {
         setToastMessage({ title, subtitle });
-        setTimeout(() => {
-          setToastMessage(null);
-        }, 4500);
+        setTimeout(() => setToastMessage(null), 4500);
       };
 
       const handleConfirmBooking = (e) => {
         e.preventDefault();
         if (!clientName.trim() || !condoAddress.trim() || !clientPhone.trim()) {
-          triggerToast(
-            'Campos obrigatórios pendentes',
-            'Por favor, informe seu nome, WhatsApp e endereço do condomínio.'
-          );
+          triggerToast('!', t.fieldName + ' / ' + t.fieldPhone);
           return;
         }
 
@@ -1088,20 +1982,15 @@
             serviceId: currentService.id,
             serviceTitle: currentService.title,
             packageName: currentPackage.name,
-            requestType: 'Visita Técnica & Orçamento',
             date: bookingDate,
             time: bookingTime,
             specialistName: currentService.specialist.name,
-            details:
-              serviceDetails.trim() ||
-              (currentService.id === 'housekeeping'
-                ? `Assinatura Olfativa: ${scentPreference}`
-                : 'Avaliação técnica no local'),
-            status: 'Visita Agendada',
+            details: serviceDetails.trim() || scentPreference,
+            status: 'Confirmed',
             workspaceSync: {
               calendarEventId: `cal_${Date.now().toString().slice(-6)}aurea`,
-              sheetRow: `Linha #${144 + bookingsList.length} • Aba Visitas & Orçamentos`,
-              driveFolder: `Drive/Clientes/${clientName.trim().split(' ')[0]}_${currentService.id}`,
+              sheetRow: `Row #${144 + bookingsList.length} • Google Sheets`,
+              driveFolder: `Drive/Clients/${clientName.trim().split(' ')[0]}_${currentService.id}`,
               whatsappSent: true
             }
           };
@@ -1115,29 +2004,28 @@
 
       const buildWhatsAppUrl = (booking) => {
         const message = [
-          `*AUREA CONCIERGE | SOLICITAÇÃO DE VISITA & ORÇAMENTO PRIME*`,
-          `Protocolo: *${booking.id}*`,
+          `*AUREA CONCIERGE [${lang.toUpperCase()}] | VIP VISIT & QUOTE*`,
+          `Protocol: *${booking.id}*`,
           `------------------------------------`,
-          `*Cliente:* ${booking.clientName}`,
-          `*WhatsApp do Cliente:* ${booking.phone}`,
-          `*Residência:* ${booking.condo}`,
-          `*Área / Especialidade:* ${booking.serviceTitle}`,
-          `*Escopo Solicitado:* ${booking.packageName}`,
-          `*Detalhes do Imóvel:* ${booking.details}`,
-          `*Data & Horário da Visita:* ${booking.date.split('-').reverse().join('/')} às ${booking.time}`,
-          `*Especialista Titular:* ${booking.specialistName} (5.0★)`,
+          `*Client:* ${booking.clientName}`,
+          `*WhatsApp:* ${booking.phone}`,
+          `*Property:* ${booking.condo}`,
+          `*Specialty:* ${booking.serviceTitle}`,
+          `*Scope:* ${booking.packageName}`,
+          `*Details:* ${booking.details}`,
+          `*Date & Time:* ${booking.date.split('-').reverse().join('/')} @ ${booking.time}`,
+          `*Lead Specialist:* ${booking.specialistName} (5.0★)`,
           `------------------------------------`,
-          `✅ _Visita técnica sincronizada com Google Calendar & Drive_`,
-          `_Aguardando envio de proposta personalizada após vistoria._`
+          `✅ _Synced with Google Calendar & Drive_`
         ].join('\n');
 
         return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       };
 
       const directConciergeWhatsAppUrl = useMemo(() => {
-        const text = `Olá! Gostaria de agendar uma visita técnica e solicitar um orçamento personalizado da Aurea Concierge (${currentService.title}).`;
+        const text = `[${lang}] Hello Aurea Concierge! I would like to schedule a technical visit & custom quote for: ${currentService.title}.`;
         return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-      }, [currentService.title]);
+      }, [lang, currentService.title]);
 
       const filteredBookings = useMemo(() => {
         if (workspaceFilter === 'all') return bookingsList;
@@ -1151,15 +2039,15 @@
             href={directConciergeWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Solicitar Orçamento no WhatsApp"
+            aria-label="WhatsApp Concierge"
             className="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-[#12161E] hover:bg-[#16221C] border border-[#25D366]/50 px-4 py-3 rounded-full shadow-2xl shadow-black/60 transition-all"
           >
             <span className="w-9 h-9 rounded-full bg-[#25D366] text-[#071A0E] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
               <LucideIcon name="MessageSquare" className="w-5 h-5" />
             </span>
-            <div className="hidden sm:block pr-1 text-left">
+            <div className="hidden sm:block pr-1 text-left" dir="ltr">
               <span className="block text-[10px] uppercase tracking-widest text-emerald-400 font-bold">
-                Orçamento & Visita VIP
+                {t.floatBadge}
               </span>
               <span className="block text-xs font-semibold text-white">
                 {OFFICIAL_WHATSAPP_DISPLAY}
@@ -1177,15 +2065,45 @@
                 <p className="text-sm font-semibold text-white">{toastMessage.title}</p>
                 <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">{toastMessage.subtitle}</p>
               </div>
-              <button
-                onClick={() => setToastMessage(null)}
-                className="text-neutral-500 hover:text-white p-1"
-                aria-label="Fechar aviso"
-              >
+              <button onClick={() => setToastMessage(null)} className="text-neutral-500 hover:text-white p-1">
                 <LucideIcon name="X" className="w-4 h-4" />
               </button>
             </div>
           )}
+
+          {/* BARRA GLOBAL DE IDIOMAS (i18n SELECTOR COM ID, BANDEIRA E NACIONALIDADE) */}
+          <div className="bg-[#07090C] border-b border-white/10 py-2 px-4" dir="ltr">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+              <div className="hidden md:flex items-center gap-2 text-[11px] text-neutral-400 shrink-0">
+                <LucideIcon name="Globe" className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span className="uppercase tracking-widest font-semibold text-[#E8D595]">Global Edition</span>
+              </div>
+
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                {LANGUAGES.map((item) => {
+                  const isActive = lang === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      id={`lang-btn-${item.id}`}
+                      data-lang-id={item.id}
+                      onClick={() => setLang(item.id)}
+                      title={`${item.nationality} — ${item.label} (${item.id})`}
+                      className={`px-2.5 py-1 rounded-lg border text-[11px] transition-all flex items-center gap-1.5 shrink-0 ${
+                        isActive
+                          ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-white font-semibold shadow-sm'
+                          : 'bg-[#101319] border-white/10 text-neutral-400 hover:text-white hover:border-white/25'
+                      }`}
+                    >
+                      <span className="text-sm leading-none">{item.flag}</span>
+                      <span className="font-mono text-[10px] text-[#D4AF37] font-bold">{item.id}</span>
+                      <span className="hidden sm:inline text-neutral-300">• {item.nationality}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
 
           {/* HEADER */}
           <header className="sticky top-0 z-40 glass-panel border-b border-white/10">
@@ -1212,7 +2130,7 @@
                   </div>
                   <div className="flex items-center gap-2">
                     <p className="text-[11px] text-neutral-400 tracking-widest uppercase">
-                      Arquitetura 3D & Gestão Residencial
+                      {t.brandSub}
                     </p>
                     <span className="hidden xl:inline-block text-[10px] text-[#D4AF37]/80 font-medium tracking-wide">
                       • Designed by Eng° Produção Alan Gondim
@@ -1228,7 +2146,7 @@
                     className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-[#E8D595] bg-[#D4AF37]/10 border border-[#D4AF37]/30 hover:bg-[#D4AF37]/20 transition-all"
                   >
                     <LucideIcon name="Box" className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    <span>Simulador 3D Raio-X</span>
+                    <span>{t.sim3dNav}</span>
                   </a>
                 )}
 
@@ -1242,7 +2160,7 @@
                     }`}
                   >
                     <LucideIcon name="Sparkles" className="w-4 h-4" />
-                    <span>Portal Prime</span>
+                    <span>{t.portalBtn}</span>
                   </button>
                   <button
                     onClick={() => setActiveView('workspace')}
@@ -1253,8 +2171,8 @@
                     }`}
                   >
                     <LucideIcon name="Layers" className="w-4 h-4" />
-                    <span className="hidden sm:inline">Workspace + WhatsApp Hub</span>
-                    <span className="sm:hidden">Workspace</span>
+                    <span className="hidden sm:inline">{t.workspaceBtn}</span>
+                    <span className="sm:hidden">{t.workspaceBtnShort}</span>
                     <span className="ml-1 px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500/20 text-emerald-300">
                       {bookingsList.length}
                     </span>
@@ -1272,7 +2190,7 @@
                 <div className="absolute inset-0 z-0">
                   <img
                     src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85"
-                    alt="Residência contemporânea de alto padrão"
+                    alt="Prime Residence"
                     className="w-full h-full object-cover opacity-30 scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10] via-[#0B0D10]/90 to-[#0B0D10]/55" />
@@ -1283,18 +2201,16 @@
                   <div className="max-w-3xl">
                     <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#102A24]/90 border border-[#D4AF37]/35 text-xs text-[#E8D595] mb-6">
                       <LucideIcon name="ShieldCheck" className="w-4 h-4 text-[#D4AF37]" />
-                      <span>Arquitetura 3D • Engenharia • Governança & Gestão Residencial</span>
+                      <span>{t.heroBadge}</span>
                     </div>
 
-                    <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.12] tracking-tight">
-                      Projetamos, transformamos e cuidamos do seu lar{' '}
-                      <span className="gold-gradient-text italic">pronto para viver.</span>
+                    <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.14] tracking-tight">
+                      {t.heroTitle1}{' '}
+                      <span className="gold-gradient-text italic">{t.heroTitleHighlight}</span>
                     </h1>
 
                     <p className="mt-6 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl font-light">
-                      De projetos arquitetônicos com mapeamento 3D de instalações ocultas ao
-                      housekeeping pós-obra, paisagismo, pintura fina e estética de frota no
-                      condomínio. Agende uma visita técnica e receba uma proposta sob medida.
+                      {t.heroDesc}
                     </p>
 
                     <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -1302,7 +2218,7 @@
                         href="#booking-hub"
                         className="px-7 py-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B99324] text-[#0B0D10] font-semibold text-sm sm:text-base shadow-xl shadow-[#D4AF37]/20 hover:brightness-110 transition-all flex items-center gap-2.5"
                       >
-                        <span>Agendar Visita & Orçamento</span>
+                        <span>{t.ctaVisit}</span>
                         <LucideIcon name="ArrowRight" className="w-4 h-4" />
                       </a>
 
@@ -1311,68 +2227,56 @@
                         className="px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-[#D4AF37]/40 text-sm sm:text-base font-medium transition-all flex items-center gap-2.5"
                       >
                         <LucideIcon name="Box" className="w-4 h-4 text-[#D4AF37]" />
-                        <span>Explorar Maquete 3D Raio-X</span>
+                        <span>{t.cta3d}</span>
                       </a>
                     </div>
 
                     <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6">
                       <div>
-                        <p className="font-serif-luxury text-2xl font-semibold text-[#D4AF37]">BIM 3D</p>
-                        <p className="text-xs text-neutral-400 mt-1">
-                          Mapeamento de hidráulica, gás e elétrica antes de furar ou reformar
-                        </p>
+                        <p className="font-serif-luxury text-2xl font-semibold text-[#D4AF37]">{t.kpi1Title}</p>
+                        <p className="text-xs text-neutral-400 mt-1">{t.kpi1Desc}</p>
                       </div>
                       <div>
-                        <p className="font-serif-luxury text-2xl font-semibold text-white">Sob Medida</p>
-                        <p className="text-xs text-neutral-400 mt-1">
-                          Visita diagnóstica com especialista titular e orçamento detalhado
-                        </p>
+                        <p className="font-serif-luxury text-2xl font-semibold text-white">{t.kpi2Title}</p>
+                        <p className="text-xs text-neutral-400 mt-1">{t.kpi2Desc}</p>
                       </div>
                       <div>
-                        <p className="font-serif-luxury text-2xl font-semibold text-white">100% Seguro</p>
-                        <p className="text-xs text-neutral-400 mt-1">
-                          Envio prévio de RG/Placa da equipe para liberação em condomínios
-                        </p>
+                        <p className="font-serif-luxury text-2xl font-semibold text-white">{t.kpi3Title}</p>
+                        <p className="text-xs text-neutral-400 mt-1">{t.kpi3Desc}</p>
                       </div>
                       <div>
-                        <p className="font-serif-luxury text-2xl font-semibold text-emerald-400">
-                          Workspace
-                        </p>
-                        <p className="text-xs text-neutral-400 mt-1">
-                          Cronograma, plantas 3D e relatórios salvos no Google Drive VIP
-                        </p>
+                        <p className="font-serif-luxury text-2xl font-semibold text-emerald-400">{t.kpi4Title}</p>
+                        <p className="text-xs text-neutral-400 mt-1">{t.kpi4Desc}</p>
                       </div>
                     </div>
                   </div>
                 </div>
               </section>
 
-              {/* ESTÚDIO INTERATIVO 3D (THREE.JS / WEBGL) */}
+              {/* ESTÚDIO INTERATIVO 3D */}
               <Interactive3DStudio
+                t={t}
                 onRequestVisit={() => handleSelectService('arquitetura', true, 'arq-mapeamento-3d')}
               />
 
-              {/* CATÁLOGO DOS 5 PILARES DE SERVIÇOS (SEM PREÇOS FIXOS) */}
+              {/* CATÁLOGO DOS 5 PILARES */}
               <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                   <div>
                     <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">
-                      Curadoria Arquitetônica & Operacional
+                      {t.catTag}
                     </span>
                     <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-white mt-2">
-                      Cinco Pilares do Cuidado Residencial
+                      {t.catTitle}
                     </h2>
                   </div>
-                  <p className="text-sm text-neutral-400 max-w-md">
-                    Cada frente é conduzida por um especialista titular com vistoria técnica
-                    personalizada e proposta elaborada conforme a realidade do seu imóvel.
-                  </p>
+                  <p className="text-sm text-neutral-400 max-w-md">{t.catSub}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {SERVICES_DATA.map((service, idx) => {
+                  {localizedServices.map((service, idx) => {
                     const isSelected = service.id === selectedServiceId;
-                    const isFeaturedFull = idx === 0; // Destaque para Arquitetura & 3D
+                    const isFeaturedFull = idx === 0;
 
                     return (
                       <div
@@ -1402,7 +2306,7 @@
 
                             {isSelected && (
                               <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#D4AF37] text-[#0B0D10] text-xs font-bold">
-                                Selecionado
+                                {t.selectedBadge}
                               </div>
                             )}
 
@@ -1428,7 +2332,7 @@
                                   <span>{service.specialist.rating}</span>
                                 </div>
                                 <p className="text-[10px] text-neutral-400">
-                                  {service.specialist.reviews} projetos
+                                  {service.specialist.reviews} {t.projectsLabel}
                                 </p>
                               </div>
                             </div>
@@ -1444,9 +2348,9 @@
                               </p>
 
                               <div className="mt-4 flex flex-wrap gap-2">
-                                {service.specialist.certifications.map((cert, idx) => (
+                                {service.specialist.certifications.map((cert, i) => (
                                   <span
-                                    key={idx}
+                                    key={i}
                                     className="text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-neutral-300 border border-white/10"
                                   >
                                     ✓ {cert}
@@ -1458,11 +2362,9 @@
                             <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
                               <div>
                                 <span className="text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold block">
-                                  Atendimento Exclusivo
+                                  {t.exclusiveService}
                                 </span>
-                                <span className="text-xs text-neutral-300">
-                                  Visita diagnóstica & orçamento personalizado
-                                </span>
+                                <span className="text-xs text-neutral-300">{t.diagnosticLabel}</span>
                               </div>
 
                               <button
@@ -1472,7 +2374,7 @@
                                 }}
                                 className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-[#D4AF37] text-white hover:text-[#0B0D10] text-xs sm:text-sm font-semibold transition-all flex items-center gap-2"
                               >
-                                <span>Agendar Visita & Orçamento</span>
+                                <span>{t.cardCta}</span>
                                 <LucideIcon name="ChevronRight" className="w-4 h-4" />
                               </button>
                             </div>
@@ -1484,7 +2386,7 @@
                 </div>
               </section>
 
-              {/* BOOKING HUB — AGENDAMENTO DE VISITA TÉCNICA & ORÇAMENTO */}
+              {/* BOOKING HUB */}
               <section
                 id="booking-hub"
                 className="py-20 bg-[#090B0E] border-t border-b border-white/10 relative"
@@ -1493,20 +2395,17 @@
                   <div className="max-w-3xl mb-12">
                     <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37] mb-2">
                       <LucideIcon name="Calendar" className="w-4 h-4" />
-                      <span>Concierge Scheduling • Visita Técnica & Orçamento</span>
+                      <span>{t.bookTag}</span>
                     </div>
                     <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-white">
-                      Agende sua Visita Técnica & Solicite Orçamento
+                      {t.bookTitle}
                     </h2>
-                    <p className="text-sm sm:text-base text-neutral-400 mt-2">
-                      Escolha a especialidade, o escopo desejado e a melhor data na janela de 60 dias do{' '}
-                      <strong className="text-neutral-200">Google Calendar</strong> do especialista titular.
-                    </p>
+                    <p className="text-sm sm:text-base text-neutral-400 mt-2">{t.bookSub}</p>
                   </div>
 
-                  {/* Abas Rápidas das 5 Especialidades */}
+                  {/* Abas Rápidas */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
-                    {SERVICES_DATA.map((srv) => {
+                    {localizedServices.map((srv) => {
                       const active = srv.id === selectedServiceId;
                       return (
                         <button
@@ -1520,9 +2419,7 @@
                         >
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                              active
-                                ? 'bg-[#D4AF37] text-[#0B0D10]'
-                                : 'bg-white/5 text-neutral-300'
+                              active ? 'bg-[#D4AF37] text-[#0B0D10]' : 'bg-white/5 text-neutral-300'
                             }`}
                           >
                             <LucideIcon name={srv.iconName} className="w-4 h-4" />
@@ -1537,7 +2434,6 @@
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    {/* FORMULÁRIO */}
                     <form
                       onSubmit={handleConfirmBooking}
                       className="lg:col-span-7 bg-[#12151C] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-8"
@@ -1546,9 +2442,9 @@
                       <div>
                         <div className="flex items-center justify-between mb-4">
                           <label className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
-                            1. Selecione o Escopo da Visita / Projeto
+                            {t.step1Title}
                           </label>
-                          <span className="text-xs text-emerald-400">Orçamento sem compromisso</span>
+                          <span className="text-xs text-emerald-400">{t.step1Note}</span>
                         </div>
 
                         <div className="space-y-3">
@@ -1568,14 +2464,10 @@
                                   <div className="flex items-center gap-3">
                                     <div
                                       className={`w-5 h-5 rounded-full border flex items-center justify-center ${
-                                        isPkgSelected
-                                          ? 'border-[#D4AF37] bg-[#D4AF37]'
-                                          : 'border-neutral-600'
+                                        isPkgSelected ? 'border-[#D4AF37] bg-[#D4AF37]' : 'border-neutral-600'
                                       }`}
                                     >
-                                      {isPkgSelected && (
-                                        <LucideIcon name="Check" className="w-3 h-3 text-[#0B0D10]" />
-                                      )}
+                                      {isPkgSelected && <LucideIcon name="Check" className="w-3 h-3 text-[#0B0D10]" />}
                                     </div>
                                     <div>
                                       <h4 className="text-base font-semibold text-white">{pkg.name}</h4>
@@ -1592,10 +2484,7 @@
 
                                 <ul className="mt-3.5 pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
                                   {pkg.includes.map((item, i) => (
-                                    <li
-                                      key={i}
-                                      className="text-xs text-neutral-300 flex items-start gap-2"
-                                    >
+                                    <li key={i} className="text-xs text-neutral-300 flex items-start gap-2">
                                       <LucideIcon name="CheckCircle2" className="w-3.5 h-3.5 text-emerald-400 mt-0.5" />
                                       <span>{item}</span>
                                     </li>
@@ -1607,15 +2496,15 @@
                         </div>
                       </div>
 
-                      {/* Passo 2: CALENDÁRIO ESTENDIDO 60 DIAS */}
+                      {/* Passo 2: Calendário 60 dias */}
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                           <label className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
-                            2. Data & Horário da Visita Técnica (Janela 60 Dias)
+                            {t.step2Title}
                           </label>
                           <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                            Agenda de {currentService.specialist.name.split(' ')[0]} online
+                            {currentService.specialist.name.split(' ')[0]} • {t.agendaOnline}
                           </span>
                         </div>
 
@@ -1630,7 +2519,7 @@
                                   : 'text-neutral-400 hover:text-white bg-white/5'
                               }`}
                             >
-                              Dez/2026
+                              {t.months[11]}/2026
                             </button>
                             <button
                               type="button"
@@ -1641,14 +2530,12 @@
                                   : 'text-neutral-400 hover:text-white bg-white/5'
                               }`}
                             >
-                              Jan/2027
+                              {t.months[0]}/2027
                             </button>
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <label className="text-[11px] text-neutral-400 hidden sm:inline">
-                              Data exata:
-                            </label>
+                            <label className="text-[11px] text-neutral-400 hidden sm:inline">{t.exactDate}</label>
                             <input
                               type="date"
                               value={bookingDate}
@@ -1657,13 +2544,12 @@
                               className="px-2.5 py-1 rounded-lg bg-[#141820] border border-white/15 text-xs text-white focus:outline-none focus:border-[#D4AF37]"
                             />
 
-                            <div className="flex items-center gap-1 pl-1 border-l border-white/10">
+                            <div className="flex items-center gap-1 pl-1 border-l border-white/10" dir="ltr">
                               <button
                                 type="button"
                                 disabled={weekOffset === 0}
                                 onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
-                                title="Semana anterior"
-                                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white disabled:opacity-30 transition-all"
                               >
                                 <LucideIcon name="ChevronLeft" className="w-4 h-4" />
                               </button>
@@ -1674,8 +2560,7 @@
                                 type="button"
                                 disabled={weekOffset >= maxWeekOffset}
                                 onClick={() => setWeekOffset((w) => Math.min(maxWeekOffset, w + 1))}
-                                title="Próxima semana"
-                                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white disabled:opacity-30 transition-all"
                               >
                                 <LucideIcon name="ChevronRight" className="w-4 h-4" />
                               </button>
@@ -1697,11 +2582,7 @@
                                     : 'bg-[#0D1015] text-white border-white/10 hover:border-white/30'
                                 }`}
                               >
-                                <span
-                                  className={`block text-[10px] uppercase ${
-                                    selected ? 'text-[#0B0D10]/80' : 'text-neutral-400'
-                                  }`}
-                                >
+                                <span className={`block text-[10px] uppercase ${selected ? 'text-[#0B0D10]/80' : 'text-neutral-400'}`}>
                                   {d.weekday}
                                 </span>
                                 <span className="block text-lg font-serif-luxury font-bold my-0.5">
@@ -1711,7 +2592,7 @@
                                   className={`block text-[10px] truncate ${
                                     selected
                                       ? 'text-[#0B0D10] font-semibold'
-                                      : d.status === 'Sob Consulta'
+                                      : d.status === t.statusConsult
                                       ? 'text-amber-400'
                                       : 'text-emerald-400'
                                   }`}
@@ -1741,7 +2622,7 @@
                                 }`}
                               >
                                 <LucideIcon name="Clock" className="w-3.5 h-3.5" />
-                                <span>{slot.available ? slot.label : `${slot.time} • Ocupado`}</span>
+                                <span>{slot.available ? `${slot.time} • ${t.statusAvail}` : `${slot.time} • ${t.occupied}`}</span>
                               </button>
                             );
                           })}
@@ -1751,57 +2632,49 @@
                       {/* Passo 3 */}
                       <div className="space-y-4 pt-2 border-t border-white/10">
                         <label className="block text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
-                          3. Dados do Titular & Liberação em Condomínio
+                          {t.step3Title}
                         </label>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-xs text-neutral-400 mb-1.5">
-                              Nome Completo do Titular *
-                            </label>
+                            <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldName}</label>
                             <input
                               type="text"
                               required
                               value={clientName}
                               onChange={(e) => setClientName(e.target.value)}
-                              placeholder="Ex: Dr. Roberto Andrade"
+                              placeholder={t.fieldNamePh}
                               className="w-full px-4 py-3 rounded-xl bg-[#0B0D10] border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs text-neutral-400 mb-1.5">
-                              Seu WhatsApp para Envio da Proposta *
-                            </label>
+                            <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldPhone}</label>
                             <input
                               type="tel"
                               required
                               value={clientPhone}
                               onChange={(e) => setClientPhone(e.target.value)}
-                              placeholder="Ex: (81) 98709-1982"
+                              placeholder="+55 (81) 98709-1982"
                               className="w-full px-4 py-3 rounded-xl bg-[#0B0D10] border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-xs text-neutral-400 mb-1.5">
-                            Condomínio / Edifício / Torre e Unidade *
-                          </label>
+                          <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldCondo}</label>
                           <input
                             type="text"
                             required
                             value={condoAddress}
                             onChange={(e) => setCondoAddress(e.target.value)}
-                            placeholder="Ex: Condomínio Reserva do Paiva, Quadra C, Casa 08"
+                            placeholder={t.fieldCondoPh}
                             className="w-full px-4 py-3 rounded-xl bg-[#0B0D10] border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs text-neutral-400 mb-1.5">
-                            {currentService.extraFieldLabel}
-                          </label>
+                          <label className="block text-xs text-neutral-400 mb-1.5">{currentService.extraFieldLabel}</label>
                           <input
                             type="text"
                             value={serviceDetails}
@@ -1813,26 +2686,16 @@
 
                         {currentService.id === 'housekeeping' && (
                           <div>
-                            <label className="block text-xs text-neutral-400 mb-1.5">
-                              Assinatura Olfativa Final (Aromatização do Imóvel Pronto para Morar)
-                            </label>
+                            <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldScent}</label>
                             <select
                               value={scentPreference}
                               onChange={(e) => setScentPreference(e.target.value)}
                               className="w-full px-4 py-3 rounded-xl bg-[#0B0D10] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
                             >
-                              <option value="Chá Branco & Figo Mediterrâneo">
-                                Chá Branco & Figo Mediterrâneo (Fresco & Sofisticado)
-                              </option>
-                              <option value="Madeira do Oriente & Âmbar">
-                                Madeira do Oriente & Âmbar (Acolhedor & Amadeirado)
-                              </option>
-                              <option value="Flor de Laranjeira & Alecrim">
-                                Flor de Laranjeira & Alecrim (Botânico & Revigorante)
-                              </option>
-                              <option value="Neutro / Hipoalergênico sem fragrância">
-                                Neutro / Hipoalergênico (Zero Fragrância)
-                              </option>
+                              <option value="White Tea & Mediterranean Fig">White Tea & Mediterranean Fig</option>
+                              <option value="Oud Wood & Warm Amber">Oud Wood & Warm Amber</option>
+                              <option value="Orange Blossom & Rosemary">Orange Blossom & Rosemary</option>
+                              <option value="Hypoallergenic Fragrance-Free">Hypoallergenic Fragrance-Free</option>
                             </select>
                           </div>
                         )}
@@ -1847,15 +2710,15 @@
                           <>
                             <LucideIcon name="RefreshCw" className="w-5 h-5 animate-spin" />
                             <span>
-                              {syncStep === 1 && 'Bloqueando horário no Google Calendar...'}
-                              {syncStep === 2 && 'Registrando Solicitação de Orçamento no Sheets...'}
-                              {syncStep === 3 && 'Conectando ao WhatsApp Concierge...'}
+                              {syncStep === 1 && t.sync1}
+                              {syncStep === 2 && t.sync2}
+                              {syncStep === 3 && t.sync3}
                             </span>
                           </>
                         ) : (
                           <>
                             <LucideIcon name="ShieldCheck" className="w-5 h-5" />
-                            <span>Agendar Visita Técnica & Solicitar Orçamento</span>
+                            <span>{t.submitBtn}</span>
                           </>
                         )}
                       </button>
@@ -1879,47 +2742,39 @@
                             />
                             <div>
                               <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] font-bold">
-                                Especialista Titular
+                                {t.leadSpecialist}
                               </span>
-                              <h4 className="text-base font-bold text-white">
-                                {currentService.specialist.name}
-                              </h4>
+                              <h4 className="text-base font-bold text-white">{currentService.specialist.name}</h4>
                               <p className="text-xs text-neutral-300">{currentService.specialist.role}</p>
                             </div>
                           </div>
                         </div>
 
                         <div className="p-6 space-y-4">
-                          <div className="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-[#0B0D10] border border-white/10">
-                            <span className="text-neutral-400">Concierge WhatsApp:</span>
-                            <span className="font-mono text-emerald-400">
-                              {OFFICIAL_WHATSAPP_DISPLAY}
-                            </span>
+                          <div className="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-[#0B0D10] border border-white/10" dir="ltr">
+                            <span className="text-neutral-400">WhatsApp Concierge:</span>
+                            <span className="font-mono text-emerald-400">{OFFICIAL_WHATSAPP_DISPLAY}</span>
                           </div>
 
                           <div className="space-y-2.5 pt-2">
-                            <div className="flex justify-between text-sm">
-                              <span className="text-neutral-400">Especialidade:</span>
-                              <span className="text-white font-medium text-right">
-                                {currentService.title}
-                              </span>
+                            <div className="flex justify-between text-sm gap-2">
+                              <span className="text-neutral-400">{t.summarySpec}</span>
+                              <span className="text-white font-medium text-right">{currentService.title}</span>
                             </div>
-                            <div className="flex justify-between text-sm">
-                              <span className="text-neutral-400">Escopo:</span>
-                              <span className="text-white font-medium text-right">
-                                {currentPackage.name}
-                              </span>
+                            <div className="flex justify-between text-sm gap-2">
+                              <span className="text-neutral-400">{t.summaryScope}</span>
+                              <span className="text-white font-medium text-right">{currentPackage.name}</span>
                             </div>
-                            <div className="flex justify-between text-sm">
-                              <span className="text-neutral-400">Data da Visita:</span>
+                            <div className="flex justify-between text-sm gap-2">
+                              <span className="text-neutral-400">{t.summaryDate}</span>
                               <span className="text-[#D4AF37] font-semibold">
-                                {bookingDate.split('-').reverse().join('/')} às {bookingTime}
+                                {bookingDate.split('-').reverse().join('/')} • {bookingTime}
                               </span>
                             </div>
-                            <div className="pt-3 border-t border-white/10 flex justify-between items-center">
-                              <span className="text-sm text-neutral-300">Modalidade:</span>
+                            <div className="pt-3 border-t border-white/10 flex justify-between items-center gap-2">
+                              <span className="text-sm text-neutral-300">{t.summaryMod}</span>
                               <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">
-                                Visita Técnica + Proposta Sob Medida
+                                {t.summaryModVal}
                               </span>
                             </div>
                           </div>
@@ -1929,41 +2784,22 @@
                       <div className="bg-gradient-to-br from-[#102A24] to-[#0E1615] border border-emerald-500/25 rounded-3xl p-6">
                         <h4 className="text-sm font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
                           <LucideIcon name="Layers" className="w-4 h-4" />
-                          <span>Protocolo de Atendimento Prime</span>
+                          <span>{t.protoTitle}</span>
                         </h4>
-                        <p className="text-xs text-neutral-300 mt-1.5 leading-relaxed">
-                          Como funciona após a solicitação da sua visita técnica:
-                        </p>
+                        <p className="text-xs text-neutral-300 mt-1.5 leading-relaxed">{t.protoSub}</p>
 
-                        <div className="mt-4 space-y-3">
-                          <div className="flex items-start gap-3 text-xs">
-                            <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold">
-                              1
-                            </div>
-                            <p className="text-neutral-200">
-                              <strong className="text-white">Google Calendar:</strong> Reserva o horário do
-                              especialista titular e envia o convite oficial.
-                            </p>
+                        <div className="mt-4 space-y-3 text-xs text-neutral-200">
+                          <div className="flex items-start gap-3">
+                            <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold">1</span>
+                            <p>{t.proto1}</p>
                           </div>
-
-                          <div className="flex items-start gap-3 text-xs">
-                            <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold">
-                              2
-                            </div>
-                            <p className="text-neutral-200">
-                              <strong className="text-white">WhatsApp Portaria:</strong> Envia credenciais
-                              e documento do profissional 1h antes para liberação no condomínio.
-                            </p>
+                          <div className="flex items-start gap-3">
+                            <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold">2</span>
+                            <p>{t.proto2}</p>
                           </div>
-
-                          <div className="flex items-start gap-3 text-xs">
-                            <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold">
-                              3
-                            </div>
-                            <p className="text-neutral-200">
-                              <strong className="text-white">Diagnóstico & Orçamento:</strong> Levantamento
-                              técnico no local (com opção de Maquete 3D Raio-X) e envio da proposta detalhada.
-                            </p>
+                          <div className="flex items-start gap-3">
+                            <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 font-bold">3</span>
+                            <p>{t.proto3}</p>
                           </div>
                         </div>
                       </div>
@@ -1981,27 +2817,21 @@
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Google Workspace & WhatsApp {OFFICIAL_WHATSAPP_DISPLAY} Conectados</span>
+                    <span>{t.wsLive} ({OFFICIAL_WHATSAPP_DISPLAY})</span>
                   </div>
-                  <h1 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-white">
-                    Centro de Comando Operacional
-                  </h1>
-                  <p className="text-sm text-neutral-400 mt-1">
-                    Gestão integrada de visitas técnicas, projetos 3D BIM, orçamentos sob medida e
-                    ordens de serviço sincronizadas com Google Workspace e WhatsApp.
-                  </p>
+                  <h1 className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-white">{t.wsTitle}</h1>
+                  <p className="text-sm text-neutral-400 mt-1">{t.wsSub}</p>
                 </div>
 
                 <button
                   onClick={() => setActiveView('concierge')}
                   className="self-start lg:self-auto px-5 py-3 rounded-xl bg-[#D4AF37] text-[#0B0D10] font-semibold text-sm hover:brightness-110 transition-all flex items-center gap-2"
                 >
-                  <span>+ Nova Visita / Orçamento</span>
+                  <span>{t.wsNewBtn}</span>
                   <LucideIcon name="ArrowRight" className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Filtros */}
               <div className="flex flex-wrap items-center justify-between gap-4 my-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -2012,9 +2842,9 @@
                         : 'bg-[#12151C] text-neutral-300 border border-white/10 hover:border-white/25'
                     }`}
                   >
-                    Todas as Solicitações ({bookingsList.length})
+                    {t.wsFilterAll} ({bookingsList.length})
                   </button>
-                  {SERVICES_DATA.map((s) => (
+                  {localizedServices.map((s) => (
                     <button
                       key={s.id}
                       onClick={() => setWorkspaceFilter(s.id)}
@@ -2024,13 +2854,12 @@
                           : 'bg-[#12151C] text-neutral-300 border border-white/10 hover:border-white/25'
                       }`}
                     >
-                      {s.title.split('&')[0].trim()}
+                      {s.title}
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Lista de Solicitações */}
               <div className="space-y-4">
                 {filteredBookings.map((item) => (
                   <div
@@ -2047,8 +2876,7 @@
                             ● {item.status}
                           </span>
                           <span className="text-xs text-neutral-400">
-                            Visita em {item.date.split('-').reverse().join('/')} às{' '}
-                            <strong className="text-white">{item.time}</strong>
+                            {t.wsVisitAt} {item.date.split('-').reverse().join('/')} • <strong className="text-white">{item.time}</strong>
                           </span>
                         </div>
 
@@ -2059,27 +2887,26 @@
                             <LucideIcon name="Building2" className="w-3.5 h-3.5 text-[#D4AF37]" />
                             {item.condo}
                           </span>
-                          <span className="flex items-center gap-1.5">
+                          <span className="flex items-center gap-1.5" dir="ltr">
                             <LucideIcon name="Phone" className="w-3.5 h-3.5 text-emerald-400" />
                             {item.phone}
                           </span>
                         </div>
 
                         <div className="pt-2 text-xs text-neutral-400">
-                          <strong className="text-neutral-200">{item.serviceTitle}</strong> —{' '}
-                          {item.packageName} ({item.details})
+                          <strong className="text-neutral-200">{item.serviceTitle}</strong> — {item.packageName} ({item.details})
                         </div>
                       </div>
 
                       <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 border-white/10">
-                        <div className="text-left lg:text-right space-y-1">
+                        <div className="text-left lg:text-right space-y-1" dir="ltr">
                           <p className="text-[11px] font-mono text-blue-300 flex items-center lg:justify-end gap-1.5">
                             <LucideIcon name="Calendar" className="w-3.5 h-3.5" />
-                            <span>Calendar ID: {item.workspaceSync.calendarEventId}</span>
+                            <span>Calendar: {item.workspaceSync.calendarEventId}</span>
                           </p>
                           <p className="text-[11px] font-mono text-emerald-300 flex items-center lg:justify-end gap-1.5">
                             <LucideIcon name="FileSpreadsheet" className="w-3.5 h-3.5" />
-                            <span>Sheets: {item.workspaceSync.sheetRow}</span>
+                            <span>{item.workspaceSync.sheetRow}</span>
                           </p>
                           <p className="text-[11px] font-mono text-amber-300 flex items-center lg:justify-end gap-1.5">
                             <LucideIcon name="FolderCheck" className="w-3.5 h-3.5" />
@@ -2091,13 +2918,13 @@
                           <button
                             onClick={() =>
                               triggerToast(
-                                `Credenciais enviadas para ${item.condo}`,
-                                `Dados de ${item.specialistName} disparados via WhatsApp (${OFFICIAL_WHATSAPP_DISPLAY}).`
+                                t.wsReleaseGate,
+                                `${item.specialistName} → ${item.condo} (${OFFICIAL_WHATSAPP_DISPLAY})`
                               )
                             }
                             className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-medium text-white transition-all"
                           >
-                            Liberar Portaria
+                            {t.wsReleaseGate}
                           </button>
 
                           <a
@@ -2107,7 +2934,7 @@
                             className="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#071A0E] font-bold text-xs transition-all flex items-center gap-2 shadow-lg shadow-[#25D366]/15"
                           >
                             <LucideIcon name="MessageSquare" className="w-4 h-4" />
-                            <span>Enviar Proposta / WhatsApp</span>
+                            <span>{t.wsSendWa}</span>
                           </a>
                         </div>
                       </div>
@@ -2125,7 +2952,6 @@
                 <button
                   onClick={() => setConfirmedBooking(null)}
                   className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-neutral-400 hover:text-white"
-                  aria-label="Fechar modal"
                 >
                   <LucideIcon name="X" className="w-5 h-5" />
                 </button>
@@ -2135,49 +2961,38 @@
                 </div>
 
                 <span className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
-                  Visita Técnica Agendada • Protocolo {confirmedBooking.id}
+                  {t.modalTag} {confirmedBooking.id}
                 </span>
                 <h3 className="font-serif-luxury text-2xl sm:text-3xl font-semibold text-white mt-1">
-                  Solicitação Registrada
+                  {t.modalTitle}
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
-                  Sua solicitação de visita e orçamento foi registrada no <strong className="text-white">Aurea Google Workspace</strong>. Envie agora o resumo diretamente para o WhatsApp <strong className="text-emerald-400">{OFFICIAL_WHATSAPP_DISPLAY}</strong> para confirmação imediata.
+                  {t.modalDesc} (<strong className="text-emerald-400" dir="ltr">{OFFICIAL_WHATSAPP_DISPLAY}</strong>)
                 </p>
 
                 <div className="mt-6 bg-[#0B0D10] border border-white/10 rounded-2xl p-4 space-y-3 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="text-neutral-400 flex items-center gap-2">
                       <LucideIcon name="Calendar" className="w-4 h-4 text-blue-400" />
-                      <span>Data da Visita:</span>
+                      <span>{t.summaryDate}</span>
                     </span>
                     <span className="text-emerald-400 font-semibold">
-                      {confirmedBooking.date.split('-').reverse().join('/')} às{' '}
-                      {confirmedBooking.time}
+                      {confirmedBooking.date.split('-').reverse().join('/')} • {confirmedBooking.time}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between">
                     <span className="text-neutral-400 flex items-center gap-2">
                       <LucideIcon name="UserCheck" className="w-4 h-4 text-[#D4AF37]" />
-                      <span>Especialista Titular:</span>
+                      <span>{t.leadSpecialist}:</span>
                     </span>
                     <span className="text-white font-semibold">{confirmedBooking.specialistName}</span>
                   </div>
 
-                  <div className="flex items-center justify-between">
-                    <span className="text-neutral-400 flex items-center gap-2">
-                      <LucideIcon name="FileSpreadsheet" className="w-4 h-4 text-emerald-400" />
-                      <span>Registro CRM:</span>
-                    </span>
-                    <span className="text-neutral-200 font-mono">
-                      {confirmedBooking.workspaceSync.sheetRow}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between" dir="ltr">
                     <span className="text-neutral-400 flex items-center gap-2">
                       <LucideIcon name="FolderCheck" className="w-4 h-4 text-amber-400" />
-                      <span>Pasta do Projeto:</span>
+                      <span>Google Drive:</span>
                     </span>
                     <span className="text-neutral-200 font-mono truncate max-w-[210px]">
                       {confirmedBooking.workspaceSync.driveFolder}
@@ -2193,7 +3008,7 @@
                     className="flex-1 py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#071A0E] font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20 transition-all"
                   >
                     <LucideIcon name="MessageSquare" className="w-4 h-4" />
-                    <span>Concluir via WhatsApp</span>
+                    <span>{t.modalWaBtn}</span>
                     <LucideIcon name="ExternalLink" className="w-3.5 h-3.5" />
                   </a>
 
@@ -2204,7 +3019,7 @@
                     }}
                     className="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-all"
                   >
-                    Ver no Painel Workspace
+                    {t.modalWsBtn}
                   </button>
                 </div>
               </div>
@@ -2218,11 +3033,9 @@
                 <span className="font-serif-luxury text-lg font-semibold tracking-wider text-white">
                   AUREA CONCIERGE
                 </span>
-                <p className="text-xs text-neutral-500 mt-1">
-                  Arquitetura 3D BIM, Paisagismo, Frota em Condomínio, Pintura Fina & Housekeeping Pós-Obra.
-                </p>
+                <p className="text-xs text-neutral-500 mt-1">{t.footerDesc}</p>
               </div>
-              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-xs text-neutral-400">
+              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-xs text-neutral-400" dir="ltr">
                 <a
                   href={directConciergeWhatsAppUrl}
                   target="_blank"
@@ -2230,12 +3043,12 @@
                   className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
                 >
                   <LucideIcon name="Phone" className="w-4 h-4" />
-                  <span>Concierge WhatsApp: {OFFICIAL_WHATSAPP_DISPLAY}</span>
+                  <span>WhatsApp: {OFFICIAL_WHATSAPP_DISPLAY}</span>
                 </a>
                 <span className="px-3.5 py-1.5 rounded-full bg-[#12151C] border border-[#D4AF37]/35 text-[#E8D595] font-medium tracking-wide shadow-sm">
                   Designed by Eng° Produção Alan Gondim
                 </span>
-                <span>© 2026 Aurea Concierge Prime</span>
+                <span>© 2026 Aurea Concierge Global</span>
               </div>
             </div>
           </footer>
