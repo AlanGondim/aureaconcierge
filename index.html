@@ -62,6 +62,20 @@
       stroke-dasharray: 6 6;
       animation: dashFlow 1.5s linear infinite;
     }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-proposal-modal, #printable-proposal-modal * { visibility: visible; }
+      #printable-proposal-modal {
+        position: fixed;
+        inset: 0;
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        padding: 24px !important;
+        overflow: visible !important;
+      }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body class="bg-[#080A0D] text-[#F5F3EF] antialiased">
@@ -69,7 +83,7 @@
 
   <script type="text/babel">
     /**
-     * AUREA CONCIERGE | Orbital Omnichannel Hub & Multi-Service Matchmaking Platform
+     * AUREA CONCIERGE | Orbital Omnichannel Hub, Smart Matchmaking & Digital Contract Closing
      * Designed by Eng° Produção Alan Gondim
      */
     const { useState, useEffect, useMemo, useRef } = React;
@@ -98,7 +112,7 @@
         navHub: 'Hub Orbital 360°',
         navMatch: 'Motor de Decisão IA',
         nav3d: 'Maquete 3D BIM',
-        navWorkspace: 'Workspace + WhatsApp',
+        navWorkspace: 'Workspace + Contratos',
         navWorkspaceShort: 'Workspace',
         heroTag: 'Plataforma Omnichannel Classe A • Decisão Orientada por Dados',
         heroTitle1: 'O Ecossistema Inteligente que Conecta Você aos',
@@ -175,14 +189,15 @@
         sync1: 'Bloqueando horários dos especialistas no Google Calendar...',
         sync2: 'Registrando Pacote Multi-Serviços no Google Sheets...',
         sync3: 'Conectando ao WhatsApp Concierge...',
-        wsLive: 'Google Workspace & WhatsApp Conectados',
-        wsTitle: 'Centro de Comando & Alocações IA',
-        wsSub: 'Gestão integrada de visitas técnicas, pacotes multi-serviços, projetos 3D BIM e orçamentos sob medida.',
+        wsLive: 'Google Workspace • Contratos & WhatsApp Conectados',
+        wsTitle: 'Centro de Comando, Propostas & Fechamento Digital',
+        wsSub: 'Acompanhe solicitações, emita propostas formais após a visita técnica e registre o aceite digital firmado entre empresa e contratante.',
         wsNewBtn: '+ Novo Pacote / Visita',
         wsFilterAll: 'Todas as Solicitações',
         wsVisitAt: 'Visita em',
         wsReleaseGate: 'Liberar Portaria / Marina',
-        wsSendWa: 'Enviar Proposta / WhatsApp',
+        wsProposalBtn: 'Proposta & Aceite Digital',
+        wsSendWa: 'WhatsApp',
         modalTag: 'Visita Técnica Agendada • Protocolo',
         modalTitle: 'Pacote Prime Alocado com Sucesso',
         modalDesc: 'Todos os serviços selecionados foram registrados no Aurea Google Workspace. Conclua agora o envio direto para a central WhatsApp:',
@@ -196,14 +211,28 @@
         statusConsult: 'Sob Consulta',
         statusPrime: 'Plantão Prime',
         statusSlots: '2 horários',
-        occupied: 'Ocupado'
+        occupied: 'Ocupado',
+        // Formalização Comercial & Aceite Digital
+        propModalTitle: 'Proposta Comercial & Termo de Aceite Digital',
+        propStep1: '1. Elaboração da Proposta (Pós-Vistoria Técnica)',
+        propValueLabel: 'Investimento Total Consolidado (R$)',
+        propPaymentLabel: 'Condições de Pagamento',
+        propDeadlineLabel: 'Prazo de Execução / Entrega',
+        propNdaLabel: 'Incluir Cláusula de Sigilo & Confidencialidade (NDA Condominial)',
+        propGenerateBtn: 'Emitir Proposta Formal & Liberar Aceite',
+        propClientSection: '2. Formalização & Aceite Digital do Contratante',
+        propSignLabel: 'Assinatura Digital do Contratante (Nome Completo / CPF ou CNPJ)',
+        propSignPh: 'Digite o nome completo para firmar o pedido',
+        propApproveBtn: 'Firmar Pedido & Assinar Digitalmente',
+        propPrintBtn: 'Imprimir / Salvar PDF',
+        propSignedBadge: 'PEDIDO FIRMADO & ASSINADO DIGITALMENTE'
       },
       'en-US': {
         brandSub: '3D Architecture & Omnichannel Ecosystem',
         navHub: '360° Orbital Hub',
         navMatch: 'AI Decision Engine',
         nav3d: '3D BIM Twin',
-        navWorkspace: 'Workspace + WhatsApp',
+        navWorkspace: 'Workspace + Contracts',
         navWorkspaceShort: 'Workspace',
         heroTag: 'Ultra-Prime Omnichannel Platform • Data-Driven Decisioning',
         heroTitle1: 'The Intelligent Ecosystem Connecting You to',
@@ -280,14 +309,15 @@
         sync1: 'Reserving specialists on Google Calendar...',
         sync2: 'Logging Multi-Service Bundle on Google Sheets...',
         sync3: 'Connecting to WhatsApp Concierge...',
-        wsLive: 'Google Workspace & WhatsApp Connected',
-        wsTitle: 'Command Center & AI Allocations',
-        wsSub: 'Integrated management of technical visits, multi-service bundles, 3D BIM projects, and bespoke quotes.',
+        wsLive: 'Google Workspace • Contracts & WhatsApp Connected',
+        wsTitle: 'Command Center, Proposals & Digital Closing',
+        wsSub: 'Track requests, issue formal post-inspection proposals, and record binding digital acceptance between company and client.',
         wsNewBtn: '+ New Bundle / Visit',
         wsFilterAll: 'All Requests',
         wsVisitAt: 'Visit on',
         wsReleaseGate: 'Clear Gatehouse / Marina',
-        wsSendWa: 'Send Proposal / WhatsApp',
+        wsProposalBtn: 'Proposal & Digital Sign',
+        wsSendWa: 'WhatsApp',
         modalTag: 'Technical Visit Scheduled • Protocol',
         modalTitle: 'Prime Bundle Successfully Allocated',
         modalDesc: 'All selected services have been logged in Aurea Google Workspace. Complete the direct dispatch to WhatsApp:',
@@ -301,742 +331,20 @@
         statusConsult: 'On Request',
         statusPrime: 'Prime Shift',
         statusSlots: '2 slots',
-        occupied: 'Booked'
-      },
-      'es-ES': {
-        brandSub: 'Arquitectura 3D y Ecosistema Omnichannel',
-        navHub: 'Hub Orbital 360°',
-        navMatch: 'Motor de Decisión IA',
-        nav3d: 'Maqueta 3D BIM',
-        navWorkspace: 'Workspace + WhatsApp',
-        navWorkspaceShort: 'Workspace',
-        heroTag: 'Plataforma Omnichannel Clase A • Decisión Basada en Datos',
-        heroTitle1: 'El Ecosistema Inteligente que te Conecta con los',
-        heroTitle2: 'Mejores Especialistas Prime.',
-        heroSub: 'Combina múltiples servicios residenciales y lifestyle VIP en una sola visita técnica. Nuestro motor evalúa Skills Certificados, Disponibilidad y Geolocalización para cada servicio elegido.',
-        hubCenterLabel: 'AUREA CORE',
-        hubCenterSub: '9 Hubs • Multi-Servicio',
-        hubInstruction: 'Haz clic en los satélites orbitales para inspeccionar y añadir múltiples servicios a tu Paquete Prime',
-        leadSpecialistBadge: 'Especialista Titular',
-        addBundleBtn: '+ Añadir al Paquete Prime',
-        addedBundleBtn: '✓ Incluido en el Paquete',
-        bundleCounterLabel: 'servicio(s) en el paquete',
-        runEngineBtn: 'Evaluar en Motor IA',
-        bookVisitBtn: 'Revisar Paquete y Agendar',
-        engineTag: 'Aurea Decision Engine • Algoritmo Multicriterio',
-        engineTitle: 'Asignación Inteligente de Especialistas',
-        engineSub: 'Selecciona el servicio y tu ubicación. El sistema calcula en tiempo real Skills, agenda disponible y proximidad geográfica (ETA).',
-        selectVertical: '1. Vertical de Servicio / Lifestyle VIP',
-        selectZone: '2. Tu Geolocalización / Condominio de Referencia',
-        scanningText: 'Analizando matriz de Skills, Google Calendar y Geolocalización...',
-        weightSkills: 'Peso Skills y Certificaciones (45%)',
-        weightAvail: 'Peso Disponibilidad Agenda (30%)',
-        weightGeo: 'Peso Geolocalización y ETA (25%)',
-        bestChoiceBadge: 'DECISIÓN RECOMENDADA POR IA',
-        backupBadge: 'Especialista Calificado',
-        matchScoreLabel: 'Aurea Match Score',
-        skillsMetricLabel: 'Skills y Certificaciones Técnicas',
-        availNow: 'Agenda Sincronizada',
-        distanceLabel: 'Distancia',
-        etaLabel: 'Llegada estimada',
-        selectSpecialistBtn: 'Incluir Especialista y Agendar',
-        s3dBadge: 'Tecnología BIM y Rayos-X Predial Interactivo',
-        s3dTitle1: 'Gemelo Digital 3D y',
-        s3dTitle2: 'Rayos-X Predial',
-        s3dDesc: 'Visualiza espacios, abre armarios y activa capas de Fontanería, Gas y Electricidad antes de cualquier obra.',
-        s3dCta: 'Incluir Mapeo 3D en el Paquete',
-        s3dRoomsLabel: 'Ambientes:',
-        roomCozinha: 'Cocina Gourmet',
-        roomLiving: 'Salón y Terraza',
-        roomSuite: 'Suite Principal',
-        roomPlanta: 'Planta Aérea 3D',
-        layerHydraulics: 'Fontanería y Gas',
-        layerElectrical: 'Red Eléctrica',
-        layerCabinetsOpen: 'Abrir Armarios y Cajones',
-        layerCabinetsClose: 'Cerrar Armarios',
-        layerWallsOn: 'Paredes Rayos-X: ON',
-        layerWallsOff: 'Paredes Sólidas',
-        legendTitle: 'Leyenda Técnica BIM',
-        legendWater: 'Agua Fría (Columna / Fregadero)',
-        legendDrain: 'Desagüe / Saneamiento',
-        legendGas: 'Tubería de Gas → Cocina',
-        legendElec: 'Conductos y Cuadro Eléctrico',
-        s3dHint: '🖱️ Arrastra para girar 360° • Usa la rueda para Zoom',
-        s3dSafety: '✓ Seguridad Cero Perforación Accidental • Aurea Arquitectura',
-        bookTag: 'Concierge Multi-Servicio • Visita Técnica y Presupuesto',
-        bookTitle: 'Agenda Integrada y Presupuesto a Medida',
-        bookSub: 'Combina uno o más servicios abajo. Todos los especialistas asignados se coordinan en un protocolo único.',
-        multiSelectTitle: '1. Servicios Seleccionados en el Paquete (Haz clic para Añadir o Quitar)',
-        multiSelectNote: 'Presupuesto consolidado sin compromiso',
-        scopeSectionTitle: '2. Alcance por Servicio Seleccionado',
-        step2Title: '3. Fecha y Hora de la Visita (Agenda 60 Días)',
-        agendaOnline: 'en línea',
-        exactDate: 'Fecha exacta:',
-        step3Title: '4. Datos del Titular y Autorización de Acceso',
-        fieldName: 'Nombre Completo del Titular *',
-        fieldNamePh: 'Ej: Dr. Roberto Andrade',
-        fieldPhone: 'WhatsApp para Envío de Propuesta *',
-        fieldCondo: 'Condominio / Marina / Hangar / Residencia *',
-        fieldCondoPh: 'Ej: Residencial Reserva / Marina Recife',
-        fieldDetails: 'Detalles de la Demanda, Metraje o Especificaciones',
-        fieldDetailsPh: 'Ej: Proyecto 3D + Post-obra + Flota blindada',
-        fieldScent: 'Firma Olfativa Final (Aromatización Listo para Vivir)',
-        submitBooking: 'Agendar Visita Integrada y Sincronizar Hub',
-        sync1: 'Reservando especialistas en Google Calendar...',
-        sync2: 'Registrando Paquete Multi-Servicio en Google Sheets...',
-        sync3: 'Conectando con WhatsApp Concierge...',
-        wsLive: 'Google Workspace y WhatsApp Conectados',
-        wsTitle: 'Centro de Comando y Asignaciones IA',
-        wsSub: 'Gestión integrada de visitas técnicas, paquetes multi-servicio y proyectos 3D BIM.',
-        wsNewBtn: '+ Nuevo Paquete / Visita',
-        wsFilterAll: 'Todas las Solicitudes',
-        wsVisitAt: 'Visita el',
-        wsReleaseGate: 'Autorizar Portería / Marina',
-        wsSendWa: 'Enviar Propuesta / WhatsApp',
-        modalTag: 'Visita Técnica Agendada • Protocolo',
-        modalTitle: 'Paquete Prime Asignado con Éxito',
-        modalDesc: 'Todos los servicios seleccionados fueron registrados en Aurea Google Workspace. Concluye ahora el envío directo a WhatsApp:',
-        modalWaBtn: 'Concluir vía WhatsApp',
-        modalWsBtn: 'Ver en Panel Workspace',
-        floatBadge: 'Paquete VIP y WhatsApp',
-        footerDesc: 'Arquitectura 3D BIM, Yachting, Aviación, Flota Blindada, Paisajismo, Pintura Fina y Limpieza Post-Obra.',
-        weekdays: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
-        months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
-        statusAvail: 'Disponible',
-        statusConsult: 'Bajo Consulta',
-        statusPrime: 'Guardia Prime',
-        statusSlots: '2 horarios',
-        occupied: 'Ocupado'
-      },
-      'fr-FR': {
-        brandSub: 'Architecture 3D & Écosystème Omnicanal',
-        navHub: 'Hub Orbital 360°',
-        navMatch: 'Moteur de Décision IA',
-        nav3d: 'Maquette 3D BIM',
-        navWorkspace: 'Workspace + WhatsApp',
-        navWorkspaceShort: 'Workspace',
-        heroTag: 'Plateforme Omnicanale Classe A • Décision Pilotée par les Données',
-        heroTitle1: 'L’Écosystème Intelligent qui vous Connecte aux',
-        heroTitle2: 'Meilleurs Spécialistes Prime.',
-        heroSub: 'Combinez plusieurs services résidentiels et lifestyle VIP lors d’une seule visite technique. Notre moteur évalue les Compétences Certifiées, la Disponibilité et la Géolocalisation.',
-        hubCenterLabel: 'AUREA CORE',
-        hubCenterSub: '9 Hubs • Multi-Service',
-        hubInstruction: 'Cliquez sur les satellites orbitaux pour inspecter et ajouter plusieurs services à votre Pack Prime',
-        leadSpecialistBadge: 'Spécialiste Titulaire',
-        addBundleBtn: '+ Ajouter au Pack Prime',
-        addedBundleBtn: '✓ Inclus dans le Pack',
-        bundleCounterLabel: 'service(s) sélectionné(s)',
-        runEngineBtn: 'Évaluer dans le Moteur IA',
-        bookVisitBtn: 'Valider le Pack & Planifier',
-        engineTag: 'Aurea Decision Engine • Algorithme Multicritère',
-        engineTitle: 'Allocation Intelligente des Spécialistes',
-        engineSub: 'Sélectionnez le service et votre localisation. Le système calcule en temps réel compétences, planning libre et proximité (ETA).',
-        selectVertical: '1. Pôle de Service / Lifestyle VIP',
-        selectZone: '2. Votre Géolocalisation / Résidence de Référence',
-        scanningText: 'Analyse des compétences, Google Calendar & Géolocalisation...',
-        weightSkills: 'Poids Compétences & Certifications (45%)',
-        weightAvail: 'Poids Disponibilité Agenda (30%)',
-        weightGeo: 'Poids Géolocalisation & ETA (25%)',
-        bestChoiceBadge: 'DÉCISION RECOMMANDÉE PAR L’IA',
-        backupBadge: 'Spécialiste Qualifié',
-        matchScoreLabel: 'Score de Compatibilité Aurea',
-        skillsMetricLabel: 'Compétences & Certifications',
-        availNow: 'Agenda Synchronisé',
-        distanceLabel: 'Distance',
-        etaLabel: 'Arrivée estimée',
-        selectSpecialistBtn: 'Inclure dans le Pack & Planifier',
-        s3dBadge: 'Technologie BIM & Rayons-X Interactif',
-        s3dTitle1: 'Jumeau Numérique 3D &',
-        s3dTitle2: 'Rayons-X du Bâtiment',
-        s3dDesc: 'Visualisez les pièces, ouvrez les placards et activez la vue Rayons-X Plomberie, Gaz et Électricité avant toute intervention.',
-        s3dCta: 'Inclure la Cartographie 3D au Pack',
-        s3dRoomsLabel: 'Espaces :',
-        roomCozinha: 'Cuisine Gourmet',
-        roomLiving: 'Séjour & Terrasse',
-        roomSuite: 'Suite Parentale',
-        roomPlanta: 'Plan Aérien 3D',
-        layerHydraulics: 'Plomberie & Gaz',
-        layerElectrical: 'Réseau Électrique',
-        layerCabinetsOpen: 'Ouvrir Placards & Tiroirs',
-        layerCabinetsClose: 'Fermer Placards',
-        layerWallsOn: 'Murs Rayons-X : ON',
-        layerWallsOff: 'Murs Pleins',
-        legendTitle: 'Légende Technique BIM',
-        legendWater: 'Eau Froide (Colonne / Évier)',
-        legendDrain: 'Évacuation / Drainage',
-        legendGas: 'Conduite de Gaz → Cuisson',
-        legendElec: 'Gaines & Tableau Électrique',
-        s3dHint: '🖱️ Faites glisser pour pivoter à 360° • Molette pour Zoomer',
-        s3dSafety: '✓ Zéro Perçage Accidentel • Aurea Architecture & Ingénierie',
-        bookTag: 'Concierge Multi-Service • Visite Technique & Devis',
-        bookTitle: 'Planification Intégrée & Devis Sur Mesure',
-        bookSub: 'Combinez un ou plusieurs services ci-dessous. Tous les spécialistes sont coordonnés sous un protocole unique.',
-        multiSelectTitle: '1. Services Sélectionnés dans le Pack (Cliquez pour Ajouter ou Retirer)',
-        multiSelectNote: 'Devis consolidé sans engagement',
-        scopeSectionTitle: '2. Périmètre par Service Sélectionné',
-        step2Title: '3. Date & Heure de Visite (Agenda 60 Jours)',
-        agendaOnline: 'en ligne',
-        exactDate: 'Date exacte :',
-        step3Title: '4. Coordonnées & Autorisation d’Accès',
-        fieldName: 'Nom Complet du Titulaire *',
-        fieldNamePh: 'Ex : Dr. Laurent Moreau',
-        fieldPhone: 'WhatsApp pour Réception du Devis *',
-        fieldCondo: 'Résidence / Marina / Hangar / Propriété *',
-        fieldCondoPh: 'Ex : Résidence du Parc / Marina',
-        fieldDetails: 'Détails de la Demande, Surface ou Spécifications',
-        fieldDetailsPh: 'Ex : Projet 3D + Après-travaux + Flotte automobile',
-        fieldScent: 'Signature Olfactive Finale (Maison Prête à Vivre)',
-        submitBooking: 'Planifier la Visite Intégrée & Synchroniser',
-        sync1: 'Réservation des spécialistes sur Google Calendar...',
-        sync2: 'Enregistrement du Pack sur Google Sheets...',
-        sync3: 'Connexion à WhatsApp Concierge...',
-        wsLive: 'Google Workspace & WhatsApp Connectés',
-        wsTitle: 'Centre de Commandement & Allocations IA',
-        wsSub: 'Gestion intégrée des visites techniques, packs multi-services et projets 3D BIM.',
-        wsNewBtn: '+ Nouveau Pack / Visite',
-        wsFilterAll: 'Toutes les Demandes',
-        wsVisitAt: 'Visite le',
-        wsReleaseGate: 'Autoriser Accès / Marina',
-        wsSendWa: 'Envoyer Devis / WhatsApp',
-        modalTag: 'Visite Technique Planifiée • Protocole',
-        modalTitle: 'Pack Prime Alloué avec Succès',
-        modalDesc: 'Tous les services sélectionnés ont été enregistrés dans Aurea Google Workspace. Finalisez l’envoi vers WhatsApp :',
-        modalWaBtn: 'Conclure via WhatsApp',
-        modalWsBtn: 'Voir dans Workspace',
-        floatBadge: 'Pack VIP & WhatsApp',
-        footerDesc: 'Architecture 3D BIM, Yachting, Aviation, Flotte Blindée, Paysagisme, Peinture Fine & Nettoyage Après-Travaux.',
-        weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
-        months: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
-        statusAvail: 'Disponible',
-        statusConsult: 'Sur Demande',
-        statusPrime: 'Garde Prime',
-        statusSlots: '2 créneaux',
-        occupied: 'Réservé'
-      },
-      'it-IT': {
-        brandSub: 'Architettura 3D & Ecosistema Omnicanale',
-        navHub: 'Hub Orbitale 360°',
-        navMatch: 'Motore Decisionale IA',
-        nav3d: 'Modello 3D BIM',
-        navWorkspace: 'Workspace + WhatsApp',
-        navWorkspaceShort: 'Workspace',
-        heroTag: 'Piattaforma Omnicanale Classe A • Decisioni Guidate dai Dati',
-        heroTitle1: 'L’Ecosistema Intelligente che ti Connette ai',
-        heroTitle2: 'Migliori Specialisti Prime.',
-        heroSub: 'Combina più servizi residenziali e lifestyle VIP in un unico sopralluogo tecnico. Il nostro motore valuta Competenze Certificate, Disponibilità e Geolocalizzazione.',
-        hubCenterLabel: 'AUREA CORE',
-        hubCenterSub: '9 Hub • Multi-Servizio',
-        hubInstruction: 'Clicca sui satelliti orbitali per ispezionare e aggiungere più servizi al tuo Pacchetto Prime',
-        leadSpecialistBadge: 'Specialista Titolare',
-        addBundleBtn: '+ Aggiungi al Pacchetto Prime',
-        addedBundleBtn: '✓ Incluso nel Pacchetto',
-        bundleCounterLabel: 'servizio/i nel pacchetto',
-        runEngineBtn: 'Valuta nel Motore IA',
-        bookVisitBtn: 'Rivedi Pacchetto e Prenota',
-        engineTag: 'Aurea Decision Engine • Algoritmo Multicriterio',
-        engineTitle: 'Allocazione Intelligente degli Specialisti',
-        engineSub: 'Seleziona il servizio e la tua posizione. Il sistema calcola in tempo reale competenze, agenda libera e prossimità (ETA).',
-        selectVertical: '1. Area di Servizio / Lifestyle VIP',
-        selectZone: '2. La tua Geolocalizzazione / Residenza di Riferimento',
-        scanningText: 'Elaborazione matrice Competenze, Google Calendar & Geolocalizzazione...',
-        weightSkills: 'Peso Competenze & Certificazioni (45%)',
-        weightAvail: 'Peso Disponibilità Agenda (30%)',
-        weightGeo: 'Peso Geolocalizzazione & ETA (25%)',
-        bestChoiceBadge: 'DECISIONE CONSIGLIATA DALL’IA',
-        backupBadge: 'Specialista Qualificato',
-        matchScoreLabel: 'Punteggio Match Aurea',
-        skillsMetricLabel: 'Competenze & Certificazioni',
-        availNow: 'Agenda Sincronizzata',
-        distanceLabel: 'Distanza',
-        etaLabel: 'Arrivo stimato',
-        selectSpecialistBtn: 'Includi nel Pacchetto e Prenota',
-        s3dBadge: 'Tecnologia BIM & Raggi-X Edile Interattivo',
-        s3dTitle1: 'Gemello Digitale 3D &',
-        s3dTitle2: 'Raggi-X dell’Immobile',
-        s3dDesc: 'Visualizza gli ambienti, apri i pensili e attiva la vista Raggi-X di Idraulica, Gas ed Elettricità prima di qualsiasi intervento.',
-        s3dCta: 'Includi Mappatura 3D nel Pacchetto',
-        s3dRoomsLabel: 'Ambienti:',
-        roomCozinha: 'Cucina Gourmet',
-        roomLiving: 'Living & Terrazza',
-        roomSuite: 'Suite Padronale',
-        roomPlanta: 'Pianta Aerea 3D',
-        layerHydraulics: 'Idraulica & Gas',
-        layerElectrical: 'Rete Elettrica',
-        layerCabinetsOpen: 'Apri Pensili e Cassetti',
-        layerCabinetsClose: 'Chiudi Pensili',
-        layerWallsOn: 'Pareti Raggi-X: ON',
-        layerWallsOff: 'Pareti Solide',
-        legendTitle: 'Legenda Tecnica BIM',
-        legendWater: 'Acqua Fredda (Colonna / Lavello)',
-        legendDrain: 'Scarico / Drenaggio',
-        legendGas: 'Tubazione Gas → Piano Cottura',
-        legendElec: 'Canalina & Quadro Elettrico',
-        s3dHint: '🖱️ Trascina per ruotare a 360° • Scorri per Zoom',
-        s3dSafety: '✓ Zero Forature Accidentali • Aurea Architettura & Ingegneria',
-        bookTag: 'Concierge Multi-Servizio • Sopralluogo Tecnico e Preventivo',
-        bookTitle: 'Prenotazione Integrata & Preventivo Su Misura',
-        bookSub: 'Combina uno o più servizi qui sotto. Tutti gli specialisti selezionati saranno coordinati in un unico protocollo.',
-        multiSelectTitle: '1. Servizi Selezionati nel Pacchetto (Clicca per Aggiungere o Rimuovere)',
-        multiSelectNote: 'Preventivo consolidato senza impegno',
-        scopeSectionTitle: '2. Ambito per Servizio Selezionato',
-        step2Title: '3. Data e Orario Sopralluogo (Agenda 60 Giorni)',
-        agendaOnline: 'online',
-        exactDate: 'Data esatta:',
-        step3Title: '4. Dati del Titolare e Autorizzazione Accesso',
-        fieldName: 'Nome Completo del Titolare *',
-        fieldNamePh: 'Es: Dott. Marco Visconti',
-        fieldPhone: 'WhatsApp per Invio Preventivo *',
-        fieldCondo: 'Condominio / Marina / Hangar / Residenza *',
-        fieldCondoPh: 'Es: Residenze Parco / Marina',
-        fieldDetails: 'Dettagli della Richiesta, Metratura o Specifiche',
-        fieldDetailsPh: 'Es: Progetto 3D + Post-cantiere + Cura flotta',
-        fieldScent: 'Firma Olfattiva Finale (Casa Pronta da Vivere)',
-        submitBooking: 'Conferma Sopralluogo Integrato & Sincronizza',
-        sync1: 'Prenotazione specialisti su Google Calendar...',
-        sync2: 'Registrazione Pacchetto su Google Sheets...',
-        sync3: 'Connessione a WhatsApp Concierge...',
-        wsLive: 'Google Workspace & WhatsApp Connessi',
-        wsTitle: 'Centro di Comando & Allocazioni IA',
-        wsSub: 'Gestione integrata di sopralluoghi, pacchetti multi-servizio e progetti 3D BIM.',
-        wsNewBtn: '+ Nuovo Pacchetto / Visita',
-        wsFilterAll: 'Tutte le Richieste',
-        wsVisitAt: 'Visita il',
-        wsReleaseGate: 'Autorizza Portineria / Marina',
-        wsSendWa: 'Invia Preventivo / WhatsApp',
-        modalTag: 'Sopralluogo Prenotato • Protocollo',
-        modalTitle: 'Pacchetto Prime Allocato con Successo',
-        modalDesc: 'Tutti i servizi selezionati sono stati registrati su Aurea Google Workspace. Completa ora l’invio diretto su WhatsApp:',
-        modalWaBtn: 'Concludi via WhatsApp',
-        modalWsBtn: 'Vedi nel Pannello Workspace',
-        floatBadge: 'Pacchetto VIP & WhatsApp',
-        footerDesc: 'Architettura 3D BIM, Yachting, Aviazione, Flotta Blindata, Paesaggistica, Pittura Fine & Pulizie Post-Cantiere.',
-        weekdays: ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'],
-        months: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
-        statusAvail: 'Disponibile',
-        statusConsult: 'Su Richiesta',
-        statusPrime: 'Turno Prime',
-        statusSlots: '2 orari',
-        occupied: 'Occupato'
-      },
-      'de-DE': {
-        brandSub: '3D-Architektur & Omnichannel-Ökosystem',
-        navHub: '360° Orbital-Hub',
-        navMatch: 'KI-Entscheidungsmotor',
-        nav3d: '3D-BIM-Modell',
-        navWorkspace: 'Workspace + WhatsApp',
-        navWorkspaceShort: 'Workspace',
-        heroTag: 'Klasse-A Omnichannel-Plattform • Datengestützte Entscheidung',
-        heroTitle1: 'Das Intelligente Ökosystem, das Sie mit den',
-        heroTitle2: 'Besten Prime-Spezialisten Verbindet.',
-        heroSub: 'Kombinieren Sie mehrere Residenz- und VIP-Lifestyle-Services in einem einzigen Vor-Ort-Termin. Unsere Engine bewertet Skills, Verfügbarkeit und Geolokalisierung.',
-        hubCenterLabel: 'AUREA CORE',
-        hubCenterSub: '9 Hubs • Multi-Service',
-        hubInstruction: 'Klicken Sie auf orbitale Satelliten, um mehrere Bereiche zu Ihrem Prime-Paket hinzuzufügen',
-        leadSpecialistBadge: 'Leitender Spezialist',
-        addBundleBtn: '+ Zum Prime-Paket hinzufügen',
-        addedBundleBtn: '✓ Im Paket enthalten',
-        bundleCounterLabel: 'Service(s) im Paket',
-        runEngineBtn: 'Im KI-Motor bewerten',
-        bookVisitBtn: 'Paket prüfen & buchen',
-        engineTag: 'Aurea Decision Engine • Multikriterien-Algorithmus',
-        engineTitle: 'Intelligente Spezialisten-Zuweisung',
-        engineSub: 'Wählen Sie Fachbereich und Standort. Das System berechnet in Echtzeit Skills, freien Kalender und Entfernung (ETA).',
-        selectVertical: '1. Service-Bereich / VIP-Lifestyle',
-        selectZone: '2. Ihre Geolokalisierung / Referenz-Residenz',
-        scanningText: 'Analysiere Skills-Matrix, Google Calendar & Geolokalisierung...',
-        weightSkills: 'Gewichtung Skills & Zertifikate (45%)',
-        weightAvail: 'Gewichtung Kalender-Verfügbarkeit (30%)',
-        weightGeo: 'Gewichtung Geolokalisierung & ETA (25%)',
-        bestChoiceBadge: 'KI-EMPFOHLENE ENTSCHEIDUNG',
-        backupBadge: 'Qualifizierter Spezialist',
-        matchScoreLabel: 'Aurea Match Score',
-        skillsMetricLabel: 'Technische Skills & Zertifikate',
-        availNow: 'Synchronisierter Kalender',
-        distanceLabel: 'Entfernung',
-        etaLabel: 'Geschätzte Ankunft',
-        selectSpecialistBtn: 'Spezialist zum Paket hinzufügen',
-        s3dBadge: 'Interaktive BIM- & Gebäude-Röntgentechnologie',
-        s3dTitle1: 'Digitaler 3D-Zwilling &',
-        s3dTitle2: 'Gebäude-Röntgen',
-        s3dDesc: 'Betrachten Sie Räume, öffnen Sie Schränke und aktivieren Sie die Röntgenansicht für Wasser, Gas und Elektrik vor jedem Umbau.',
-        s3dCta: '3D-Kartierung zum Paket hinzufügen',
-        s3dRoomsLabel: 'Räume:',
-        roomCozinha: 'Gourmetküche',
-        roomLiving: 'Wohnbereich & Balkon',
-        roomSuite: 'Master-Suite',
-        roomPlanta: '3D-Grundriss',
-        layerHydraulics: 'Wasser & Gas',
-        layerElectrical: 'Stromnetz',
-        layerCabinetsOpen: 'Schränke & Schubladen öffnen',
-        layerCabinetsClose: 'Schränke schließen',
-        layerWallsOn: 'Röntgenwände: AN',
-        layerWallsOff: 'Massive Wände',
-        legendTitle: 'Technische BIM-Legende',
-        legendWater: 'Kaltwasser (Steigleitung / Spüle)',
-        legendDrain: 'Abwasser / Entwässerung',
-        legendGas: 'Gasleitung → Kochfeld',
-        legendElec: 'Leerrohre & Sicherungskasten',
-        s3dHint: '🖱️ Ziehen für 360°-Drehung • Scrollen zum Zoomen',
-        s3dSafety: '✓ Null Fehlbohrungen • Aurea Architektur & Ingenieurwesen',
-        bookTag: 'Concierge Multi-Service • Vor-Ort-Termin & Angebot',
-        bookTitle: 'Integrierte Terminbuchung & Maßgeschneidertes Angebot',
-        bookSub: 'Kombinieren Sie einen oder mehrere Services. Alle zugewiesenen Spezialisten werden unter einem Protokoll koordiniert.',
-        multiSelectTitle: '1. Ausgewählte Services im Paket (Klicken zum Hinzufügen/Entfernen)',
-        multiSelectNote: 'Unverbindliches Gesamtangebot',
-        scopeSectionTitle: '2. Leistungsumfang pro gewähltem Service',
-        step2Title: '3. Datum & Uhrzeit des Termins (60-Tage-Kalender)',
-        agendaOnline: 'online',
-        exactDate: 'Genaues Datum:',
-        step3Title: '4. Kontaktdaten & Zugangs-Freigabe',
-        fieldName: 'Vollständiger Name *',
-        fieldNamePh: 'z. B. Dr. Thomas Weber',
-        fieldPhone: 'WhatsApp für Angebotsversand *',
-        fieldCondo: 'Wohnanlage / Marina / Hangar / Residenz *',
-        fieldCondoPh: 'z. B. Residenz am Park / Marina',
-        fieldDetails: 'Details zur Anfrage, Fläche oder Spezifikationen',
-        fieldDetailsPh: 'z. B. 3D-Projekt + Bauendreinigung + Fuhrparkpflege',
-        fieldScent: 'Duftsignatur (Bezugsfertige Raumbeduftung)',
-        submitBooking: 'Integrierten Termin bestätigen & Hub synchronisieren',
-        sync1: 'Spezialisten werden im Google Calendar reserviert...',
-        sync2: 'Multi-Service-Paket wird in Google Sheets erfasst...',
-        sync3: 'Verbindung zu WhatsApp Concierge...',
-        wsLive: 'Google Workspace & WhatsApp Verbunden',
-        wsTitle: 'Kommandozentrale & KI-Zuweisungen',
-        wsSub: 'Integrierte Steuerung von Vor-Ort-Terminen, Multi-Service-Paketen und 3D-BIM-Projekten.',
-        wsNewBtn: '+ Neues Paket / Termin',
-        wsFilterAll: 'Alle Anfragen',
-        wsVisitAt: 'Termin am',
-        wsReleaseGate: 'Pforte / Marina freigeben',
-        wsSendWa: 'Angebot / WhatsApp senden',
-        modalTag: 'Termin gebucht • Protokoll',
-        modalTitle: 'Prime-Paket erfolgreich zugewiesen',
-        modalDesc: 'Alle gewählten Services wurden im Aurea Google Workspace gespeichert. Schließen Sie den Versand direkt per WhatsApp ab:',
-        modalWaBtn: 'Per WhatsApp abschließen',
-        modalWsBtn: 'Im Workspace anzeigen',
-        floatBadge: 'VIP-Paket & WhatsApp',
-        footerDesc: '3D-BIM-Architektur, Yachting, Luftfahrt, Gepanzerte Flotte, Landschaftsbau, Feinmalerei & Bauendreinigung.',
-        weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
-        months: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
-        statusAvail: 'Verfügbar',
-        statusConsult: 'Auf Anfrage',
-        statusPrime: 'Prime-Dienst',
-        statusSlots: '2 Termine',
-        occupied: 'Belegt'
-      },
-      'zh-CN': {
-        brandSub: '3D建筑与全渠道尊享生态系统',
-        navHub: '360° 星轨中枢',
-        navMatch: 'AI 智能决策引擎',
-        nav3d: '3D BIM 数字孪生',
-        navWorkspace: 'Workspace + WhatsApp',
-        navWorkspaceShort: '控制中心',
-        heroTag: '超高端全渠道平台 • 数据驱动智能决策',
-        heroTitle1: '为您精准连接全球顶尖专家的',
-        heroTitle2: '智慧尊享生态系统。',
-        heroSub: '在一次专家上门评估中自由组合多项豪宅与VIP生活方式服务。决策引擎为每一项所选服务匹配认证专家、实时日程与最优距离。',
-        hubCenterLabel: 'AUREA CORE',
-        hubCenterSub: '9大板块 • 多项组合',
-        hubInstruction: '点击任意轨道卫星查看详情，并将多项服务加入您的尊享定制组合',
-        leadSpecialistBadge: '首席负责专家',
-        addBundleBtn: '+ 加入尊享服务组合',
-        addedBundleBtn: '✓ 已加入服务组合',
-        bundleCounterLabel: '项已选服务',
-        runEngineBtn: '在 AI 引擎中评估',
-        bookVisitBtn: '查看组合并预约',
-        engineTag: 'Aurea Decision Engine • 多维智能匹配算法',
-        engineTitle: '专家资源智能调度中心',
-        engineSub: '选择服务板块及您所在的别墅区/游艇码头。系统实时计算专业技能契合度、Google日历空闲时段及预计抵达时间（ETA）。',
-        selectVertical: '1. 服务板块 / VIP 生活方式',
-        selectZone: '2. 您的地理位置 / 所属高端社区或码头',
-        scanningText: '正在运算技能矩阵、Google日历与地理定位距离...',
-        weightSkills: '专业技能与资质权重 (45%)',
-        weightAvail: '日历实时可用性权重 (30%)',
-        weightGeo: '地理位置与抵达时间权重 (25%)',
-        bestChoiceBadge: 'AI 最佳推荐决策',
-        backupBadge: '认证备选专家',
-        matchScoreLabel: 'Aurea 综合匹配度',
-        skillsMetricLabel: '专业技能与认证资质',
-        availNow: '日历已同步',
-        distanceLabel: '距离',
-        etaLabel: '预计抵达',
-        selectSpecialistBtn: '将该专家加入组合并预约',
-        s3dBadge: '交互式 BIM 与建筑管线 X射线技术',
-        s3dTitle1: '3D 数字孪生与',
-        s3dTitle2: '建筑管线 X射线',
-        s3dDesc: '360°旋转查看空间、开启橱柜，并在装修前激活水路、燃气与电路 X射线图层，彻底杜绝意外钻损管线。',
-        s3dCta: '将 3D 测绘加入服务组合',
-        s3dRoomsLabel: '空间区域：',
-        roomCozinha: '美食厨房',
-        roomLiving: '客厅与露台',
-        roomSuite: '主卧套房',
-        roomPlanta: '3D 俯视平面',
-        layerHydraulics: '水路与燃气',
-        layerElectrical: '强弱电管线',
-        layerCabinetsOpen: '打开橱柜与抽屉',
-        layerCabinetsClose: '关闭橱柜',
-        layerWallsOn: '墙体透视：开启',
-        layerWallsOff: '实体墙面',
-        legendTitle: 'BIM 技术图例',
-        legendWater: '冷水管线（立管 / 水槽）',
-        legendDrain: '排水 / 排污管道',
-        legendGas: '燃气管线 → 灶具',
-        legendElec: '电线套管与配电箱',
-        s3dHint: '🖱️ 拖动鼠标 360° 旋转 • 滚动缩放视角',
-        s3dSafety: '✓ 零意外钻孔风险 • Aurea 建筑与工程',
-        bookTag: 'Concierge Multi-Service • 组合预约与定制报价',
-        bookTitle: '一站式组合预约与专属方案定制',
-        bookSub: '在下方自由勾选一项或多项服务，所有匹配的首席专家将在同一VIP编号下协同服务。',
-        multiSelectTitle: '1. 已选服务组合（点击可添加或移除多项服务）',
-        multiSelectNote: '合并出具无义务初步报价',
-        scopeSectionTitle: '2. 各已选服务的具体评估范围',
-        step2Title: '3. 预约日期与时段（60天日历窗口）',
-        agendaOnline: '在线预约',
-        exactDate: '指定日期：',
-        step3Title: '4. 业主信息与物业/码头通行报备',
-        fieldName: '业主全名 *',
-        fieldNamePh: '例如：陈先生 / Dr. Chen',
-        fieldPhone: '接收方案的 WhatsApp 号码 *',
-        fieldCondo: '别墅区 / 游艇码头 / 私人机库 / 公寓 *',
-        fieldCondoPh: '例如：海景一号公馆 / 游艇俱乐部',
-        fieldDetails: '需求详情、面积或特殊要求',
-        fieldDetailsPh: '例如：3D建筑设计 + 竣工精保洁 + 防弹车队养护',
-        fieldScent: '竣工专属空间香氛定制（拎包入住体验）',
-        submitBooking: '确认组合预约并同步至中枢系统',
-        sync1: '正在锁定多位专家的 Google 日历时段...',
-        sync2: '正在将组合方案写入 Google Sheets...',
-        sync3: '正在连接 WhatsApp 礼宾专线...',
-        wsLive: 'Google Workspace 与 WhatsApp 已连接',
-        wsTitle: '运营指挥中心与 AI 调度记录',
-        wsSub: '统筹管理多项组合预约、3D BIM 建模项目及定制报价单。',
-        wsNewBtn: '+ 新增服务组合',
-        wsFilterAll: '全部预约请求',
-        wsVisitAt: '预约时间',
-        wsReleaseGate: '通知门岗/码头放行',
-        wsSendWa: '发送报价 / WhatsApp',
-        modalTag: '技术上门已预约 • 编号',
-        modalTitle: '尊享服务组合已成功锁定',
-        modalDesc: '您选择的全部服务已同步至 Aurea Google Workspace。请点击下方按钮直接发送至 WhatsApp 确认：',
-        modalWaBtn: '通过 WhatsApp 完成确认',
-        modalWsBtn: '在控制中心查看',
-        floatBadge: 'VIP 组合与 WhatsApp',
-        footerDesc: '3D BIM 建筑设计、游艇管理、私人航空、防弹车队、高端园林、无味涂装与竣工精保洁。',
-        weekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
-        months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
-        statusAvail: '可预约',
-        statusConsult: '需咨询',
-        statusPrime: '尊享专班',
-        statusSlots: '余2时段',
-        occupied: '已满'
-      },
-      'ja-JP': {
-        brandSub: '3D建築設計・オムニチャネルエコシステム',
-        navHub: '360° オービタルハブ',
-        navMatch: 'AI 意思決定エンジン',
-        nav3d: '3D BIM モデル',
-        navWorkspace: 'Workspace + WhatsApp',
-        navWorkspaceShort: '管理ハブ',
-        heroTag: 'クラスA オムニチャネル基盤 • データ駆動型マッチング',
-        heroTitle1: 'あなたと最高峰の認定スペシャリストを結ぶ',
-        heroTitle2: 'インテリジェント・エコシステム。',
-        heroSub: '複数のレジデンス管理やVIPライフスタイルサービスを1回の訪問でまとめてご依頼いただけます。選択された全分野に対し、認定スキル・空き状況・位置情報を自動解析します。',
-        hubCenterLabel: 'AUREA CORE',
-        hubCenterSub: '9ハブ • 複数選択対応',
-        hubInstruction: '各衛星アイコンをクリックして詳細を確認し、複数のサービスをプライムパッケージに追加できます',
-        leadSpecialistBadge: '担当チーフスペシャリスト',
-        addBundleBtn: '＋ プライムパッケージに追加',
-        addedBundleBtn: '✓ パッケージに追加済',
-        bundleCounterLabel: '件のサービスを選択中',
-        runEngineBtn: 'AI エンジンで評価',
-        bookVisitBtn: '選択内容を確認して予約',
-        engineTag: 'Aurea Decision Engine • マルチクライテリア解析',
-        engineTitle: 'スペシャリスト最適配置エンジン',
-        engineSub: 'サービス分野とエリアを選択してください。技術スキル適合度、Googleカレンダー空き状況、到着予定時間（ETA）をリアルタイム算出します。',
-        selectVertical: '1. サービス分野 / VIPライフスタイル',
-        selectZone: '2. エリア・対象レジデンス / マリーナ',
-        scanningText: 'スキルマトリクス・Googleカレンダー・位置情報を解析中...',
-        weightSkills: 'スキル・認定資格ウェイト (45%)',
-        weightAvail: 'カレンダー空き状況ウェイト (30%)',
-        weightGeo: '位置情報・到着時間ウェイト (25%)',
-        bestChoiceBadge: 'AI 推奨ベストマッチ',
-        backupBadge: '認定スペシャリスト',
-        matchScoreLabel: 'Aurea マッチスコア',
-        skillsMetricLabel: '専門スキル・認定資格',
-        availNow: 'カレンダー同期済',
-        distanceLabel: '距離',
-        etaLabel: '到着予定',
-        selectSpecialistBtn: 'この専門家をパッケージに追加',
-        s3dBadge: 'インタラクティブ BIM & 建物X線テクノロジー',
-        s3dTitle1: '3D デジタルツイン &',
-        s3dTitle2: '建物配管 X線ビュー',
-        s3dDesc: '360°回転や収納開閉に加え、給排水・ガス・電気配線のX線レイヤーを表示。リフォーム時の配管破損リスクをゼロにします。',
-        s3dCta: '3D配管マッピングをパッケージに追加',
-        s3dRoomsLabel: 'エリア：',
-        roomCozinha: 'グルメキッチン',
-        roomLiving: 'リビング＆バルコニー',
-        roomSuite: 'マスタースイート',
-        roomPlanta: '3D 俯瞰プラン',
-        layerHydraulics: '給排水・ガス配管',
-        layerElectrical: '電気配線・分電盤',
-        layerCabinetsOpen: '収納扉・引き出しを開ける',
-        layerCabinetsClose: '収納扉を閉じる',
-        layerWallsOn: '壁面X線透過：ON',
-        layerWallsOff: '通常壁面表示',
-        legendTitle: 'BIM 技術凡例',
-        legendWater: '給水管（立管・シンク）',
-        legendDrain: '排水・ドレン管',
-        legendGas: 'ガス配管 → コンロ',
-        legendElec: '電線管・分電盤',
-        s3dHint: '🖱️ ドラッグで360°回転 • スクロールでズーム',
-        s3dSafety: '✓ 誤穿孔ゼロの安全性 • Aurea 建築＆エンジニアリング',
-        bookTag: 'Concierge Multi-Service • 複数サービス一括予約',
-        bookTitle: '統合現地調査のご予約・オーダーメイドお見積り',
-        bookSub: '下記より1つまたは複数のサービスをお選びください。全担当スペシャリストを単一プロトコルで手配いたします。',
-        multiSelectTitle: '1. パッケージ内の選択サービス（クリックで追加・解除）',
-        multiSelectNote: '一括お見積り無料',
-        scopeSectionTitle: '2. 選択された各サービスの依頼内容',
-        step2Title: '3. 現地調査の日時選択（60日間カレンダー）',
-        agendaOnline: '予約受付中',
-        exactDate: '日付指定：',
-        step3Title: '4. オーナー様情報・入館許可申請',
-        fieldName: 'お名前（フルネーム）*',
-        fieldNamePh: '例：佐藤 健一',
-        fieldPhone: '提案書送付用 WhatsApp 番号 *',
-        fieldCondo: 'レジデンス名・マリーナ・格納庫・号室 *',
-        fieldCondoPh: '例：パークレジデンス / マリーナクラブ',
-        fieldDetails: 'ご要望詳細・面積・仕様など',
-        fieldDetailsPh: '例：3D建築設計＋竣工後清掃＋愛車ケア',
-        fieldScent: '仕上げの空間フレグランス（入居直前アロマ演出）',
-        submitBooking: '一括現地調査を確定してハブと同期',
-        sync1: '担当専門家のGoogleカレンダーを確保中...',
-        sync2: '複数サービスパッケージをGoogleスプレッドシートへ記録中...',
-        sync3: 'WhatsAppコンシェルジュへ接続中...',
-        wsLive: 'Google Workspace & WhatsApp 連携中',
-        wsTitle: 'オペレーション司令センター・AI割当管理',
-        wsSub: '複数サービスパッケージ、現地調査、3D BIM案件をGoogle Workspaceとリアルタイム同期。',
-        wsNewBtn: '＋ 新規パッケージ依頼',
-        wsFilterAll: 'すべての依頼',
-        wsVisitAt: '訪問予定：',
-        wsReleaseGate: 'ゲート・マリーナ入館許可',
-        wsSendWa: '提案書送信 / WhatsApp',
-        modalTag: '現地調査予約完了 • 受付番号',
-        modalTitle: 'プライムパッケージの割当が完了しました',
-        modalDesc: '選択された全サービスがAurea Google Workspaceへ登録されました。下記よりWhatsAppへ内容をお送りください：',
-        modalWaBtn: 'WhatsAppで送信して完了',
-        modalWsBtn: '管理ハブで確認する',
-        floatBadge: 'VIP パッケージ & WhatsApp',
-        footerDesc: '3D BIM建築設計、ヨット管理、プライベート航空、防弾車両ケア、造園、無臭塗装、竣工後ハウスキーピング。',
-        weekdays: ['日', '月', '火', '水', '木', '金', '土'],
-        months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
-        statusAvail: '予約可能',
-        statusConsult: '要相談',
-        statusPrime: 'プライム枠',
-        statusSlots: '残り2枠',
-        occupied: '予約済'
-      },
-      'ar-AE': {
-        brandSub: 'العمارة ثلاثية الأبعاد والمنظومة الشاملة',
-        navHub: 'المركز المداري 360°',
-        navMatch: 'محرك القرار الذكي AI',
-        nav3d: 'التوأم الرقمي 3D',
-        navWorkspace: 'Workspace وواتساب',
-        navWorkspaceShort: 'مركز التحكم',
-        heroTag: 'منصة شاملة للنخبة • قرارات مدعومة بالبيانات',
-        heroTitle1: 'المنظومة الذكية التي تصلك بـ',
-        heroTitle2: 'أفضل الخبراء المعتمدين للنخبة.',
-        heroSub: 'ادمج عدة خدمات سكنية وأسلوب حياة فاخر في زيارة فنية واحدة. يقوم محركنا بتقييم المهارات المعتمدة والتوافر الفوري والموقع الجغرافي لكل خدمة تختارها.',
-        hubCenterLabel: 'AUREA CORE',
-        hubCenterSub: '9 مراكز • باقة متعددة',
-        hubInstruction: 'انقر على الأقمار المدارية لاستعراض وإضافة عدة خدمات إلى باقة النخبة الخاصة بك',
-        leadSpecialistBadge: 'الأخصائي المسؤول',
-        addBundleBtn: '+ إضافة إلى باقة النخبة',
-        addedBundleBtn: '✓ مُضاف في الباقة',
-        bundleCounterLabel: 'خدمة/خدمات في الباقة',
-        runEngineBtn: 'تقييم في محرك AI',
-        bookVisitBtn: 'مراجعة الباقة والحجز',
-        engineTag: 'Aurea Decision Engine • خوارزمية متعددة المعايير',
-        engineTitle: 'التخصيص الذكي للخبراء',
-        engineSub: 'اختر التخصص وموقعك. يحسب النظام في الوقت الفعلي توافق المهارات وتوافر التقويم والقرب الجغرافي (ETA).',
-        selectVertical: '1. قطاع الخدمة / أسلوب الحياة الفاخر',
-        selectZone: '2. موقعك الجغرافي / المجمع السكني أو المرسى',
-        scanningText: 'جاري تحليل مصفوفة المهارات وتقويم Google والموقع الجغرافي...',
-        weightSkills: 'وزن المهارات والشهادات (45%)',
-        weightAvail: 'وزن توافر المواعيد (30%)',
-        weightGeo: 'وزن الموقع الجغرافي والوصول (25%)',
-        bestChoiceBadge: 'القرار الموصى به من الذكاء الاصطناعي',
-        backupBadge: 'خبير معتمد',
-        matchScoreLabel: 'نسبة التوافق Aurea',
-        skillsMetricLabel: 'المهارات والشهادات الفنية',
-        availNow: 'التقويم متزامن',
-        distanceLabel: 'المسافة',
-        etaLabel: 'وقت الوصول المتوقع',
-        selectSpecialistBtn: 'إضافة الخبير إلى الباقة والحجز',
-        s3dBadge: 'تقنية BIM والأشعة السينية التفاعلية للمباني',
-        s3dTitle1: 'التوأم الرقمي 3D و',
-        s3dTitle2: 'الأشعة السينية للمبنى',
-        s3dDesc: 'استعرض الغرف، افتح الخزائن، وفعّل طبقة الأشعة السينية لتمديدات المياه والغاز والكهرباء قبل أي أعمال ترميم.',
-        s3dCta: 'إضافة المسح ثلاثي الأبعاد للباقة',
-        s3dRoomsLabel: 'المساحات:',
-        roomCozinha: 'المطبخ الفاخر',
-        roomLiving: 'الصالة والشرفة',
-        roomSuite: 'الجناح الرئيسي',
-        roomPlanta: 'مخطط علوي 3D',
-        layerHydraulics: 'المياه والغاز',
-        layerElectrical: 'الشبكة الكهربائية',
-        layerCabinetsOpen: 'فتح الخزائن والأدراج',
-        layerCabinetsClose: 'إغلاق الخزائن',
-        layerWallsOn: 'جدران الأشعة: مفعّل',
-        layerWallsOff: 'جدران صلبة',
-        legendTitle: 'دليل BIM الفني',
-        legendWater: 'المياه الباردة (العمود / الحوض)',
-        legendDrain: 'الصرف الصحي والتصريف',
-        legendGas: 'خط الغاز ← الموقد',
-        legendElec: 'الأنابيب الكهربائية ولوحة القواطع',
-        s3dHint: '🖱️ اسحب للتدوير 360° • استخدم العجلة للتكبير',
-        s3dSafety: '✓ حماية كاملة من الثقب العرضي • أوريا للعمارة والهندسة',
-        bookTag: 'Concierge Multi-Service • الزيارة الفنية وعرض السعر',
-        bookTitle: 'الحجز المتكامل وعرض السعر المخصص',
-        bookSub: 'ادمج خدمة واحدة أو أكثر أدناه. يتم تنسيق جميع الخبراء المعينين تحت رقم مرجعي موحد.',
-        multiSelectTitle: '1. الخدمات المختارة في الباقة (انقر للإضافة أو الإزالة)',
-        multiSelectNote: 'عرض سعر موحد بدون التزام',
-        scopeSectionTitle: '2. نطاق العمل لكل خدمة مختارة',
-        step2Title: '3. تاريخ ووقت الزيارة (نافذة 60 يوماً)',
-        agendaOnline: 'متاح الآن',
-        exactDate: 'تاريخ محدد:',
-        step3Title: '4. بيانات المالك وتصريح الدخول',
-        fieldName: 'الاسم الكامل للمالك *',
-        fieldNamePh: 'مثال: د. طارق المنصور',
-        fieldPhone: 'رقم واتساب لاستلام العرض *',
-        fieldCondo: 'المجمع / المرسى / حظيرة الطائرات / الفيلا *',
-        fieldCondoPh: 'مثال: مجمع الواحة / مرسى اليخوت',
-        fieldDetails: 'تفاصيل الطلب أو المساحة أو المواصفات',
-        fieldDetailsPh: 'مثال: تصميم 3D + تنظيف بعد البناء + العناية بالسيارات',
-        fieldScent: 'التوقيع العطري النهائي (تعطير المنزل الجاهز للسكن)',
-        submitBooking: 'تأكيد الزيارة المتكاملة ومزامنة المركز',
-        sync1: 'جاري حجز مواعيد الخبراء في تقويم Google...',
-        sync2: 'جاري تسجيل الباقة المتعددة في Google Sheets...',
-        sync3: 'جاري الاتصال بكونسيرج واتساب...',
-        wsLive: 'Google Workspace وواتساب متصلان',
-        wsTitle: 'مركز القيادة والتخصيص الذكي AI',
-        wsSub: 'إدارة متكاملة للباقات المتعددة والزيارات الفنية ومشاريع BIM 3D.',
-        wsNewBtn: '+ باقة / زيارة جديدة',
-        wsFilterAll: 'جميع الطلبات',
-        wsVisitAt: 'زيارة في',
-        wsReleaseGate: 'تصريح البوابة / المرسى',
-        wsSendWa: 'إرسال العرض / واتساب',
-        modalTag: 'تم حجز الزيارة الفنية • رقم المرجع',
-        modalTitle: 'تم تخصيص باقة النخبة بنجاح',
-        modalDesc: 'تم تسجيل جميع الخدمات المختارة في Aurea Google Workspace. أكمل الإرسال المباشر عبر واتساب:',
-        modalWaBtn: 'إتمام عبر واتساب',
-        modalWsBtn: 'عرض في لوحة التحكم',
-        floatBadge: 'باقة VIP وواتساب',
-        footerDesc: 'عمارة 3D BIM، إدارة اليخوت، الطيران الخاص، السيارات المصفحة، الحدائق، الطلاء الفاخر والتنظيف.',
-        weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
-        months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
-        statusAvail: 'متاح',
-        statusConsult: 'حسب الطلب',
-        statusPrime: 'مناوبة النخبة',
-        statusSlots: 'موعدان',
-        occupied: 'محجوز'
+        occupied: 'Booked',
+        propModalTitle: 'Commercial Proposal & Digital Acceptance Agreement',
+        propStep1: '1. Proposal Detailing (Post-Technical Inspection)',
+        propValueLabel: 'Total Consolidated Investment',
+        propPaymentLabel: 'Payment Terms',
+        propDeadlineLabel: 'Execution / Delivery Timeline',
+        propNdaLabel: 'Include Non-Disclosure & Condo Privacy Clause (NDA)',
+        propGenerateBtn: 'Issue Formal Proposal & Unlock Acceptance',
+        propClientSection: '2. Client Formalization & Digital Signature',
+        propSignLabel: 'Client Digital Signature (Full Legal Name / Tax ID)',
+        propSignPh: 'Type full legal name to sign & confirm order',
+        propApproveBtn: 'Confirm Order & Sign Digitally',
+        propPrintBtn: 'Print / Save PDF',
+        propSignedBadge: 'ORDER CONFIRMED & DIGITALLY SIGNED'
       }
     };
 
@@ -1474,7 +782,15 @@
         date: '2026-12-02',
         time: '14:30',
         details: 'Levantamento 3D BIM + Raio-X Hidráulico/Gás e protocolo pós-obra pronto para morar',
-        status: 'Pacote Alocado via IA'
+        status: 'Proposta Emitida',
+        proposal: {
+          amount: 'R$ 18.500,00',
+          paymentTerms: '40% na assinatura + 60% na entrega dos modelos 3D e pós-obra',
+          deadline: '15 dias úteis após assinatura',
+          ndaIncluded: true,
+          signedBy: '',
+          signedAt: ''
+        }
       },
       {
         id: 'AUR-2026-911',
@@ -1486,7 +802,15 @@
         date: '2026-12-03',
         time: '10:00',
         details: 'Detailing de iate 68 pés + jantar degustação a bordo',
-        status: 'Pacote Alocado via IA'
+        status: 'Pedido Firmado',
+        proposal: {
+          amount: 'R$ 12.900,00',
+          paymentTerms: '50% na reserva + 50% na conclusão do embarque',
+          deadline: '05/12/2026 • Entrega na Marina',
+          ndaIncluded: true,
+          signedBy: 'Marcelo Albuquerque (CPF ***.482.914-**)',
+          signedAt: '02/12/2026 às 10:14'
+        }
       }
     ];
 
@@ -1498,7 +822,6 @@
       { time: '16:30', available: true }
     ];
 
-    // Componente de Ícones Lucide
     function LucideIcon({ name, className = "w-4 h-4", style = {} }) {
       const svgHtml = useMemo(() => {
         if (!window.lucide || !window.lucide.icons || !window.lucide.icons[name]) return "";
@@ -1746,7 +1069,6 @@
                       </div>
                     )}
 
-                    {/* Botão Principal: Adicionar / Remover do Pacote Multi-Serviços */}
                     <button
                       onClick={() => onToggleBundleService(focusedService.id)}
                       className={`w-full py-3.5 px-5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 border ${
@@ -2515,7 +1837,7 @@
     }
 
     // =========================================================================
-    // 6. APLICAÇÃO PRINCIPAL COM CARRINHO MULTI-SERVIÇOS ("AUREA BUNDLE")
+    // 6. APLICAÇÃO PRINCIPAL (MULTI-SERVIÇOS + FORMALIZAÇÃO DE PEDIDO DIGITAL)
     // =========================================================================
     function App() {
       const [lang, setLang] = useState('pt-BR');
@@ -2530,11 +1852,8 @@
 
       const [activeTab, setActiveTab] = useState('orbital');
       const [focusedServiceId, setFocusedServiceId] = useState('arquitetura');
-
-      // Estado Multi-Serviços: Array de IDs selecionados no Pacote Prime
       const [selectedBundleIds, setSelectedBundleIds] = useState(['arquitetura']);
 
-      // Mapa de especialista escolhido por serviço
       const [assignedSpecialists, setAssignedSpecialists] = useState({
         arquitetura: 'Arq. Mariana Valença',
         yachting: 'Comte. Felipe Albuquerque',
@@ -2547,7 +1866,6 @@
         security: 'Eng. Thiago Cavalcanti'
       });
 
-      // Mapa de pacote/escopo escolhido por serviço
       const [selectedPackagesMap, setSelectedPackagesMap] = useState({
         arquitetura: 'arq-projeto-interiores',
         yachting: 'yacht-detail',
@@ -2575,6 +1893,71 @@
       const [bookingsList, setBookingsList] = useState(INITIAL_BOOKINGS);
       const [confirmedModal, setConfirmedModal] = useState(null);
       const [workspaceFilter, setWorkspaceFilter] = useState('all');
+
+      // Estado do Modal de Formalização Comercial & Aceite Digital
+      const [activeProposalOrderId, setActiveProposalOrderId] = useState(null);
+      const [propAmount, setPropAmount] = useState('R$ 24.800,00');
+      const [propPayment, setPropPayment] = useState('40% na assinatura + 60% na entrega final');
+      const [propDeadline, setPropDeadline] = useState('15 dias úteis após assinatura');
+      const [propNda, setPropNda] = useState(true);
+      const [clientSignatureInput, setClientSignatureInput] = useState('');
+
+      const activeProposalOrder = useMemo(
+        () => bookingsList.find((b) => b.id === activeProposalOrderId) || null,
+        [bookingsList, activeProposalOrderId]
+      );
+
+      const openProposalModal = (order) => {
+        setActiveProposalOrderId(order.id);
+        setPropAmount(order.proposal?.amount || 'R$ 22.500,00');
+        setPropPayment(order.proposal?.paymentTerms || '40% na assinatura + 60% na entrega');
+        setPropDeadline(order.proposal?.deadline || '15 dias úteis');
+        setPropNda(order.proposal?.ndaIncluded ?? true);
+        setClientSignatureInput(order.proposal?.signedBy || '');
+      };
+
+      const handleSaveProposal = () => {
+        if (!activeProposalOrderId) return;
+        setBookingsList((prev) =>
+          prev.map((item) => {
+            if (item.id !== activeProposalOrderId) return item;
+            return {
+              ...item,
+              status: item.proposal?.signedBy ? 'Pedido Firmado' : 'Proposta Emitida',
+              proposal: {
+                ...(item.proposal || {}),
+                amount: propAmount,
+                paymentTerms: propPayment,
+                deadline: propDeadline,
+                ndaIncluded: propNda
+              }
+            };
+          })
+        );
+      };
+
+      const handleSignContract = (e) => {
+        e.preventDefault();
+        if (!activeProposalOrderId || !clientSignatureInput.trim()) return;
+        const nowStr = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        setBookingsList((prev) =>
+          prev.map((item) => {
+            if (item.id !== activeProposalOrderId) return item;
+            return {
+              ...item,
+              status: 'Pedido Firmado',
+              proposal: {
+                amount: propAmount,
+                paymentTerms: propPayment,
+                deadline: propDeadline,
+                ndaIncluded: propNda,
+                signedBy: clientSignatureInput.trim(),
+                signedAt: nowStr
+              }
+            };
+          })
+        );
+      };
 
       const extendedDays = useMemo(() => {
         const result = [];
@@ -2627,7 +2010,6 @@
         if (idx !== -1) setWeekOffset(Math.floor(idx / 6));
       };
 
-      // Alterna inclusão/remoção de um serviço no Pacote Multi-Serviços (mantém mínimo 1)
       const handleToggleBundleService = (srvId, specificPkgId = null) => {
         setFocusedServiceId(srvId);
         if (specificPkgId) {
@@ -2637,7 +2019,7 @@
         }
         setSelectedBundleIds((prev) => {
           if (prev.includes(srvId)) {
-            if (prev.length === 1) return prev; // Garante ao menos 1 serviço selecionado
+            if (prev.length === 1) return prev;
             return prev.filter((id) => id !== srvId);
           }
           return [...prev, srvId];
@@ -2694,7 +2076,8 @@
               (selectedBundleIds.includes('housekeeping')
                 ? `Olfativo: ${scentPreference}`
                 : 'Visita técnica integrada & orçamento sob medida'),
-            status: 'Pacote Alocado via IA'
+            status: 'Visita Agendada',
+            proposal: null
           };
 
           setBookingsList((prev) => [newItem, ...prev]);
@@ -2705,21 +2088,34 @@
       };
 
       const buildWhatsAppUrl = (item) => {
-        const msg = [
-          `*AUREA CONCIERGE [${lang.toUpperCase()}] | PACOTE MULTI-SERVIÇOS PRIME*`,
+        const lines = [
+          `*AUREA CONCIERGE [${lang.toUpperCase()}] | PROTOCOLO PRIME*`,
           `Protocolo: *${item.id}* (${item.serviceIds.length} serviço(s))`,
+          `Status: *${item.status}*`,
           `------------------------------------`,
-          `*Cliente:* ${item.clientName}`,
+          `*Contratante:* ${item.clientName}`,
           `*WhatsApp:* ${item.phone}`,
           `*Local / Marina / Condomínio:* ${item.condo}`,
-          `*Serviços & Especialistas Alocados:*`,
+          `*Serviços & Especialistas:*`,
           `• ${item.bundleSummary.split(' + ').join('\n• ')}`,
-          `*Data & Horário da Visita:* ${item.date.split('-').reverse().join('/')} às ${item.time}`,
-          `*Detalhes:* ${item.details}`,
-          `------------------------------------`,
-          `✅ _Sincronizado com Google Calendar & Drive_`
-        ].join('\n');
-        return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+          `*Data & Horário:* ${item.date.split('-').reverse().join('/')} às ${item.time}`,
+          `*Detalhes:* ${item.details}`
+        ];
+
+        if (item.proposal) {
+          lines.push(
+            `------------------------------------`,
+            `*PROPOSTA COMERCIAL FORMALIZADA*`,
+            `• Investimento: *${item.proposal.amount}*`,
+            `• Condições: ${item.proposal.paymentTerms}`,
+            `• Prazo: ${item.proposal.deadline}`,
+            item.proposal.signedBy
+              ? `✅ *PEDIDO FIRMADO POR:* ${item.proposal.signedBy} (${item.proposal.signedAt})`
+              : `⏳ _Aguardando aceite digital do contratante_`
+          );
+        }
+
+        return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
       };
 
       const filteredBookings = useMemo(() => {
@@ -2729,7 +2125,7 @@
 
       return (
         <div className="min-h-screen bg-[#080A0D] text-[#F5F3EF] font-sans-clean selection:bg-[#D4AF37] selection:text-[#080A0D] overflow-x-hidden">
-          {/* BARRA GLOBAL DE IDIOMAS (9 IDIOMAS COM ID, BANDEIRA E NACIONALIDADE) */}
+          {/* BARRA GLOBAL DE IDIOMAS */}
           <div className="bg-[#050709] border-b border-white/10 py-2 px-4" dir="ltr">
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
               <div className="hidden md:flex items-center gap-2 text-[11px] text-neutral-400 shrink-0">
@@ -2820,7 +2216,7 @@
                         : 'text-neutral-400 hover:text-white'
                     }`}
                   >
-                    <LucideIcon name="Layers" className="w-4 h-4" />
+                    <LucideIcon name="FileCheck2" className="w-4 h-4" />
                     <span className="hidden sm:inline">{t.navWorkspace}</span>
                     <span className="sm:hidden">{t.navWorkspaceShort}</span>
                     <span className="px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500/20 text-emerald-300">
@@ -2881,7 +2277,7 @@
                     onSubmit={handleBookSubmit}
                     className="bg-[#12161F] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-8 shadow-2xl"
                   >
-                    {/* PASSO 1: SELETOR MULTI-SERVIÇOS (CHIPS INTERATIVOS) */}
+                    {/* PASSO 1: SELETOR MULTI-SERVIÇOS */}
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <label className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
@@ -2939,7 +2335,7 @@
                       </div>
                     </div>
 
-                    {/* PASSO 2: ESCOPO POR SERVIÇO SELECIONADO NO PACOTE */}
+                    {/* PASSO 2: ESCOPO POR SERVIÇO SELECIONADO */}
                     <div className="space-y-4">
                       <label className="block text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
                         {t.scopeSectionTitle}
@@ -3217,7 +2613,7 @@
             </main>
           )}
 
-          {/* ABA 2: PAINEL OPERACIONAL GOOGLE WORKSPACE + WHATSAPP */}
+          {/* ABA 2: PAINEL OPERACIONAL GOOGLE WORKSPACE + FORMALIZAÇÃO DE PEDIDO DIGITAL */}
           {activeTab === 'workspace' && (
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
@@ -3259,47 +2655,254 @@
               </div>
 
               <div className="space-y-4">
-                {filteredBookings.map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-[#12161F] border border-white/10 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-[#D4AF37]/15 text-[#D4AF37]">
-                          {item.id}
-                        </span>
-                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
-                          {item.status} ({item.serviceIds.length})
-                        </span>
-                        <span className="text-xs text-neutral-400">
-                          {t.wsVisitAt} {item.date.split('-').reverse().join('/')} • {item.time}
-                        </span>
-                      </div>
-                      <h3 className="text-lg font-bold text-white">{item.clientName}</h3>
-                      <p className="text-xs text-neutral-300">
-                        📍 {item.condo}
-                      </p>
-                      <p className="text-xs text-[#E8D595] font-medium">{item.bundleSummary}</p>
-                      <p className="text-xs text-neutral-400">{item.details}</p>
-                    </div>
+                {filteredBookings.map((item) => {
+                  const isSigned = Boolean(item.proposal?.signedBy);
+                  const hasProposal = Boolean(item.proposal);
 
-                    <a
-                      href={buildWhatsAppUrl(item)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#071A0E] font-bold text-xs flex items-center justify-center gap-2 shrink-0"
+                  return (
+                    <div
+                      key={item.id}
+                      className={`bg-[#12161F] border rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 transition-all ${
+                        isSigned ? 'border-emerald-500/40' : 'border-white/10 hover:border-[#D4AF37]/40'
+                      }`}
                     >
-                      <LucideIcon name="MessageSquare" className="w-4 h-4" />
-                      <span>{t.wsSendWa}</span>
-                    </a>
-                  </div>
-                ))}
+                      <div className="space-y-2 max-w-2xl">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-[#D4AF37]/15 text-[#D4AF37]">
+                            {item.id}
+                          </span>
+                          <span
+                            className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
+                              isSigned
+                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                                : hasProposal
+                                ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
+                                : 'bg-sky-500/15 text-sky-300'
+                            }`}
+                          >
+                            {isSigned ? `✓ ${item.status}` : `● ${item.status}`}
+                          </span>
+                          <span className="text-xs text-neutral-400">
+                            {t.wsVisitAt} {item.date.split('-').reverse().join('/')} • {item.time}
+                          </span>
+                        </div>
+
+                        <h3 className="text-lg font-bold text-white">{item.clientName}</h3>
+                        <p className="text-xs text-neutral-300">📍 {item.condo}</p>
+                        <p className="text-xs text-[#E8D595] font-medium">{item.bundleSummary}</p>
+                        <p className="text-xs text-neutral-400">{item.details}</p>
+
+                        {hasProposal && (
+                          <div className="mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs">
+                            <span className="text-white font-bold">
+                              Proposta: <span className="text-[#D4AF37]">{item.proposal.amount}</span>
+                            </span>
+                            <span className="text-neutral-400">{item.proposal.paymentTerms}</span>
+                            {isSigned && (
+                              <span className="text-emerald-400 font-semibold">
+                                ✍️ Firmado por: {item.proposal.signedBy} ({item.proposal.signedAt})
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button
+                          onClick={() => openProposalModal(item)}
+                          className="px-4 py-3 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/50 text-[#E8D595] font-bold text-xs flex items-center gap-2 transition-all"
+                        >
+                          <LucideIcon name="FileSignature" className="w-4 h-4 text-[#D4AF37]" />
+                          <span>{t.wsProposalBtn}</span>
+                        </button>
+
+                        <a
+                          href={buildWhatsAppUrl(item)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#071A0E] font-bold text-xs flex items-center gap-2 transition-all"
+                        >
+                          <LucideIcon name="MessageSquare" className="w-4 h-4" />
+                          <span>{t.wsSendWa}</span>
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </main>
           )}
 
-          {/* MODAL DE CONFIRMAÇÃO */}
+          {/* MODAL DE PROPOSTA COMERCIAL & TERMO DE ACEITE DIGITAL (CONTRATO FIRMADO) */}
+          {activeProposalOrder && (
+            <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+              <div
+                id="printable-proposal-modal"
+                className="bg-[#12161F] border border-[#D4AF37]/60 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8"
+              >
+                <button
+                  onClick={() => setActiveProposalOrderId(null)}
+                  className="no-print absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-neutral-400 hover:text-white"
+                >
+                  <LucideIcon name="X" className="w-5 h-5" />
+                </button>
+
+                {/* Cabeçalho Formal do Documento */}
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/15">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+                      AUREA CONCIERGE • PROTOCOLO {activeProposalOrder.id}
+                    </span>
+                    <h3 className="font-serif-luxury text-2xl font-semibold text-white mt-1">
+                      {t.propModalTitle}
+                    </h3>
+                    <p className="text-xs text-neutral-400 mt-0.5">
+                      Responsável Técnico: Eng° Produção Alan Gondim • WhatsApp: {OFFICIAL_WHATSAPP_DISPLAY}
+                    </p>
+                  </div>
+
+                  {activeProposalOrder.proposal?.signedBy && (
+                    <span className="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">
+                      ✓ {t.propSignedBadge}
+                    </span>
+                  )}
+                </div>
+
+                {/* Dados do Contratante e Escopo */}
+                <div className="mt-5 bg-[#080A0D] border border-white/10 rounded-2xl p-4 space-y-2 text-xs">
+                  <div className="flex justify-between gap-2">
+                    <span className="text-neutral-400">Contratante Titular:</span>
+                    <span className="font-bold text-white text-right">{activeProposalOrder.clientName}</span>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-neutral-400">Ativo / Localização:</span>
+                    <span className="text-neutral-200 text-right">{activeProposalOrder.condo}</span>
+                  </div>
+                  <div className="pt-2 border-t border-white/10">
+                    <span className="text-neutral-400 block mb-1">Escopo & Especialistas Designados:</span>
+                    <p className="text-[#E8D595] font-medium leading-relaxed">
+                      {activeProposalOrder.bundleSummary}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Etapa 1: Definição Comercial pela Empresa */}
+                <div className="mt-6 space-y-4">
+                  <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
+                    {t.propStep1}
+                  </h4>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs text-neutral-400 mb-1">{t.propValueLabel}</label>
+                      <input
+                        type="text"
+                        value={propAmount}
+                        onChange={(e) => setPropAmount(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#080A0D] border border-white/15 text-sm font-bold text-[#D4AF37] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-neutral-400 mb-1">{t.propDeadlineLabel}</label>
+                      <input
+                        type="text"
+                        value={propDeadline}
+                        onChange={(e) => setPropDeadline(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-neutral-400 mb-1">{t.propPaymentLabel}</label>
+                    <input
+                      type="text"
+                      value={propPayment}
+                      onChange={(e) => setPropPayment(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                    />
+                  </div>
+
+                  <label className="flex items-center gap-2.5 text-xs text-neutral-300 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={propNda}
+                      onChange={(e) => setPropNda(e.target.checked)}
+                      className="rounded border-white/20 bg-[#080A0D] text-[#D4AF37]"
+                    />
+                    <span>{t.propNdaLabel}</span>
+                  </label>
+
+                  <div className="no-print flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={handleSaveProposal}
+                      className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition-all"
+                    >
+                      {t.propGenerateBtn}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => window.print()}
+                      className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-neutral-200 font-semibold text-xs flex items-center gap-1.5 transition-all"
+                    >
+                      <LucideIcon name="Printer" className="w-3.5 h-3.5" />
+                      <span>{t.propPrintBtn}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Etapa 2: Aceite Digital & Assinatura do Contratante */}
+                <form onSubmit={handleSignContract} className="mt-6 pt-5 border-t border-white/15 space-y-4">
+                  <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+                    {t.propClientSection}
+                  </h4>
+
+                  <div>
+                    <label className="block text-xs text-neutral-400 mb-1.5">{t.propSignLabel}</label>
+                    <input
+                      type="text"
+                      required
+                      value={clientSignatureInput}
+                      onChange={(e) => setClientSignatureInput(e.target.value)}
+                      placeholder={t.propSignPh}
+                      className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-emerald-500/40 text-sm text-white focus:outline-none focus:border-emerald-400"
+                    />
+                  </div>
+
+                  {activeProposalOrder.proposal?.signedBy && (
+                    <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+                      ✓ Documento firmado eletronicamente por <strong>{activeProposalOrder.proposal.signedBy}</strong> em{' '}
+                      <strong>{activeProposalOrder.proposal.signedAt}</strong> • Protocolo {activeProposalOrder.id}.
+                    </div>
+                  )}
+
+                  <div className="no-print flex flex-col sm:flex-row gap-3 pt-1">
+                    <button
+                      type="submit"
+                      className="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B89225] text-[#080A0D] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg"
+                    >
+                      <LucideIcon name="FileCheck2" className="w-4 h-4" />
+                      <span>{t.propApproveBtn}</span>
+                    </button>
+
+                    <a
+                      href={buildWhatsAppUrl(activeProposalOrder)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#071A0E] font-bold text-xs sm:text-sm flex items-center justify-center gap-2"
+                    >
+                      <LucideIcon name="MessageSquare" className="w-4 h-4" />
+                      <span>Enviar via WhatsApp</span>
+                    </a>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL DE CONFIRMAÇÃO DE AGENDAMENTO */}
           {confirmedModal && (
             <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
               <div className="bg-[#131720] border border-[#D4AF37]/50 rounded-3xl max-w-lg w-full p-7 shadow-2xl relative">
