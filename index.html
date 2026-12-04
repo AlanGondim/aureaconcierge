@@ -3276,8 +3276,7 @@
           `*Procurar no Local:* ${item.contactPerson}`,
           `*Instruções de Acesso:* ${item.accessNotes}`,
           `*Serviços & Especialistas:*`,
-          `• ${item.bundleSummary.split(' + ').join('
-• ')}`,
+          `• ${item.bundleSummary.split(' + ').join('\n• ')}`,
           `*Data & Horário:* ${item.date.split('-').reverse().join('/')} às ${item.time}`,
           `*Detalhes:* ${item.details}`
         ];
@@ -3305,8 +3304,7 @@
           );
         }
 
-        return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('
-'))}`;
+        return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
       };
 
       const filteredBookings = useMemo(() => {
