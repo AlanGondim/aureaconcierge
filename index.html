@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AUREA CONCIERGE | Orbital Omnichannel Hub & Smart Matchmaking — Eng° Produção Alan Gondim</title>
+  <title>AUREA CONCIERGE | Orbital Omnichannel Hub, Smart Matchmaking & Digital Contract Closing — Eng° Produção Alan Gondim</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,7 +35,7 @@
       -webkit-text-fill-color: transparent;
     }
     .glass-panel {
-      background: rgba(14, 17, 23, 0.90);
+      background: rgba(14, 17, 23, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
@@ -83,7 +83,8 @@
 
   <script type="text/babel">
     /**
-     * AUREA CONCIERGE | Orbital Omnichannel Hub, Smart Matchmaking & Digital Contract Closing
+     * AUREA CONCIERGE | Orbital Omnichannel Hub, Full 9-Language i18n,
+     * Anonymous Client Portal & Technical Diagnostic Checklist
      * Designed by Eng° Produção Alan Gondim
      */
     const { useState, useEffect, useMemo, useRef } = React;
@@ -92,7 +93,7 @@
     const OFFICIAL_WHATSAPP_DISPLAY = '+55 (81) 98709-1982';
 
     // =========================================================================
-    // 1. MÓDULO I18N (9 PRINCIPAIS IDIOMAS DO MUNDO + BANDEIRAS + NACIONALIDADES)
+    // 1. MÓDULO I18N COMPLETO (TODOS OS 9 IDIOMAS COM CHAVES 100% COBERTAS)
     // =========================================================================
     const LANGUAGES = [
       { id: 'pt-BR', flag: '🇧🇷', nationality: 'Brasil', label: 'Português', dir: 'ltr' },
@@ -110,10 +111,13 @@
       'pt-BR': {
         brandSub: 'Arquitetura 3D & Ecossistema Omnichannel',
         navHub: 'Hub Orbital 360°',
-        navMatch: 'Motor de Decisão IA',
-        nav3d: 'Maquete 3D BIM',
-        navWorkspace: 'Workspace + Contratos',
+        navWorkspace: 'Workspace + Vistoria & Contratos',
         navWorkspaceShort: 'Workspace',
+        accessBtnLabel: 'Controle de Acesso',
+        roleAnonClient: 'Cliente Privado (Anonimato)',
+        roleSpecialist: 'Especialista / Vistoria',
+        roleConcierge: 'Diretoria Concierge',
+        anonBadgeActive: 'Modo Anonimato Ativo • Dados Protegidos',
         heroTag: 'Plataforma Omnichannel Classe A • Decisão Orientada por Dados',
         heroTitle1: 'O Ecossistema Inteligente que Conecta Você aos',
         heroTitle2: 'Melhores Especialistas Prime.',
@@ -129,7 +133,7 @@
         bookVisitBtn: 'Concluir Pacote & Agendar',
         engineTag: 'Aurea Decision Engine • Algoritmo Multicritério',
         engineTitle: 'Alocação Inteligente de Especialistas',
-        engineSub: 'Selecione a vertical e sua região/condomínio. O sistema calcula em tempo real o índice de aderência técnica (Skills), agenda livre (Google Calendar) e proximidade geográfica (ETA).',
+        engineSub: 'Selecione a vertical e sua região/condomínio. O sistema calcula em tempo real o índice de aderência técnica (Skills), agenda livre e proximidade geográfica (ETA).',
         selectVertical: '1. Vertical de Serviço / Lifestyle VIP',
         selectZone: '2. Sua Geolocalização / Condomínio de Referência',
         scanningText: 'Processando matriz de Skills, Google Calendar & Geolocalização...',
@@ -168,41 +172,47 @@
         s3dHint: '🖱️ Arraste para girar em 360° • Use o scroll para Zoom',
         s3dSafety: '✓ Segurança Zero Furo Acidental • Aurea Arquitetura & Engenharia',
         bookTag: 'Concierge Multi-Service • Visita Técnica & Orçamento',
-        bookTitle: 'Agendamento Integrado & Proposta Sob Medida',
-        bookSub: 'Combine um ou mais serviços abaixo. Todos os especialistas selecionados serão coordenados em um protocolo único.',
+        bookTitle: 'Agendamento Integrado & Protocolo de Acesso',
+        bookSub: 'Escolha entre identificação nominal ou acesso sob anonimato indicando apenas quem receberá o especialista na portaria/local.',
         multiSelectTitle: '1. Serviços Selecionados no Pacote (Clique para Adicionar ou Remover)',
-        multiSelectNote: 'Orçamento consolidado sem compromisso',
+        multiSelectNote: 'Orçamento consolidado após vistoria técnica',
         scopeSectionTitle: '2. Detalhamento de Escopo por Serviço Selecionado',
         step2Title: '3. Data & Horário da Visita (Agenda 60 Dias)',
         agendaOnline: 'online',
-        exactDate: 'Data exata:',
-        step3Title: '4. Dados do Titular & Liberação de Acesso',
+        step3Title: '4. Controle de Privacidade, Coordenadas & Ponto de Contato na Visita',
+        anonToggleTitle: 'Solicitar Atendimento em Modo Anônimo (Sigilo de Identidade do Titular)',
+        anonToggleDesc: 'Seu nome pessoal e telefone ficam ocultos na ordem de serviço. Informe abaixo apenas o código/alias e quem procurar no local para liberar o acesso.',
+        fieldAliasLabel: 'Código / Pseudônimo do Titular (Ex: Suite-01 / VIP-Paiva) *',
         fieldName: 'Nome Completo do Titular *',
         fieldNamePh: 'Ex: Dr. Roberto Andrade',
-        fieldPhone: 'WhatsApp para Envio da Proposta *',
-        fieldCondo: 'Condomínio / Marina / Hangar / Residência *',
-        fieldCondoPh: 'Ex: Condomínio Reserva do Paiva / Recife Marina',
-        fieldDetails: 'Detalhes da Demanda, Metragem ou Especificações',
-        fieldDetailsPh: 'Ex: Projeto 3D + Pós-obra + Detalhamento da frota blindada',
-        fieldScent: 'Assinatura Olfativa Final (Aromatização do Imóvel Pronto para Morar)',
-        submitBooking: 'Agendar Visita Integrada & Sincronizar Hub',
+        fieldPhone: 'WhatsApp para Retorno / Envio da Proposta *',
+        fieldCondo: 'Condomínio / Marina / Hangar / Coordenadas de Acesso *',
+        fieldCondoPh: 'Ex: Reserva do Paiva • Portaria Sul / Marina Pier B',
+        fieldContactPerson: 'Quem Procurar no Local para Realizar a Visita (Interlocutor) *',
+        fieldContactPersonPh: 'Ex: Sr. Carlos (Mordomo) / Portaria Torre A / Marinheiro João',
+        fieldAccessNotes: 'Coordenadas de Acesso, Senha de Portaria ou Instruções de Chegada',
+        fieldAccessNotesPh: 'Ex: Identificar-se na guarita como Engenharia Aurea; procurar Sr. Carlos no bloco B',
+        fieldDetails: 'Detalhes da Demanda, Metragem ou Observações Gerais',
+        fieldDetailsPh: 'Ex: Pintura fina no living (80m²) + limpeza pós-obra',
+        submitBooking: 'Agendar Visita & Gerar Credencial de Acesso',
         sync1: 'Bloqueando horários dos especialistas no Google Calendar...',
-        sync2: 'Registrando Pacote Multi-Serviços no Google Sheets...',
+        sync2: 'Gerando Token de Anonimato & Coordenadas no Workspace...',
         sync3: 'Conectando ao WhatsApp Concierge...',
-        wsLive: 'Google Workspace • Contratos & WhatsApp Conectados',
-        wsTitle: 'Centro de Comando, Propostas & Fechamento Digital',
-        wsSub: 'Acompanhe solicitações, emita propostas formais após a visita técnica e registre o aceite digital firmado entre empresa e contratante.',
+        wsLive: 'Google Workspace • Controle de Acesso & Vistoria Técnica',
+        wsTitle: 'Centro de Comando, Vistoria Técnica & Contratos',
+        wsSub: 'Gerencie visitas com coordenadas de acesso, preencha o Checklist Técnico por especialidade para embasar o orçamento e formalize o pedido.',
         wsNewBtn: '+ Novo Pacote / Visita',
         wsFilterAll: 'Todas as Solicitações',
         wsVisitAt: 'Visita em',
-        wsReleaseGate: 'Liberar Portaria / Marina',
+        wsContactPoint: 'Procurar no local:',
+        wsChecklistBtn: 'Checklist Técnico (Vistoria)',
         wsProposalBtn: 'Proposta & Aceite Digital',
         wsSendWa: 'WhatsApp',
         modalTag: 'Visita Técnica Agendada • Protocolo',
-        modalTitle: 'Pacote Prime Alocado com Sucesso',
-        modalDesc: 'Todos os serviços selecionados foram registrados no Aurea Google Workspace. Conclua agora o envio direto para a central WhatsApp:',
+        modalTitle: 'Pacote Prime & Coordenadas Registrados',
+        modalDesc: 'Protocolo gerado com sucesso. Envie o resumo para a central WhatsApp para liberar a equipe:',
         modalWaBtn: 'Concluir via WhatsApp',
-        modalWsBtn: 'Ver no Painel Workspace',
+        modalWsBtn: 'Abrir Painel & Checklist',
         floatBadge: 'Pacote VIP & WhatsApp',
         footerDesc: 'Arquitetura 3D BIM, Yachting, Aviação, Frota Blindada, Paisagismo, Pintura Fina & Housekeeping Pós-Obra.',
         weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
@@ -212,32 +222,50 @@
         statusPrime: 'Plantão Prime',
         statusSlots: '2 horários',
         occupied: 'Ocupado',
-        // Formalização Comercial & Aceite Digital
+        // Checklist Técnico de Vistoria
+        chkModalTitle: 'Checklist Técnico de Vistoria In Loco',
+        chkModalSub: 'Preenchimento obrigatório pelo especialista durante a visita para fundamentar o orçamento e a proposta comercial.',
+        chkAreaLabel: 'Área / Metragem / Quantidade Aferida',
+        chkConditionLabel: 'Diagnóstico / Estado Atual Encontrado',
+        chkMaterialsLabel: 'Insumos, Tintas / Peças & Equipamentos Necessários',
+        chkHoursLabel: 'Estimativa de Prazo / Equipe Técnica',
+        chkEstimateLabel: 'Valor Base Calculado pelo Checklist (R$ / USD)',
+        chkSaveBtn: 'Salvar Checklist & Alimentar Proposta',
+        chkSavedBadge: 'CHECKLIST TÉCNICO CONCLUÍDO',
+        // Proposta & Aceite Digital
         propModalTitle: 'Proposta Comercial & Termo de Aceite Digital',
-        propStep1: '1. Elaboração da Proposta (Pós-Vistoria Técnica)',
-        propValueLabel: 'Investimento Total Consolidado (R$)',
+        propStep1: '1. Elaboração da Proposta (Embasada no Checklist de Vistoria)',
+        propValueLabel: 'Investimento Total Consolidado',
         propPaymentLabel: 'Condições de Pagamento',
         propDeadlineLabel: 'Prazo de Execução / Entrega',
-        propNdaLabel: 'Incluir Cláusula de Sigilo & Confidencialidade (NDA Condominial)',
+        propNdaLabel: 'Incluir Cláusula de Sigilo & Confidencialidade (NDA / Anonimato)',
         propGenerateBtn: 'Emitir Proposta Formal & Liberar Aceite',
         propClientSection: '2. Formalização & Aceite Digital do Contratante',
-        propSignLabel: 'Assinatura Digital do Contratante (Nome Completo / CPF ou CNPJ)',
-        propSignPh: 'Digite o nome completo para firmar o pedido',
+        propSignLabel: 'Assinatura Digital do Contratante (Nome / Código VIP / CPF ou CNPJ)',
+        propSignPh: 'Digite sua assinatura ou token de aceite para firmar o pedido',
         propApproveBtn: 'Firmar Pedido & Assinar Digitalmente',
         propPrintBtn: 'Imprimir / Salvar PDF',
-        propSignedBadge: 'PEDIDO FIRMADO & ASSINADO DIGITALMENTE'
+        propSignedBadge: 'PEDIDO FIRMADO & ASSINADO DIGITALMENTE',
+        // Modal Controle de Acesso
+        accessModalTitle: 'Controle de Acesso & Perfil de Operação',
+        accessModalSub: 'Alterne entre a visão do Cliente (com opção de anonimato total) e a visão do Especialista / Diretoria.',
+        accessPinLabel: 'PIN de Acesso Profissional / Concierge (Demo: 2026)',
+        accessUnlockBtn: 'Validar Acesso'
       },
       'en-US': {
         brandSub: '3D Architecture & Omnichannel Ecosystem',
         navHub: '360° Orbital Hub',
-        navMatch: 'AI Decision Engine',
-        nav3d: '3D BIM Twin',
-        navWorkspace: 'Workspace + Contracts',
+        navWorkspace: 'Workspace + Inspection & Contracts',
         navWorkspaceShort: 'Workspace',
+        accessBtnLabel: 'Access Control',
+        roleAnonClient: 'Private Client (Anonymous)',
+        roleSpecialist: 'Specialist / Field Inspection',
+        roleConcierge: 'Concierge Management',
+        anonBadgeActive: 'Anonymous Mode Active • Identity Protected',
         heroTag: 'Ultra-Prime Omnichannel Platform • Data-Driven Decisioning',
         heroTitle1: 'The Intelligent Ecosystem Connecting You to',
         heroTitle2: 'Top Certified Prime Specialists.',
-        heroSub: 'Combine multiple residential and VIP lifestyle services into a single coordinated visit. Our engine evaluates Certified Skills, Live Availability, and Geolocation for every selected vertical.',
+        heroSub: 'Combine multiple residential and VIP lifestyle services into a single coordinated visit. Our engine evaluates Certified Skills, Live Availability, and Geolocation for every vertical.',
         hubCenterLabel: 'AUREA CORE',
         hubCenterSub: '9 Hubs • Multi-Service',
         hubInstruction: 'Click orbital satellites to inspect and add multiple verticals to your Prime Bundle',
@@ -249,7 +277,7 @@
         bookVisitBtn: 'Review Bundle & Schedule',
         engineTag: 'Aurea Decision Engine • Multi-Criteria Algorithm',
         engineTitle: 'Intelligent Specialist Allocation',
-        engineSub: 'Select the vertical and your location. Our system computes real-time technical fit (Skills), Google Calendar availability, and geographic proximity (ETA).',
+        engineSub: 'Select the vertical and your location. Our system computes real-time technical fit (Skills), calendar availability, and geographic proximity (ETA).',
         selectVertical: '1. Service Vertical / VIP Lifestyle',
         selectZone: '2. Your Geolocation / Reference Condominium',
         scanningText: 'Evaluating Skills Matrix, Google Calendar & Geolocation...',
@@ -288,41 +316,47 @@
         s3dHint: '🖱️ Drag to rotate 360° • Scroll to Zoom',
         s3dSafety: '✓ Zero Accidental Drilling • Aurea Architecture & Engineering',
         bookTag: 'Concierge Multi-Service • Technical Visit & Quote',
-        bookTitle: 'Integrated Scheduling & Tailored Proposal',
-        bookSub: 'Combine one or more services below. All allocated specialists will be coordinated under a single VIP protocol.',
+        bookTitle: 'Integrated Scheduling & Access Protocol',
+        bookSub: 'Choose nominal identification or full anonymity by specifying only the on-site contact person to receive the specialist.',
         multiSelectTitle: '1. Selected Services in Bundle (Click to Add or Remove)',
-        multiSelectNote: 'Consolidated no-obligation quote',
+        multiSelectNote: 'Consolidated quote after technical inspection',
         scopeSectionTitle: '2. Scope Selection per Chosen Service',
         step2Title: '3. Visit Date & Time (60-Day Window)',
         agendaOnline: 'online',
-        exactDate: 'Exact date:',
-        step3Title: '4. Owner Details & Access Clearance',
-        fieldName: 'Full Name *',
+        step3Title: '4. Privacy Control, Coordinates & On-Site Contact Person',
+        anonToggleTitle: 'Request Service in Anonymous Mode (Owner Identity Shield)',
+        anonToggleDesc: 'Your personal name and phone remain hidden on the work order. Provide only a VIP alias and who to ask for on-site.',
+        fieldAliasLabel: 'Owner VIP Alias / Code (e.g., Penthouse-01 / VIP-Paiva) *',
+        fieldName: 'Owner Full Name *',
         fieldNamePh: 'e.g., Dr. Robert Anderson',
         fieldPhone: 'WhatsApp for Proposal Delivery *',
-        fieldCondo: 'Condominium / Marina / Hangar / Residence *',
-        fieldCondoPh: 'e.g., Oceanfront Residences / Recife Marina',
-        fieldDetails: 'Project Scope, Area, or Specific Requirements',
-        fieldDetailsPh: 'e.g., 3D BIM + Post-construction + Armored fleet care',
-        fieldScent: 'Final Olfactory Signature (Turnkey Home Scenting)',
-        submitBooking: 'Schedule Integrated Visit & Sync Hub',
+        fieldCondo: 'Condominium / Marina / Hangar / Access Coordinates *',
+        fieldCondoPh: 'e.g., Oceanfront Residences • South Gate / Pier B',
+        fieldContactPerson: 'Who to Ask For On-Site to Perform the Visit (Point of Contact) *',
+        fieldContactPersonPh: 'e.g., Mr. Charles (Estate Manager) / Gatehouse Tower A',
+        fieldAccessNotes: 'Access Coordinates, Gate Passcode, or Arrival Instructions',
+        fieldAccessNotesPh: 'e.g., Announce Aurea Engineering at South Gate; ask for Mr. Charles',
+        fieldDetails: 'Demand Details, Area, or General Notes',
+        fieldDetailsPh: 'e.g., Fine odorless painting in living room (850 sq ft) + post-obra cleaning',
+        submitBooking: 'Schedule Visit & Generate Access Credential',
         sync1: 'Reserving specialists on Google Calendar...',
-        sync2: 'Logging Multi-Service Bundle on Google Sheets...',
+        sync2: 'Generating Anonymity Token & Coordinates on Workspace...',
         sync3: 'Connecting to WhatsApp Concierge...',
-        wsLive: 'Google Workspace • Contracts & WhatsApp Connected',
-        wsTitle: 'Command Center, Proposals & Digital Closing',
-        wsSub: 'Track requests, issue formal post-inspection proposals, and record binding digital acceptance between company and client.',
+        wsLive: 'Google Workspace • Access Control & Technical Inspection',
+        wsTitle: 'Command Center, Technical Inspection & Contracts',
+        wsSub: 'Manage visits with access coordinates, complete the Technical Checklist per specialty to base the quote, and sign orders digitally.',
         wsNewBtn: '+ New Bundle / Visit',
         wsFilterAll: 'All Requests',
         wsVisitAt: 'Visit on',
-        wsReleaseGate: 'Clear Gatehouse / Marina',
+        wsContactPoint: 'Ask for on-site:',
+        wsChecklistBtn: 'Technical Checklist (Inspection)',
         wsProposalBtn: 'Proposal & Digital Sign',
         wsSendWa: 'WhatsApp',
         modalTag: 'Technical Visit Scheduled • Protocol',
-        modalTitle: 'Prime Bundle Successfully Allocated',
-        modalDesc: 'All selected services have been logged in Aurea Google Workspace. Complete the direct dispatch to WhatsApp:',
+        modalTitle: 'Prime Bundle & Coordinates Registered',
+        modalDesc: 'Protocol successfully generated. Send the summary to WhatsApp Concierge to clear the team:',
         modalWaBtn: 'Complete via WhatsApp',
-        modalWsBtn: 'View in Workspace Hub',
+        modalWsBtn: 'Open Hub & Checklist',
         floatBadge: 'VIP Bundle & WhatsApp',
         footerDesc: '3D BIM Architecture, Yachting, Aviation, Armored Fleet, Landscaping, Fine Painting & Post-Obra Housekeeping.',
         weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -332,24 +366,1024 @@
         statusPrime: 'Prime Shift',
         statusSlots: '2 slots',
         occupied: 'Booked',
+        chkModalTitle: 'On-Site Technical Inspection Checklist',
+        chkModalSub: 'Completed by the specialist during the technical visit to substantiate the quote and commercial proposal.',
+        chkAreaLabel: 'Measured Area / Dimensions / Quantity',
+        chkConditionLabel: 'Technical Diagnosis / Surface & Asset Condition',
+        chkMaterialsLabel: 'Required Materials, Paints / Parts & Equipment',
+        chkHoursLabel: 'Estimated Execution Timeline & Team Size',
+        chkEstimateLabel: 'Base Estimate Calculated from Checklist',
+        chkSaveBtn: 'Save Checklist & Feed Commercial Proposal',
+        chkSavedBadge: 'TECHNICAL CHECKLIST COMPLETED',
         propModalTitle: 'Commercial Proposal & Digital Acceptance Agreement',
-        propStep1: '1. Proposal Detailing (Post-Technical Inspection)',
+        propStep1: '1. Proposal Detailing (Based on Technical Inspection Checklist)',
         propValueLabel: 'Total Consolidated Investment',
         propPaymentLabel: 'Payment Terms',
         propDeadlineLabel: 'Execution / Delivery Timeline',
-        propNdaLabel: 'Include Non-Disclosure & Condo Privacy Clause (NDA)',
+        propNdaLabel: 'Include Non-Disclosure & Anonymity Privacy Clause (NDA)',
         propGenerateBtn: 'Issue Formal Proposal & Unlock Acceptance',
         propClientSection: '2. Client Formalization & Digital Signature',
-        propSignLabel: 'Client Digital Signature (Full Legal Name / Tax ID)',
-        propSignPh: 'Type full legal name to sign & confirm order',
+        propSignLabel: 'Client Digital Signature (Legal Name / VIP Alias / Tax ID)',
+        propSignPh: 'Type full name or VIP alias to sign & confirm order',
         propApproveBtn: 'Confirm Order & Sign Digitally',
         propPrintBtn: 'Print / Save PDF',
-        propSignedBadge: 'ORDER CONFIRMED & DIGITALLY SIGNED'
+        propSignedBadge: 'ORDER CONFIRMED & DIGITALLY SIGNED',
+        accessModalTitle: 'Access Control & Operation Profile',
+        accessModalSub: 'Switch between Client view (with full anonymity option) and Specialist / Management view.',
+        accessPinLabel: 'Specialist / Concierge Access PIN (Demo: 2026)',
+        accessUnlockBtn: 'Validate Access'
+      },
+      'es-ES': {
+        brandSub: 'Arquitectura 3D y Ecosistema Omnichannel',
+        navHub: 'Hub Orbital 360°',
+        navWorkspace: 'Workspace + Inspección y Contratos',
+        navWorkspaceShort: 'Workspace',
+        accessBtnLabel: 'Control de Acceso',
+        roleAnonClient: 'Cliente Privado (Anonimato)',
+        roleSpecialist: 'Especialista / Inspección',
+        roleConcierge: 'Dirección Concierge',
+        anonBadgeActive: 'Modo Anonimato Activo • Identidad Protegida',
+        heroTag: 'Plataforma Omnichannel Clase A • Decisión Basada en Datos',
+        heroTitle1: 'El Ecosistema Inteligente que te Conecta con los',
+        heroTitle2: 'Mejores Especialistas Prime.',
+        heroSub: 'Combina múltiples servicios residenciales y lifestyle VIP en una sola visita técnica. Nuestro motor evalúa Skills Certificados, Disponibilidad y Geolocalización.',
+        hubCenterLabel: 'AUREA CORE',
+        hubCenterSub: '9 Hubs • Multi-Servicio',
+        hubInstruction: 'Haz clic en los satélites orbitales para inspeccionar y añadir múltiples servicios a tu Paquete Prime',
+        leadSpecialistBadge: 'Especialista Titular',
+        addBundleBtn: '+ Añadir al Paquete Prime',
+        addedBundleBtn: '✓ Incluido en el Paquete',
+        bundleCounterLabel: 'servicio(s) en el paquete',
+        runEngineBtn: 'Evaluar en Motor IA',
+        bookVisitBtn: 'Revisar Paquete y Agendar',
+        engineTag: 'Aurea Decision Engine • Algoritmo Multicriterio',
+        engineTitle: 'Asignación Inteligente de Especialistas',
+        engineSub: 'Selecciona el servicio y tu ubicación. El sistema calcula en tiempo real Skills, agenda disponible y proximidad geográfica (ETA).',
+        selectVertical: '1. Vertical de Servicio / Lifestyle VIP',
+        selectZone: '2. Tu Geolocalización / Condominio de Referencia',
+        scanningText: 'Analizando matriz de Skills, Google Calendar y Geolocalización...',
+        weightSkills: 'Peso Skills y Certificaciones (45%)',
+        weightAvail: 'Peso Disponibilidad Agenda (30%)',
+        weightGeo: 'Peso Geolocalización y ETA (25%)',
+        bestChoiceBadge: 'DECISIÓN RECOMENDADA POR IA',
+        backupBadge: 'Especialista Calificado',
+        matchScoreLabel: 'Aurea Match Score',
+        skillsMetricLabel: 'Skills y Certificaciones Técnicas',
+        availNow: 'Agenda Sincronizada',
+        distanceLabel: 'Distancia',
+        etaLabel: 'Llegada estimada',
+        selectSpecialistBtn: 'Incluir Especialista y Agendar',
+        s3dBadge: 'Tecnología BIM y Rayos-X Predial Interactivo',
+        s3dTitle1: 'Gemelo Digital 3D y',
+        s3dTitle2: 'Rayos-X Predial',
+        s3dDesc: 'Visualiza espacios, abre armarios y activa capas de Fontanería, Gas y Electricidad antes de cualquier obra.',
+        s3dCta: 'Incluir Mapeo 3D en el Paquete',
+        s3dRoomsLabel: 'Ambientes:',
+        roomCozinha: 'Cocina Gourmet',
+        roomLiving: 'Salón y Terraza',
+        roomSuite: 'Suite Principal',
+        roomPlanta: 'Planta Aérea 3D',
+        layerHydraulics: 'Fontanería y Gas',
+        layerElectrical: 'Red Eléctrica',
+        layerCabinetsOpen: 'Abrir Armarios y Cajones',
+        layerCabinetsClose: 'Cerrar Armarios',
+        layerWallsOn: 'Paredes Rayos-X: ON',
+        layerWallsOff: 'Paredes Sólidas',
+        legendTitle: 'Leyenda Técnica BIM',
+        legendWater: 'Agua Fría (Columna / Fregadero)',
+        legendDrain: 'Desagüe / Saneamiento',
+        legendGas: 'Tubería de Gas → Cocina',
+        legendElec: 'Conductos y Cuadro Eléctrico',
+        s3dHint: '🖱️ Arrastra para girar 360° • Usa la rueda para Zoom',
+        s3dSafety: '✓ Seguridad Cero Perforación Accidental • Aurea Arquitectura',
+        bookTag: 'Concierge Multi-Servicio • Visita Técnica y Presupuesto',
+        bookTitle: 'Agenda Integrada y Protocolo de Acceso',
+        bookSub: 'Elige identificación nominal o anonimato total indicando solo a quién contactar en el lugar para realizar la visita.',
+        multiSelectTitle: '1. Servicios Seleccionados en el Paquete (Haz clic para Añadir o Quitar)',
+        multiSelectNote: 'Presupuesto consolidado tras visita técnica',
+        scopeSectionTitle: '2. Alcance por Servicio Seleccionado',
+        step2Title: '3. Fecha y Hora de la Visita (Agenda 60 Días)',
+        agendaOnline: 'en línea',
+        step3Title: '4. Control de Privacidad, Coordenadas y Contacto en Sitio',
+        anonToggleTitle: 'Solicitar Atención en Modo Anónimo (Protección de Identidad del Titular)',
+        anonToggleDesc: 'Tu nombre personal y teléfono permanecen ocultos. Indica solo un alias VIP y a quién buscar en el lugar.',
+        fieldAliasLabel: 'Alias / Código VIP del Titular (Ej: Penthouse-01) *',
+        fieldName: 'Nombre Completo del Titular *',
+        fieldNamePh: 'Ej: Dr. Roberto Andrade',
+        fieldPhone: 'WhatsApp para Envío de Propuesta *',
+        fieldCondo: 'Condominio / Marina / Hangar / Coordenadas de Acceso *',
+        fieldCondoPh: 'Ej: Residencial Reserva • Portería Sur / Marina Pier B',
+        fieldContactPerson: 'A Quién Buscar en el Lugar para la Visita (Interlocutor) *',
+        fieldContactPersonPh: 'Ej: Sr. Carlos (Mayordomo) / Portería Torre A',
+        fieldAccessNotes: 'Coordenadas de Acceso, Clave de Portería o Instrucciones',
+        fieldAccessNotesPh: 'Ej: Anunciarse como Ingeniería Aurea; preguntar por Sr. Carlos',
+        fieldDetails: 'Detalles de la Demanda, Metraje o Especificaciones',
+        fieldDetailsPh: 'Ej: Pintura fina sin olor (80m²) + limpieza post-obra',
+        submitBooking: 'Agendar Visita y Generar Credencial de Acceso',
+        sync1: 'Reservando especialistas en Google Calendar...',
+        sync2: 'Generando Token de Anonimato y Coordenadas en Workspace...',
+        sync3: 'Conectando con WhatsApp Concierge...',
+        wsLive: 'Google Workspace • Control de Acceso e Inspección Técnica',
+        wsTitle: 'Centro de Comando, Inspección Técnica y Contratos',
+        wsSub: 'Gestiona visitas con coordenadas, completa el Checklist Técnico por especialidad para elaborar el presupuesto y firma el pedido.',
+        wsNewBtn: '+ Nuevo Paquete / Visita',
+        wsFilterAll: 'Todas las Solicitudes',
+        wsVisitAt: 'Visita el',
+        wsContactPoint: 'Buscar en el lugar:',
+        wsChecklistBtn: 'Checklist Técnico (Inspección)',
+        wsProposalBtn: 'Propuesta y Firma Digital',
+        wsSendWa: 'WhatsApp',
+        modalTag: 'Visita Técnica Agendada • Protocolo',
+        modalTitle: 'Paquete Prime y Coordenadas Registrados',
+        modalDesc: 'Protocolo generado con éxito. Envía el resumen por WhatsApp para autorizar el ingreso:',
+        modalWaBtn: 'Concluir vía WhatsApp',
+        modalWsBtn: 'Abrir Panel y Checklist',
+        floatBadge: 'Paquete VIP y WhatsApp',
+        footerDesc: 'Arquitectura 3D BIM, Yachting, Aviación, Flota Blindada, Paisajismo, Pintura Fina y Limpieza Post-Obra.',
+        weekdays: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+        months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        statusAvail: 'Disponible',
+        statusConsult: 'Bajo Consulta',
+        statusPrime: 'Guardia Prime',
+        statusSlots: '2 horarios',
+        occupied: 'Ocupado',
+        chkModalTitle: 'Checklist Técnico de Inspección In Situ',
+        chkModalSub: 'Completado por el especialista durante la visita para fundamentar el presupuesto y la propuesta comercial.',
+        chkAreaLabel: 'Área / Metraje / Cantidad Medida',
+        chkConditionLabel: 'Diagnóstico Técnico / Estado Actual Encontrado',
+        chkMaterialsLabel: 'Insumos, Pinturas / Piezas y Equipos Necesarios',
+        chkHoursLabel: 'Plazo Estimado de Ejecución y Equipo Técnico',
+        chkEstimateLabel: 'Valor Base Calculado por el Checklist',
+        chkSaveBtn: 'Guardar Checklist y Alimentar Propuesta',
+        chkSavedBadge: 'CHECKLIST TÉCNICO COMPLETADO',
+        propModalTitle: 'Propuesta Comercial y Acuerdo de Aceptación Digital',
+        propStep1: '1. Elaboración de Propuesta (Basada en Checklist Técnico)',
+        propValueLabel: 'Inversión Total Consolidada',
+        propPaymentLabel: 'Condiciones de Pago',
+        propDeadlineLabel: 'Plazo de Ejecución / Entrega',
+        propNdaLabel: 'Incluir Cláusula de Confidencialidad y Anonimato (NDA)',
+        propGenerateBtn: 'Emitir Propuesta Formal y Habilitar Firma',
+        propClientSection: '2. Formalización y Firma Digital del Contratante',
+        propSignLabel: 'Firma Digital del Contratante (Nombre / Alias VIP / ID)',
+        propSignPh: 'Escribe tu nombre completo o alias VIP para firmar el pedido',
+        propApproveBtn: 'Firmar Pedido y Aceptar Digitalmente',
+        propPrintBtn: 'Imprimir / Guardar PDF',
+        propSignedBadge: 'PEDIDO FIRMADO Y ACEPTADO DIGITALMENTE',
+        accessModalTitle: 'Control de Acceso y Perfil de Operación',
+        accessModalSub: 'Alterna entre la vista del Cliente (con opción de anonimato) y la vista del Especialista / Dirección.',
+        accessPinLabel: 'PIN de Acceso Profesional / Concierge (Demo: 2026)',
+        accessUnlockBtn: 'Validar Acceso'
+      },
+      'fr-FR': {
+        brandSub: 'Architecture 3D & Écosystème Omnicanal',
+        navHub: 'Hub Orbital 360°',
+        navWorkspace: 'Workspace + Inspection & Contrats',
+        navWorkspaceShort: 'Workspace',
+        accessBtnLabel: 'Contrôle d’Accès',
+        roleAnonClient: 'Client Privé (Anonymat)',
+        roleSpecialist: 'Spécialiste / Inspection',
+        roleConcierge: 'Direction Concierge',
+        anonBadgeActive: 'Mode Anonyme Actif • Identité Protégée',
+        heroTag: 'Plateforme Omnicanale Classe A • Décision Pilotée par les Données',
+        heroTitle1: 'L’Écosystème Intelligent qui vous Connecte aux',
+        heroTitle2: 'Meilleurs Spécialistes Prime.',
+        heroSub: 'Combinez plusieurs services résidentiels et lifestyle VIP en une seule visite technique. Notre moteur évalue Compétences, Disponibilité et Géolocalisation.',
+        hubCenterLabel: 'AUREA CORE',
+        hubCenterSub: '9 Hubs • Multi-Service',
+        hubInstruction: 'Cliquez sur les satellites orbitaux pour inspecter et ajouter plusieurs services à votre Pack Prime',
+        leadSpecialistBadge: 'Spécialiste Titulaire',
+        addBundleBtn: '+ Ajouter au Pack Prime',
+        addedBundleBtn: '✓ Inclus dans le Pack',
+        bundleCounterLabel: 'service(s) sélectionné(s)',
+        runEngineBtn: 'Évaluer dans le Moteur IA',
+        bookVisitBtn: 'Valider le Pack & Planifier',
+        engineTag: 'Aurea Decision Engine • Algorithme Multicritère',
+        engineTitle: 'Allocation Intelligente des Spécialistes',
+        engineSub: 'Sélectionnez le service et votre localisation. Le système calcule en temps réel compétences, planning libre et proximité (ETA).',
+        selectVertical: '1. Pôle de Service / Lifestyle VIP',
+        selectZone: '2. Votre Géolocalisation / Résidence de Référence',
+        scanningText: 'Analyse des compétences, Google Calendar & Géolocalisation...',
+        weightSkills: 'Poids Compétences & Certifications (45%)',
+        weightAvail: 'Poids Disponibilité Agenda (30%)',
+        weightGeo: 'Poids Géolocalisation & ETA (25%)',
+        bestChoiceBadge: 'DÉCISION RECOMMANDÉE PAR L’IA',
+        backupBadge: 'Spécialiste Qualifié',
+        matchScoreLabel: 'Score de Compatibilité Aurea',
+        skillsMetricLabel: 'Compétences & Certifications',
+        availNow: 'Agenda Synchronisé',
+        distanceLabel: 'Distance',
+        etaLabel: 'Arrivée estimée',
+        selectSpecialistBtn: 'Inclure dans le Pack & Planifier',
+        s3dBadge: 'Technologie BIM & Rayons-X Interactif',
+        s3dTitle1: 'Jumeau Numérique 3D &',
+        s3dTitle2: 'Rayons-X du Bâtiment',
+        s3dDesc: 'Visualisez les pièces, ouvrez les placards et activez la vue Rayons-X Plomberie, Gaz et Électricité avant toute intervention.',
+        s3dCta: 'Inclure la Cartographie 3D au Pack',
+        s3dRoomsLabel: 'Espaces :',
+        roomCozinha: 'Cuisine Gourmet',
+        roomLiving: 'Séjour & Terrasse',
+        roomSuite: 'Suite Parentale',
+        roomPlanta: 'Plan Aérien 3D',
+        layerHydraulics: 'Plomberie & Gaz',
+        layerElectrical: 'Réseau Électrique',
+        layerCabinetsOpen: 'Ouvrir Placards & Tiroirs',
+        layerCabinetsClose: 'Fermer Placards',
+        layerWallsOn: 'Murs Rayons-X : ON',
+        layerWallsOff: 'Murs Pleins',
+        legendTitle: 'Légende Technique BIM',
+        legendWater: 'Eau Froide (Colonne / Évier)',
+        legendDrain: 'Évacuation / Drainage',
+        legendGas: 'Conduite de Gaz → Cuisson',
+        legendElec: 'Gaines & Tableau Électrique',
+        s3dHint: '🖱️ Faites glisser pour pivoter à 360° • Molette pour Zoomer',
+        s3dSafety: '✓ Zéro Perçage Accidentel • Aurea Architecture & Ingénierie',
+        bookTag: 'Concierge Multi-Service • Visite Technique & Devis',
+        bookTitle: 'Planification Intégrée & Protocole d’Accès',
+        bookSub: 'Choisissez l’identification nominative ou l’anonymat complet en indiquant uniquement la personne à contacter sur place.',
+        multiSelectTitle: '1. Services Sélectionnés dans le Pack (Cliquez pour Ajouter/Retirer)',
+        multiSelectNote: 'Devis consolidé après visite technique',
+        scopeSectionTitle: '2. Périmètre par Service Sélectionné',
+        step2Title: '3. Date & Heure de Visite (Agenda 60 Jours)',
+        agendaOnline: 'en ligne',
+        step3Title: '4. Contrôle de Confidentialité, Coordonnées & Contact sur Place',
+        anonToggleTitle: 'Demander une Intervention en Mode Anonyme (Protection d’Identité)',
+        anonToggleDesc: 'Votre nom et téléphone restent masqués. Indiquez uniquement un alias VIP et la personne à demander sur place.',
+        fieldAliasLabel: 'Alias / Code VIP du Titulaire (Ex : Villa-01) *',
+        fieldName: 'Nom Complet du Titulaire *',
+        fieldNamePh: 'Ex : Dr. Laurent Moreau',
+        fieldPhone: 'WhatsApp pour Réception du Devis *',
+        fieldCondo: 'Résidence / Marina / Hangar / Coordonnées d’Accès *',
+        fieldCondoPh: 'Ex : Résidence du Parc • Entrée Sud / Marina Pier B',
+        fieldContactPerson: 'Personne à Demander sur Place pour la Visite *',
+        fieldContactPersonPh: 'Ex : M. Charles (Intendant) / Poste de Garde Tour A',
+        fieldAccessNotes: 'Coordonnées d’Accès, Code Portail ou Instructions',
+        fieldAccessNotesPh: 'Ex : S’annoncer comme Ingénierie Aurea ; demander M. Charles',
+        fieldDetails: 'Détails de la Demande, Surface ou Spécifications',
+        fieldDetailsPh: 'Ex : Peinture fine sans odeur (80m²) + nettoyage après-travaux',
+        submitBooking: 'Planifier la Visite & Générer le Pass d’Accès',
+        sync1: 'Réservation des spécialistes sur Google Calendar...',
+        sync2: 'Génération du Jeton d’Anonymat & Coordonnées...',
+        sync3: 'Connexion à WhatsApp Concierge...',
+        wsLive: 'Google Workspace • Contrôle d’Accès & Inspection Technique',
+        wsTitle: 'Centre de Commandement, Inspection & Contrats',
+        wsSub: 'Gérez les visites avec coordonnées, remplissez la Checklist Technique par spécialité pour chiffrer le devis et signez numériquement.',
+        wsNewBtn: '+ Nouveau Pack / Visite',
+        wsFilterAll: 'Toutes les Demandes',
+        wsVisitAt: 'Visite le',
+        wsContactPoint: 'Demander sur place :',
+        wsChecklistBtn: 'Checklist Technique (Inspection)',
+        wsProposalBtn: 'Devis & Signature Digitale',
+        wsSendWa: 'WhatsApp',
+        modalTag: 'Visite Technique Planifiée • Protocole',
+        modalTitle: 'Pack Prime & Coordonnées Enregistrés',
+        modalDesc: 'Protocole généré avec succès. Transmettez le récapitulatif sur WhatsApp pour autoriser l’accès :',
+        modalWaBtn: 'Conclure via WhatsApp',
+        modalWsBtn: 'Ouvrir Hub & Checklist',
+        floatBadge: 'Pack VIP & WhatsApp',
+        footerDesc: 'Architecture 3D BIM, Yachting, Aviation, Flotte Blindée, Paysagisme, Peinture Fine & Nettoyage Après-Travaux.',
+        weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+        months: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
+        statusAvail: 'Disponible',
+        statusConsult: 'Sur Demande',
+        statusPrime: 'Garde Prime',
+        statusSlots: '2 créneaux',
+        occupied: 'Réservé',
+        chkModalTitle: 'Checklist Technique d’Inspection sur Site',
+        chkModalSub: 'Remplie par le spécialiste lors de la visite pour établir le chiffrage et la proposition commerciale.',
+        chkAreaLabel: 'Surface / Métrage / Quantité Relevée',
+        chkConditionLabel: 'Diagnostic Technique / État Constaté',
+        chkMaterialsLabel: 'Fournitures, Peintures / Pièces & Équipements Requis',
+        chkHoursLabel: 'Délai d’Exécution Estimé & Équipe',
+        chkEstimateLabel: 'Montant de Base Calculé par la Checklist',
+        chkSaveBtn: 'Enregistrer la Checklist & Alimenter le Devis',
+        chkSavedBadge: 'CHECKLIST TECHNIQUE COMPLÉTÉE',
+        propModalTitle: 'Proposition Commerciale & Acceptation Digitale',
+        propStep1: '1. Élaboration du Devis (Basé sur la Checklist Technique)',
+        propValueLabel: 'Investissement Total Consolidé',
+        propPaymentLabel: 'Conditions de Paiement',
+        propDeadlineLabel: 'Délai d’Exécution / Livraison',
+        propNdaLabel: 'Inclure Clause de Confidentialité & Anonymat (NDA)',
+        propGenerateBtn: 'Émettre la Proposition & Activer la Signature',
+        propClientSection: '2. Formalisation & Signature Digitale du Client',
+        propSignLabel: 'Signature Digitale du Client (Nom / Alias VIP / ID)',
+        propSignPh: 'Saisissez votre nom ou alias VIP pour signer la commande',
+        propApproveBtn: 'Signer & Valider la Commande',
+        propPrintBtn: 'Imprimer / Enregistrer PDF',
+        propSignedBadge: 'COMMANDE VALIDÉE & SIGNÉE NUMÉRIQUEMENT',
+        accessModalTitle: 'Contrôle d’Accès & Profil d’Opération',
+        accessModalSub: 'Basculez entre la vue Client (avec option d’anonymat) et la vue Spécialiste / Direction.',
+        accessPinLabel: 'Code PIN Spécialiste / Concierge (Démo : 2026)',
+        accessUnlockBtn: 'Valider l’Accès'
+      },
+      'it-IT': {
+        brandSub: 'Architettura 3D & Ecosistema Omnicanale',
+        navHub: 'Hub Orbitale 360°',
+        navWorkspace: 'Workspace + Ispezione & Contratti',
+        navWorkspaceShort: 'Workspace',
+        accessBtnLabel: 'Controllo Accessi',
+        roleAnonClient: 'Cliente Privato (Anonimato)',
+        roleSpecialist: 'Specialista / Sopralluogo',
+        roleConcierge: 'Direzione Concierge',
+        anonBadgeActive: 'Modalità Anonima Attiva • Identità Protetta',
+        heroTag: 'Piattaforma Omnicanale Classe A • Decisioni Guidate dai Dati',
+        heroTitle1: 'L’Ecosistema Intelligente che ti Connette ai',
+        heroTitle2: 'Migliori Specialisti Prime.',
+        heroSub: 'Combina più servizi residenziali e lifestyle VIP in un unico sopralluogo tecnico. Il nostro motore valuta Competenze, Disponibilità e Geolocalizzazione.',
+        hubCenterLabel: 'AUREA CORE',
+        hubCenterSub: '9 Hub • Multi-Servizio',
+        hubInstruction: 'Clicca sui satelliti orbitali per ispezionare e aggiungere più servizi al tuo Pacchetto Prime',
+        leadSpecialistBadge: 'Specialista Titolare',
+        addBundleBtn: '+ Aggiungi al Pacchetto Prime',
+        addedBundleBtn: '✓ Incluso nel Pacchetto',
+        bundleCounterLabel: 'servizio/i nel pacchetto',
+        runEngineBtn: 'Valuta nel Motore IA',
+        bookVisitBtn: 'Rivedi Pacchetto e Prenota',
+        engineTag: 'Aurea Decision Engine • Algoritmo Multicriterio',
+        engineTitle: 'Allocazione Intelligente degli Specialisti',
+        engineSub: 'Seleziona il servizio e la tua posizione. Il sistema calcola in tempo reale competenze, agenda libera e prossimità (ETA).',
+        selectVertical: '1. Area di Servizio / Lifestyle VIP',
+        selectZone: '2. La tua Geolocalizzazione / Residenza di Riferimento',
+        scanningText: 'Elaborazione matrice Competenze, Google Calendar & Geolocalizzazione...',
+        weightSkills: 'Peso Competenze & Certificazioni (45%)',
+        weightAvail: 'Peso Disponibilità Agenda (30%)',
+        weightGeo: 'Peso Geolocalizzazione & ETA (25%)',
+        bestChoiceBadge: 'DECISIONE CONSIGLIATA DALL’IA',
+        backupBadge: 'Specialista Qualificato',
+        matchScoreLabel: 'Punteggio Match Aurea',
+        skillsMetricLabel: 'Competenze & Certificazioni',
+        availNow: 'Agenda Sincronizzata',
+        distanceLabel: 'Distanza',
+        etaLabel: 'Arrivo stimato',
+        selectSpecialistBtn: 'Includi nel Pacchetto e Prenota',
+        s3dBadge: 'Tecnologia BIM & Raggi-X Edile Interattivo',
+        s3dTitle1: 'Gemello Digitale 3D &',
+        s3dTitle2: 'Raggi-X dell’Immobile',
+        s3dDesc: 'Visualizza gli ambienti, apri i pensili e attiva la vista Raggi-X di Idraulica, Gas ed Elettricità prima di qualsiasi intervento.',
+        s3dCta: 'Includi Mappatura 3D nel Pacchetto',
+        s3dRoomsLabel: 'Ambienti:',
+        roomCozinha: 'Cucina Gourmet',
+        roomLiving: 'Living & Terrazza',
+        roomSuite: 'Suite Padronale',
+        roomPlanta: 'Pianta Aerea 3D',
+        layerHydraulics: 'Idraulica & Gas',
+        layerElectrical: 'Rete Elettrica',
+        layerCabinetsOpen: 'Apri Pensili e Cassetti',
+        layerCabinetsClose: 'Chiudi Pensili',
+        layerWallsOn: 'Pareti Raggi-X: ON',
+        layerWallsOff: 'Pareti Solide',
+        legendTitle: 'Legenda Tecnica BIM',
+        legendWater: 'Acqua Fredda (Colonna / Lavello)',
+        legendDrain: 'Scarico / Drenaggio',
+        legendGas: 'Tubazione Gas → Piano Cottura',
+        legendElec: 'Canalina & Quadro Elettrico',
+        s3dHint: '🖱️ Trascina per ruotare a 360° • Scorri per Zoom',
+        s3dSafety: '✓ Zero Forature Accidentali • Aurea Architettura & Ingegneria',
+        bookTag: 'Concierge Multi-Servizio • Sopralluogo e Preventivo',
+        bookTitle: 'Prenotazione Integrata & Protocollo di Accesso',
+        bookSub: 'Scegli identificazione nominale o anonimato completo indicando solo chi contattare sul posto per il sopralluogo.',
+        multiSelectTitle: '1. Servizi Selezionati nel Pacchetto (Clicca per Aggiungere/Rimuovere)',
+        multiSelectNote: 'Preventivo consolidato dopo sopralluogo',
+        scopeSectionTitle: '2. Ambito per Servizio Selezionato',
+        step2Title: '3. Data e Orario Sopralluogo (Agenda 60 Giorni)',
+        agendaOnline: 'online',
+        step3Title: '4. Controllo Privacy, Coordinate e Referente in Loco',
+        anonToggleTitle: 'Richiedi Servizio in Modalità Anonima (Protezione Identità)',
+        anonToggleDesc: 'Nome e telefono restano nascosti. Indica solo un alias VIP e chi cercare sul posto.',
+        fieldAliasLabel: 'Alias / Codice VIP del Titolare (Es: Attico-01) *',
+        fieldName: 'Nome Completo del Titolare *',
+        fieldNamePh: 'Es: Dott. Marco Visconti',
+        fieldPhone: 'WhatsApp per Invio Preventivo *',
+        fieldCondo: 'Condominio / Marina / Hangar / Coordinate di Accesso *',
+        fieldCondoPh: 'Es: Residenze Parco • Ingresso Sud / Marina Pier B',
+        fieldContactPerson: 'Chi Cercare sul Posto per il Sopralluogo (Referente) *',
+        fieldContactPersonPh: 'Es: Sig. Carlo (Maggiordomo) / Portineria Torre A',
+        fieldAccessNotes: 'Coordinate di Accesso, Codice Cancello o Istruzioni',
+        fieldAccessNotesPh: 'Es: Annunciarsi come Ingegneria Aurea; chiedere del Sig. Carlo',
+        fieldDetails: 'Dettagli della Richiesta, Metratura o Specifiche',
+        fieldDetailsPh: 'Es: Pittura fine inodore (80m²) + pulizie post-cantiere',
+        submitBooking: 'Prenota Sopralluogo & Genera Pass di Accesso',
+        sync1: 'Prenotazione specialisti su Google Calendar...',
+        sync2: 'Generazione Token Anonimato & Coordinate...',
+        sync3: 'Connessione a WhatsApp Concierge...',
+        wsLive: 'Google Workspace • Controllo Accessi & Ispezione Tecnica',
+        wsTitle: 'Centro di Comando, Ispezione Tecnica & Contratti',
+        wsSub: 'Gestisci sopralluoghi con coordinate, compila la Checklist Tecnica per specialità per formulare il preventivo e firma digitalmente.',
+        wsNewBtn: '+ Nuovo Pacchetto / Visita',
+        wsFilterAll: 'Tutte le Richieste',
+        wsVisitAt: 'Visita il',
+        wsContactPoint: 'Cercare sul posto:',
+        wsChecklistBtn: 'Checklist Tecnica (Ispezione)',
+        wsProposalBtn: 'Preventivo & Firma Digitale',
+        wsSendWa: 'WhatsApp',
+        modalTag: 'Sopralluogo Prenotato • Protocollo',
+        modalTitle: 'Pacchetto Prime & Coordinate Registrati',
+        modalDesc: 'Protocollo generato con successo. Invia il riepilogo su WhatsApp per autorizzare l’accesso:',
+        modalWaBtn: 'Concludi via WhatsApp',
+        modalWsBtn: 'Apri Hub & Checklist',
+        floatBadge: 'Pacchetto VIP & WhatsApp',
+        footerDesc: 'Architettura 3D BIM, Yachting, Aviazione, Flotta Blindata, Paesaggistica, Pittura Fine & Pulizie Post-Cantiere.',
+        weekdays: ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'],
+        months: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+        statusAvail: 'Disponibile',
+        statusConsult: 'Su Richiesta',
+        statusPrime: 'Turno Prime',
+        statusSlots: '2 orari',
+        occupied: 'Occupato',
+        chkModalTitle: 'Checklist Tecnica di Ispezione in Loco',
+        chkModalSub: 'Compilata dallo specialista durante il sopralluogo per elaborare il preventivo e la proposta commerciale.',
+        chkAreaLabel: 'Area / Metratura / Quantità Rilevata',
+        chkConditionLabel: 'Diagnosi Tecnica / Stato Riscontrato',
+        chkMaterialsLabel: 'Materiali, Vernici / Ricambi & Attrezzature Necessarie',
+        chkHoursLabel: 'Tempistiche Stimate & Squadra Tecnica',
+        chkEstimateLabel: 'Valore Base Calcolato dalla Checklist',
+        chkSaveBtn: 'Salva Checklist & Alimenta Preventivo',
+        chkSavedBadge: 'CHECKLIST TECNICA COMPLETATA',
+        propModalTitle: 'Proposta Commerciale & Accettazione Digitale',
+        propStep1: '1. Elaborazione Preventivo (Basato su Checklist Tecnica)',
+        propValueLabel: 'Investimento Totale Consolidato',
+        propPaymentLabel: 'Condizioni di Pagamento',
+        propDeadlineLabel: 'Tempi di Esecuzione / Consegna',
+        propNdaLabel: 'Includi Clausola di Riservatezza & Anonimato (NDA)',
+        propGenerateBtn: 'Emetti Proposta & Sblocca Firma',
+        propClientSection: '2. Formalizzazione & Firma Digitale del Cliente',
+        propSignLabel: 'Firma Digitale del Cliente (Nome / Alias VIP / ID)',
+        propSignPh: 'Inserisci nome completo o alias VIP per firmare l’ordine',
+        propApproveBtn: 'Firma & Conferma Ordine',
+        propPrintBtn: 'Stampa / Salva PDF',
+        propSignedBadge: 'ORDINE CONFERMATO & FIRMATO DIGITALMENTE',
+        accessModalTitle: 'Controllo Accessi & Profilo Operativo',
+        accessModalSub: 'Passa dalla vista Cliente (con opzione anonima) alla vista Specialista / Direzione.',
+        accessPinLabel: 'PIN Accesso Specialista / Concierge (Demo: 2026)',
+        accessUnlockBtn: 'Convalida Accesso'
+      },
+      'de-DE': {
+        brandSub: '3D-Architektur & Omnichannel-Ökosystem',
+        navHub: '360° Orbital-Hub',
+        navWorkspace: 'Workspace + Inspektion & Verträge',
+        navWorkspaceShort: 'Workspace',
+        accessBtnLabel: 'Zugangskontrolle',
+        roleAnonClient: 'Privatkunde (Anonym)',
+        roleSpecialist: 'Spezialist / Inspektion',
+        roleConcierge: 'Concierge-Leitung',
+        anonBadgeActive: 'Anonymer Modus Aktiv • Identität Geschützt',
+        heroTag: 'Klasse-A Omnichannel-Plattform • Datengestützte Entscheidung',
+        heroTitle1: 'Das Intelligente Ökosystem, das Sie mit den',
+        heroTitle2: 'Besten Prime-Spezialisten Verbindet.',
+        heroSub: 'Kombinieren Sie mehrere Residenz- und VIP-Lifestyle-Services in einem einzigen Vor-Ort-Termin. Unsere Engine bewertet Skills, Verfügbarkeit und Geolokalisierung.',
+        hubCenterLabel: 'AUREA CORE',
+        hubCenterSub: '9 Hubs • Multi-Service',
+        hubInstruction: 'Klicken Sie auf orbitale Satelliten, um mehrere Bereiche zu Ihrem Prime-Paket hinzuzufügen',
+        leadSpecialistBadge: 'Leitender Spezialist',
+        addBundleBtn: '+ Zum Prime-Paket hinzufügen',
+        addedBundleBtn: '✓ Im Paket enthalten',
+        bundleCounterLabel: 'Service(s) im Paket',
+        runEngineBtn: 'Im KI-Motor bewerten',
+        bookVisitBtn: 'Paket prüfen & buchen',
+        engineTag: 'Aurea Decision Engine • Multikriterien-Algorithmus',
+        engineTitle: 'Intelligente Spezialisten-Zuweisung',
+        engineSub: 'Wählen Sie Fachbereich und Standort. Das System berechnet in Echtzeit Skills, freien Kalender und Entfernung (ETA).',
+        selectVertical: '1. Service-Bereich / VIP-Lifestyle',
+        selectZone: '2. Ihre Geolokalisierung / Referenz-Residenz',
+        scanningText: 'Analysiere Skills-Matrix, Google Calendar & Geolokalisierung...',
+        weightSkills: 'Gewichtung Skills & Zertifikate (45%)',
+        weightAvail: 'Gewichtung Kalender-Verfügbarkeit (30%)',
+        weightGeo: 'Gewichtung Geolokalisierung & ETA (25%)',
+        bestChoiceBadge: 'KI-EMPFOHLENE ENTSCHEIDUNG',
+        backupBadge: 'Qualifizierter Spezialist',
+        matchScoreLabel: 'Aurea Match Score',
+        skillsMetricLabel: 'Technische Skills & Zertifikate',
+        availNow: 'Synchronisierter Kalender',
+        distanceLabel: 'Entfernung',
+        etaLabel: 'Geschätzte Ankunft',
+        selectSpecialistBtn: 'Spezialist zum Paket hinzufügen',
+        s3dBadge: 'Interaktive BIM- & Gebäude-Röntgentechnologie',
+        s3dTitle1: 'Digitaler 3D-Zwilling &',
+        s3dTitle2: 'Gebäude-Röntgen',
+        s3dDesc: 'Betrachten Sie Räume, öffnen Sie Schränke und aktivieren Sie die Röntgenansicht für Wasser, Gas und Elektrik vor jedem Umbau.',
+        s3dCta: '3D-Kartierung zum Paket hinzufügen',
+        s3dRoomsLabel: 'Räume:',
+        roomCozinha: 'Gourmetküche',
+        roomLiving: 'Wohnbereich & Balkon',
+        roomSuite: 'Master-Suite',
+        roomPlanta: '3D-Grundriss',
+        layerHydraulics: 'Wasser & Gas',
+        layerElectrical: 'Stromnetz',
+        layerCabinetsOpen: 'Schränke & Schubladen öffnen',
+        layerCabinetsClose: 'Schränke schließen',
+        layerWallsOn: 'Röntgenwände: AN',
+        layerWallsOff: 'Massive Wände',
+        legendTitle: 'Technische BIM-Legende',
+        legendWater: 'Kaltwasser (Steigleitung / Spüle)',
+        legendDrain: 'Abwasser / Entwässerung',
+        legendGas: 'Gasleitung → Kochfeld',
+        legendElec: 'Leerrohre & Sicherungskasten',
+        s3dHint: '🖱️ Ziehen für 360°-Drehung • Scrollen zum Zoomen',
+        s3dSafety: '✓ Null Fehlbohrungen • Aurea Architektur & Ingenieurwesen',
+        bookTag: 'Concierge Multi-Service • Vor-Ort-Termin & Angebot',
+        bookTitle: 'Integrierte Terminbuchung & Zugangsprotokoll',
+        bookSub: 'Wählen Sie namentliche Identifikation oder volle Anonymität, indem Sie nur die Kontaktperson vor Ort angeben.',
+        multiSelectTitle: '1. Ausgewählte Services im Paket (Klicken zum Hinzufügen/Entfernen)',
+        multiSelectNote: 'Gesamtangebot nach technischer Inspektion',
+        scopeSectionTitle: '2. Leistungsumfang pro gewähltem Service',
+        step2Title: '3. Datum & Uhrzeit des Termins (60-Tage-Kalender)',
+        agendaOnline: 'online',
+        step3Title: '4. Datenschutzkontrolle, Koordinaten & Kontaktperson vor Ort',
+        anonToggleTitle: 'Termin im Anonymen Modus anfordern (Identitätsschutz)',
+        anonToggleDesc: 'Ihr Name und Telefon bleiben verborgen. Geben Sie nur einen VIP-Alias und den Ansprechpartner vor Ort an.',
+        fieldAliasLabel: 'VIP-Alias / Code des Eigentümers (z. B. Villa-01) *',
+        fieldName: 'Vollständiger Name *',
+        fieldNamePh: 'z. B. Dr. Thomas Weber',
+        fieldPhone: 'WhatsApp für Angebotsversand *',
+        fieldCondo: 'Wohnanlage / Marina / Hangar / Zugangskoordinaten *',
+        fieldCondoPh: 'z. B. Residenz am Park • Südtor / Marina Pier B',
+        fieldContactPerson: 'Ansprechpartner vor Ort für die Inspektion *',
+        fieldContactPersonPh: 'z. B. Herr Karl (Hausverwalter) / Pforte Turm A',
+        fieldAccessNotes: 'Zugangskoordinaten, Torcode oder Anfahrtsbeschreibung',
+        fieldAccessNotesPh: 'z. B. Als Aurea Engineering melden; nach Herrn Karl fragen',
+        fieldDetails: 'Details zur Anfrage, Fläche oder Spezifikationen',
+        fieldDetailsPh: 'z. B. Geruchlose Feinmalerei (80m²) + Bauendreinigung',
+        submitBooking: 'Termin buchen & Zugangspass generieren',
+        sync1: 'Spezialisten werden im Google Calendar reserviert...',
+        sync2: 'Anonymitäts-Token & Koordinaten werden erstellt...',
+        sync3: 'Verbindung zu WhatsApp Concierge...',
+        wsLive: 'Google Workspace • Zugangskontrolle & Technische Inspektion',
+        wsTitle: 'Kommandozentrale, Inspektion & Verträge',
+        wsSub: 'Verwalten Sie Termine mit Koordinaten, füllen Sie die Technische Checkliste zur Kalkulation aus und unterzeichnen Sie digital.',
+        wsNewBtn: '+ Neues Paket / Termin',
+        wsFilterAll: 'Alle Anfragen',
+        wsVisitAt: 'Termin am',
+        wsContactPoint: 'Ansprechpartner vor Ort:',
+        wsChecklistBtn: 'Technische Checkliste (Inspektion)',
+        wsProposalBtn: 'Angebot & Digitale Signatur',
+        wsSendWa: 'WhatsApp',
+        modalTag: 'Termin gebucht • Protokoll',
+        modalTitle: 'Prime-Paket & Koordinaten registriert',
+        modalDesc: 'Protokoll erfolgreich erstellt. Senden Sie die Zusammenfassung per WhatsApp zur Freigabe:',
+        modalWaBtn: 'Per WhatsApp abschließen',
+        modalWsBtn: 'Hub & Checkliste öffnen',
+        floatBadge: 'VIP-Paket & WhatsApp',
+        footerDesc: '3D-BIM-Architektur, Yachting, Luftfahrt, Gepanzerte Flotte, Landschaftsbau, Feinmalerei & Bauendreinigung.',
+        weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+        months: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        statusAvail: 'Verfügbar',
+        statusConsult: 'Auf Anfrage',
+        statusPrime: 'Prime-Dienst',
+        statusSlots: '2 Termine',
+        occupied: 'Belegt',
+        chkModalTitle: 'Technische Vor-Ort-Inspektions-Checkliste',
+        chkModalSub: 'Wird vom Spezialisten beim Ortstermin ausgefüllt, um Kalkulation und Angebot zu fundieren.',
+        chkAreaLabel: 'Gemessene Fläche / Aufmaß / Menge',
+        chkConditionLabel: 'Technische Diagnose / Vorgefundener Zustand',
+        chkMaterialsLabel: 'Benötigte Materialien, Farben / Teile & Ausrüstung',
+        chkHoursLabel: 'Geschätzte Ausführungszeit & Teamgröße',
+        chkEstimateLabel: 'Kalkulierter Basiswert laut Checkliste',
+        chkSaveBtn: 'Checkliste speichern & Angebot speisen',
+        chkSavedBadge: 'TECHNISCHE CHECKLISTE ABGESCHLOSSEN',
+        propModalTitle: 'Kommerzielles Angebot & Digitale Annahmeerklärung',
+        propStep1: '1. Angebotserstellung (Basierend auf Technischer Checkliste)',
+        propValueLabel: 'Konsolidierte Gesamtinvestition',
+        propPaymentLabel: 'Zahlungsbedingungen',
+        propDeadlineLabel: 'Ausführungs- / Lieferfrist',
+        propNdaLabel: 'Geheimhaltungs- & Anonymitätsklausel (NDA) einschließen',
+        propGenerateBtn: 'Angebot erstellen & Signatur freischalten',
+        propClientSection: '2. Formalisierung & Digitale Signatur des Auftraggebers',
+        propSignLabel: 'Digitale Signatur des Auftraggebers (Name / VIP-Alias / ID)',
+        propSignPh: 'Vollständigen Namen oder VIP-Alias zur Bestätigung eingeben',
+        propApproveBtn: 'Auftrag bestätigen & digital signieren',
+        propPrintBtn: 'Drucken / Als PDF speichern',
+        propSignedBadge: 'AUFTRAG BESTÄTIGT & DIGITAL SIGNIERT',
+        accessModalTitle: 'Zugangskontrolle & Betriebsprofil',
+        accessModalSub: 'Wechseln Sie zwischen Kundenansicht (mit Anonymitätsoption) und Spezialisten- / Leitungsansicht.',
+        accessPinLabel: 'Spezialisten- / Concierge-PIN (Demo: 2026)',
+        accessUnlockBtn: 'Zugang bestätigen'
+      },
+      'zh-CN': {
+        brandSub: '3D建筑与全渠道尊享生态系统',
+        navHub: '360° 星轨中枢',
+        navWorkspace: 'Workspace + 勘察与合同',
+        navWorkspaceShort: '控制中心',
+        accessBtnLabel: '访问权限控制',
+        roleAnonClient: '尊享客户（匿名保密模式）',
+        roleSpecialist: '认证专家 / 现场勘察',
+        roleConcierge: '礼宾管理总监',
+        anonBadgeActive: '匿名保密模式已开启 • 身份绝对受保护',
+        heroTag: '超高端全渠道平台 • 数据驱动智能决策',
+        heroTitle1: '为您精准连接全球顶尖专家的',
+        heroTitle2: '智慧尊享生态系统。',
+        heroSub: '在一次专家上门评估中自由组合多项豪宅与VIP生活方式服务。决策引擎为每一项所选服务匹配认证专家、实时日程与最优距离。',
+        hubCenterLabel: 'AUREA CORE',
+        hubCenterSub: '9大板块 • 多项组合',
+        hubInstruction: '点击任意轨道卫星查看详情，并将多项服务加入您的尊享定制组合',
+        leadSpecialistBadge: '首席负责专家',
+        addBundleBtn: '+ 加入尊享服务组合',
+        addedBundleBtn: '✓ 已加入服务组合',
+        bundleCounterLabel: '项已选服务',
+        runEngineBtn: '在 AI 引擎中评估',
+        bookVisitBtn: '查看组合并预约',
+        engineTag: 'Aurea Decision Engine • 多维智能匹配算法',
+        engineTitle: '专家资源智能调度中心',
+        engineSub: '选择服务板块及您所在的别墅区/游艇码头。系统实时计算专业技能契合度、日历空闲时段及预计抵达时间（ETA）。',
+        selectVertical: '1. 服务板块 / VIP 生活方式',
+        selectZone: '2. 您的地理位置 / 所属高端社区或码头',
+        scanningText: '正在运算技能矩阵、Google日历与地理定位距离...',
+        weightSkills: '专业技能与资质权重 (45%)',
+        weightAvail: '日历实时可用性权重 (30%)',
+        weightGeo: '地理位置与抵达时间权重 (25%)',
+        bestChoiceBadge: 'AI 最佳推荐决策',
+        backupBadge: '认证备选专家',
+        matchScoreLabel: 'Aurea 综合匹配度',
+        skillsMetricLabel: '专业技能与认证资质',
+        availNow: '日历已同步',
+        distanceLabel: '距离',
+        etaLabel: '预计抵达',
+        selectSpecialistBtn: '将该专家加入组合并预约',
+        s3dBadge: '交互式 BIM 与建筑管线 X射线技术',
+        s3dTitle1: '3D 数字孪生与',
+        s3dTitle2: '建筑管线 X射线',
+        s3dDesc: '360°旋转查看空间、开启橱柜，并在装修前激活水路、燃气与电路 X射线图层，彻底杜绝意外钻损管线。',
+        s3dCta: '将 3D 测绘加入服务组合',
+        s3dRoomsLabel: '空间区域：',
+        roomCozinha: '美食厨房',
+        roomLiving: '客厅与露台',
+        roomSuite: '主卧套房',
+        roomPlanta: '3D 俯视平面',
+        layerHydraulics: '水路与燃气',
+        layerElectrical: '强弱电管线',
+        layerCabinetsOpen: '打开橱柜与抽屉',
+        layerCabinetsClose: '关闭橱柜',
+        layerWallsOn: '墙体透视：开启',
+        layerWallsOff: '实体墙面',
+        legendTitle: 'BIM 技术图例',
+        legendWater: '冷水管线（立管 / 水槽）',
+        legendDrain: '排水 / 排污管道',
+        legendGas: '燃气管线 → 灶具',
+        legendElec: '电线套管与配电箱',
+        s3dHint: '🖱️ 拖动鼠标 360° 旋转 • 滚动缩放视角',
+        s3dSafety: '✓ 零意外钻孔风险 • Aurea 建筑与工程',
+        bookTag: 'Concierge Multi-Service • 组合预约与通行协议',
+        bookTitle: '一站式组合预约与隐私通行授权',
+        bookSub: '支持实名预约或完全匿名访问：您只需指定现场接待人及坐标即可安排专家上门。',
+        multiSelectTitle: '1. 已选服务组合（点击可添加或移除多项服务）',
+        multiSelectNote: '现场技术勘察后出具正式合并报价',
+        scopeSectionTitle: '2. 各已选服务的具体评估范围',
+        step2Title: '3. 预约日期与时段（60天日历窗口）',
+        agendaOnline: '在线预约',
+        step3Title: '4. 隐私保护、地理坐标与现场接待人信息',
+        anonToggleTitle: '启用匿名保密模式（隐藏业主真实姓名与私人电话）',
+        anonToggleDesc: '工单中将隐藏您的个人身份，仅显示专属 VIP 代号以及现场对接人信息。',
+        fieldAliasLabel: '业主 VIP 代号 / 匿名编号（例如：Villa-01 / VIP-Paiva）*',
+        fieldName: '业主全名 *',
+        fieldNamePh: '例如：陈先生 / Dr. Chen',
+        fieldPhone: '接收方案的 WhatsApp 号码 *',
+        fieldCondo: '别墅区 / 游艇码头 / 私人机库 / 坐标地址 *',
+        fieldCondoPh: '例如：海景一号公馆南门 / 游艇俱乐部 B 码头',
+        fieldContactPerson: '现场对接接待人（专家抵达后联系谁）*',
+        fieldContactPersonPh: '例如：管家王先生 / A栋礼宾台 / 船长李先生',
+        fieldAccessNotes: '门禁坐标、通行密码或抵达指引',
+        fieldAccessNotesPh: '例如：南门报备 Aurea 工程团队，联系管家王先生进入',
+        fieldDetails: '需求详情、面积或特殊要求',
+        fieldDetailsPh: '例如：客厅无味艺术涂装（80平米）+ 竣工精保洁',
+        submitBooking: '确认预约并生成专属通行凭证',
+        sync1: '正在锁定多位专家的 Google 日历时段...',
+        sync2: '正在生成匿名安全令牌与现场坐标...',
+        sync3: '正在连接 WhatsApp 礼宾专线...',
+        wsLive: 'Google Workspace • 权限控制与现场勘察中心',
+        wsTitle: '运营指挥中心、技术勘察清单与合同签约',
+        wsSub: '查看预约坐标、填写各专业现场技术勘察清单（Checklist）以核算报价，并完成电子签约。',
+        wsNewBtn: '+ 新增服务组合',
+        wsFilterAll: '全部预约请求',
+        wsVisitAt: '预约时间',
+        wsContactPoint: '现场接待人：',
+        wsChecklistBtn: '现场技术勘察清单',
+        wsProposalBtn: '商业报价与电子签约',
+        wsSendWa: 'WhatsApp',
+        modalTag: '技术上门已预约 • 编号',
+        modalTitle: '尊享服务组合与通行坐标已登记',
+        modalDesc: '预约编号已生成。点击下方发送至 WhatsApp 礼宾专线以安排专家入场：',
+        modalWaBtn: '通过 WhatsApp 完成确认',
+        modalWsBtn: '打开控制中心与勘察清单',
+        floatBadge: 'VIP 组合与 WhatsApp',
+        footerDesc: '3D BIM 建筑设计、游艇管理、私人航空、防弹车队、高端园林、无味涂装与竣工精保洁。',
+        weekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+        months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        statusAvail: '可预约',
+        statusConsult: '需咨询',
+        statusPrime: '尊享专班',
+        statusSlots: '余2时段',
+        occupied: '已满',
+        chkModalTitle: '专家现场技术勘察清单 (Checklist)',
+        chkModalSub: '由认证专家在现场勘察时填写，作为核算工程量与正式商业报价的核心依据。',
+        chkAreaLabel: '实测面积 / 尺寸 / 数量统计',
+        chkConditionLabel: '技术诊断 / 基层与设备现状评估',
+        chkMaterialsLabel: '所需耗材、涂料 / 配件与专业设备',
+        chkHoursLabel: '预计施工周期与技术团队配置',
+        chkEstimateLabel: '基于勘察清单核算的基础报价',
+        chkSaveBtn: '保存勘察清单并同步至商业报价',
+        chkSavedBadge: '技术勘察清单已完成',
+        propModalTitle: '正式商业报价单与电子签约协议',
+        propStep1: '1. 商业报价编制（基于现场技术勘察清单）',
+        propValueLabel: '合并总投资金额',
+        propPaymentLabel: '付款方式与节点',
+        propDeadlineLabel: '预计交付 / 完工周期',
+        propNdaLabel: '包含保密协议与匿名隐私保护条款 (NDA)',
+        propGenerateBtn: '签发正式报价并开放客户签约',
+        propClientSection: '2. 委托方电子确认与数字签名',
+        propSignLabel: '委托方数字签名（法定全名 / VIP 匿名代号 / 证件号）',
+        propSignPh: '请输入全名或 VIP 代号以正式签署订单',
+        propApproveBtn: '确认订单并完成电子签名',
+        propPrintBtn: '打印 / 保存为 PDF',
+        propSignedBadge: '订单已正式确认并完成电子签署',
+        accessModalTitle: '访问权限控制与操作身份切换',
+        accessModalSub: '可在尊享客户视图（支持完全匿名）与认证专家/管理层视图之间切换。',
+        accessPinLabel: '认证专家 / 礼宾总监访问 PIN 码（演示密码：2026）',
+        accessUnlockBtn: '验证身份权限'
+      },
+      'ja-JP': {
+        brandSub: '3D建築設計・オムニチャネルエコシステム',
+        navHub: '360° オービタルハブ',
+        navWorkspace: 'Workspace + 現地調査・契約',
+        navWorkspaceShort: '管理ハブ',
+        accessBtnLabel: 'アクセス制御',
+        roleAnonClient: 'プライベート顧客（匿名モード）',
+        roleSpecialist: '認定スペシャリスト / 現地調査',
+        roleConcierge: 'コンシェルジュ統括本部',
+        anonBadgeActive: '匿名モード有効 • 個人情報保護中',
+        heroTag: 'クラスA オムニチャネル基盤 • データ駆動型マッチング',
+        heroTitle1: 'あなたと最高峰の認定スペシャリストを結ぶ',
+        heroTitle2: 'インテリジェント・エコシステム。',
+        heroSub: '複数のレジデンス管理やVIPライフスタイルサービスを1回の訪問でまとめてご依頼いただけます。認定スキル・空き状況・位置情報を自動解析します。',
+        hubCenterLabel: 'AUREA CORE',
+        hubCenterSub: '9ハブ • 複数選択対応',
+        hubInstruction: '各衛星アイコンをクリックして詳細を確認し、複数のサービスをプライムパッケージに追加できます',
+        leadSpecialistBadge: '担当チーフスペシャリスト',
+        addBundleBtn: '＋ プライムパッケージに追加',
+        addedBundleBtn: '✓ パッケージに追加済',
+        bundleCounterLabel: '件のサービスを選択中',
+        runEngineBtn: 'AI エンジンで評価',
+        bookVisitBtn: '選択内容を確認して予約',
+        engineTag: 'Aurea Decision Engine • マルチクライテリア解析',
+        engineTitle: 'スペシャリスト最適配置エンジン',
+        engineSub: 'サービス分野とエリアを選択してください。技術スキル適合度、カレンダー空き状況、到着予定時間（ETA）をリアルタイム算出します。',
+        selectVertical: '1. サービス分野 / VIPライフスタイル',
+        selectZone: '2. エリア・対象レジデンス / マリーナ',
+        scanningText: 'スキルマトリクス・Googleカレンダー・位置情報を解析中...',
+        weightSkills: 'スキル・認定資格ウェイト (45%)',
+        weightAvail: 'カレンダー空き状況ウェイト (30%)',
+        weightGeo: '位置情報・到着時間ウェイト (25%)',
+        bestChoiceBadge: 'AI 推奨ベストマッチ',
+        backupBadge: '認定スペシャリスト',
+        matchScoreLabel: 'Aurea マッチスコア',
+        skillsMetricLabel: '専門スキル・認定資格',
+        availNow: 'カレンダー同期済',
+        distanceLabel: '距離',
+        etaLabel: '到着予定',
+        selectSpecialistBtn: 'この専門家をパッケージに追加',
+        s3dBadge: 'インタラクティブ BIM & 建物X線テクノロジー',
+        s3dTitle1: '3D デジタルツイン &',
+        s3dTitle2: '建物配管 X線ビュー',
+        s3dDesc: '360°回転や収納開閉に加え、給排水・ガス・電気配線のX線レイヤーを表示。リフォーム時の配管破損リスクをゼロにします。',
+        s3dCta: '3D配管マッピングをパッケージに追加',
+        s3dRoomsLabel: 'エリア：',
+        roomCozinha: 'グルメキッチン',
+        roomLiving: 'リビング＆バルコニー',
+        roomSuite: 'マスタースイート',
+        roomPlanta: '3D 俯瞰プラン',
+        layerHydraulics: '給排水・ガス配管',
+        layerElectrical: '電気配線・分電盤',
+        layerCabinetsOpen: '収納扉・引き出しを開ける',
+        layerCabinetsClose: '収納扉を閉じる',
+        layerWallsOn: '壁面X線透過：ON',
+        layerWallsOff: '通常壁面表示',
+        legendTitle: 'BIM 技術凡例',
+        legendWater: '給水管（立管・シンク）',
+        legendDrain: '排水・ドレン管',
+        legendGas: 'ガス配管 → コンロ',
+        legendElec: '電線管・分電盤',
+        s3dHint: '🖱️ ドラッグで360°回転 • スクロールでズーム',
+        s3dSafety: '✓ 誤穿孔ゼロの安全性 • Aurea 建築＆エンジニアリング',
+        bookTag: 'Concierge Multi-Service • 複数サービス一括予約',
+        bookTitle: '統合現地調査のご予約・入館プロトコル',
+        bookSub: '実名でのご依頼、またはオーナー様のお名前を伏せた完全匿名モード（現地担当者のみ指定）をお選びいただけます。',
+        multiSelectTitle: '1. パッケージ内の選択サービス（クリックで追加・解除）',
+        multiSelectNote: '現地技術調査後に正式なお見積りを提出',
+        scopeSectionTitle: '2. 選択された各サービスの依頼内容',
+        step2Title: '3. 現地調査の日時選択（60日間カレンダー）',
+        agendaOnline: '予約受付中',
+        step3Title: '4. プライバシー設定・アクセス座標・現地窓口担当者',
+        anonToggleTitle: '匿名モードで依頼する（オーナー様の氏名・電話番号を非公開）',
+        anonToggleDesc: '作業指示書にはVIPコードと現地で対応される担当者様のお名前のみが記載されます。',
+        fieldAliasLabel: 'オーナー様 VIPコード / エイリアス（例：Suite-01）*',
+        fieldName: 'オーナー様お名前（フルネーム）*',
+        fieldNamePh: '例：佐藤 健一',
+        fieldPhone: '提案書送付用 WhatsApp 番号 *',
+        fieldCondo: 'レジデンス名・マリーナ・格納庫・アクセス座標 *',
+        fieldCondoPh: '例：パークレジデンス南ゲート / マリーナ B桟橋',
+        fieldContactPerson: '現地到着時の連絡先・窓口担当者（誰を訪ねるか）*',
+        fieldContactPersonPh: '例：執事 田中様 / A棟コンシェルジュ / 船長 鈴木様',
+        fieldAccessNotes: '入館座標・ゲート暗証番号・到着時の注意事項',
+        fieldAccessNotesPh: '例：南ゲートでAureaエンジニアリングと伝え、田中様をお呼び出しください',
+        fieldDetails: 'ご要望詳細・面積・仕様など',
+        fieldDetailsPh: '例：リビング無臭ファイン塗装（80㎡）＋竣工後クリーニング',
+        submitBooking: '現地調査を予約して入館クレデンシャルを発行',
+        sync1: '担当専門家のGoogleカレンダーを確保中...',
+        sync2: '匿名トークンと現場座標をWorkspaceへ生成中...',
+        sync3: 'WhatsAppコンシェルジュへ接続中...',
+        wsLive: 'Google Workspace • アクセス制御・技術調査ハブ',
+        wsTitle: 'オペレーション司令センター・現地調査・契約管理',
+        wsSub: '入館座標付きの訪問管理、専門分野別の技術調査チェックリスト入力、および電子契約締結を行います。',
+        wsNewBtn: '＋ 新規パッケージ依頼',
+        wsFilterAll: 'すべての依頼',
+        wsVisitAt: '訪問予定：',
+        wsContactPoint: '現地窓口担当者：',
+        wsChecklistBtn: '技術調査チェックリスト',
+        wsProposalBtn: '提案書・電子署名',
+        wsSendWa: 'WhatsApp',
+        modalTag: '現地調査予約完了 • 受付番号',
+        modalTitle: 'プライムパッケージと入館座標が登録されました',
+        modalDesc: '受付番号が発行されました。入館手配のためWhatsAppへ内容をお送りください：',
+        modalWaBtn: 'WhatsAppで送信して完了',
+        modalWsBtn: '管理ハブ・チェックリストを開く',
+        floatBadge: 'VIP パッケージ & WhatsApp',
+        footerDesc: '3D BIM建築設計、ヨット管理、プライベート航空、防弾車両ケア、造園、無臭塗装、竣工後ハウスキーピング。',
+        weekdays: ['日', '月', '火', '水', '木', '金', '土'],
+        months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        statusAvail: '予約可能',
+        statusConsult: '要相談',
+        statusPrime: 'プライム枠',
+        statusSlots: '残り2枠',
+        occupied: '予約済',
+        chkModalTitle: '現地技術調査チェックリスト',
+        chkModalSub: '現地調査時に専門家が記入し、正確なお見積りと商業提案書の根拠となります。',
+        chkAreaLabel: '実測面積・寸法・数量',
+        chkConditionLabel: '技術診断・下地および設備の現状',
+        chkMaterialsLabel: '必要資材・塗料・交換部品・機材',
+        chkHoursLabel: '想定工期・技術スタッフ編成',
+        chkEstimateLabel: 'チェックリストに基づく基本見積額',
+        chkSaveBtn: 'チェックリストを保存して提案書へ反映',
+        chkSavedBadge: '技術調査チェックリスト完了',
+        propModalTitle: '商業提案書および電子契約合意書',
+        propStep1: '1. 提案書作成（技術調査チェックリストに基づく算出）',
+        propValueLabel: '合計お見積り金額',
+        propPaymentLabel: 'お支払い条件',
+        propDeadlineLabel: '納期・完了予定',
+        propNdaLabel: '秘密保持および匿名プライバシー条項（NDA）を含める',
+        propGenerateBtn: '正式提案書を発行して電子署名を有効化',
+        propClientSection: '2. 発注者様の電子承認・デジタル署名',
+        propSignLabel: '発注者様デジタル署名（お名前 / VIPコード / ID）',
+        propSignPh: '注文を確定するためにお名前またはVIPコードを入力してください',
+        propApproveBtn: '注文を確定して電子署名する',
+        propPrintBtn: '印刷 / PDF保存',
+        propSignedBadge: '注文確定・電子署名完了',
+        accessModalTitle: 'アクセス制御・操作プロファイル切替',
+        accessModalSub: '顧客ビュー（匿名モード対応）とスペシャリスト／管理者ビューを切り替えます。',
+        accessPinLabel: '専門家 / コンシェルジュ用 PIN（デモ: 2026）',
+        accessUnlockBtn: 'アクセスを認証'
+      },
+      'ar-AE': {
+        brandSub: 'العمارة ثلاثية الأبعاد والمنظومة الشاملة',
+        navHub: 'المركز المداري 360°',
+        navWorkspace: 'Workspace + المعاينة والعقود',
+        navWorkspaceShort: 'مركز التحكم',
+        accessBtnLabel: 'التحكم بالوصول',
+        roleAnonClient: 'عميل خاص (وضع مجهول الهوية)',
+        roleSpecialist: 'أخصائي معتمد / معاينة فنية',
+        roleConcierge: 'إدارة الكونسيرج',
+        anonBadgeActive: 'الوضع المجهول نشط • هوية المالك محمية بالكامل',
+        heroTag: 'منصة شاملة للنخبة • قرارات مدعومة بالبيانات',
+        heroTitle1: 'المنظومة الذكية التي تصلك بـ',
+        heroTitle2: 'أفضل الخبراء المعتمدين للنخبة.',
+        heroSub: 'ادمج عدة خدمات سكنية وأسلوب حياة فاخر في زيارة فنية واحدة. يقوم محركنا بتقييم المهارات المعتمدة والتوافر الفوري والموقع الجغرافي لكل خدمة.',
+        hubCenterLabel: 'AUREA CORE',
+        hubCenterSub: '9 مراكز • باقة متعددة',
+        hubInstruction: 'انقر على الأقمار المدارية لاستعراض وإضافة عدة خدمات إلى باقة النخبة الخاصة بك',
+        leadSpecialistBadge: 'الأخصائي المسؤول',
+        addBundleBtn: '+ إضافة إلى باقة النخبة',
+        addedBundleBtn: '✓ مُضاف في الباقة',
+        bundleCounterLabel: 'خدمة/خدمات في الباقة',
+        runEngineBtn: 'تقييم في محرك AI',
+        bookVisitBtn: 'مراجعة الباقة والحجز',
+        engineTag: 'Aurea Decision Engine • خوارزمية متعددة المعايير',
+        engineTitle: 'التخصيص الذكي للخبراء',
+        engineSub: 'اختر التخصص وموقعك. يحسب النظام في الوقت الفعلي توافق المهارات وتوافر التقويم والقرب الجغرافي (ETA).',
+        selectVertical: '1. قطاع الخدمة / أسلوب الحياة الفاخر',
+        selectZone: '2. موقعك الجغرافي / المجمع السكني أو المرسى',
+        scanningText: 'جاري تحليل مصفوفة المهارات وتقويم Google والموقع الجغرافي...',
+        weightSkills: 'وزن المهارات والشهادات (45%)',
+        weightAvail: 'وزن توافر المواعيد (30%)',
+        weightGeo: 'وزن الموقع الجغرافي والوصول (25%)',
+        bestChoiceBadge: 'القرار الموصى به من الذكاء الاصطناعي',
+        backupBadge: 'خبير معتمد',
+        matchScoreLabel: 'نسبة التوافق Aurea',
+        skillsMetricLabel: 'المهارات والشهادات الفنية',
+        availNow: 'التقويم متزامن',
+        distanceLabel: 'المسافة',
+        etaLabel: 'وقت الوصول المتوقع',
+        selectSpecialistBtn: 'إضافة الخبير إلى الباقة والحجز',
+        s3dBadge: 'تقنية BIM والأشعة السينية التفاعلية للمباني',
+        s3dTitle1: 'التوأم الرقمي 3D و',
+        s3dTitle2: 'الأشعة السينية للمبنى',
+        s3dDesc: 'استعرض الغرف، افتح الخزائن، وفعّل طبقة الأشعة السينية لتمديدات المياه والغاز والكهرباء قبل أي أعمال ترميم.',
+        s3dCta: 'إضافة المسح ثلاثي الأبعاد للباقة',
+        s3dRoomsLabel: 'المساحات:',
+        roomCozinha: 'المطبخ الفاخر',
+        roomLiving: 'الصالة والشرفة',
+        roomSuite: 'الجناح الرئيسي',
+        roomPlanta: 'مخطط علوي 3D',
+        layerHydraulics: 'المياه والغاز',
+        layerElectrical: 'الشبكة الكهربائية',
+        layerCabinetsOpen: 'فتح الخزائن والأدراج',
+        layerCabinetsClose: 'إغلاق الخزائن',
+        layerWallsOn: 'جدران الأشعة: مفعّل',
+        layerWallsOff: 'جدران صلبة',
+        legendTitle: 'دليل BIM الفني',
+        legendWater: 'المياه الباردة (العمود / الحوض)',
+        legendDrain: 'الصرف الصحي والتصريف',
+        legendGas: 'خط الغاز ← الموقد',
+        legendElec: 'الأنابيب الكهربائية ولوحة القواطع',
+        s3dHint: '🖱️ اسحب للتدوير 360° • استخدم العجلة للتكبير',
+        s3dSafety: '✓ حماية كاملة من الثقب العرضي • أوريا للعمارة والهندسة',
+        bookTag: 'Concierge Multi-Service • الزيارة الفنية وبروتوكول الدخول',
+        bookTitle: 'الحجز المتكامل وإحداثيات الوصول',
+        bookSub: 'اختر التعريف بالاسم أو الوضع المجهول بالكامل مع تحديد الشخص المسؤول عن استقبال الأخصائي في الموقع فقط.',
+        multiSelectTitle: '1. الخدمات المختارة في الباقة (انقر للإضافة أو الإزالة)',
+        multiSelectNote: 'عرض سعر موحد بعد المعاينة الفنية',
+        scopeSectionTitle: '2. نطاق العمل لكل خدمة مختارة',
+        step2Title: '3. تاريخ ووقت الزيارة (نافذة 60 يوماً)',
+        agendaOnline: 'متاح الآن',
+        step3Title: '4. التحكم بالخصوصية، الإحداثيات وجهة الاتصال في الموقع',
+        anonToggleTitle: 'طلب الخدمة في الوضع المجهول (حماية هوية المالك بالكامل)',
+        anonToggleDesc: 'يبقى اسمك ورقم هاتفك مخفيين في أمر العمل. أدخل فقط رمزاً مستعاراً والشخص المطلوب مقابلته في الموقع.',
+        fieldAliasLabel: 'الرمز المستعار للمالك (مثال: Villa-01 / VIP-Paiva) *',
+        fieldName: 'الاسم الكامل للمالك *',
+        fieldNamePh: 'مثال: د. طارق المنصور',
+        fieldPhone: 'رقم واتساب لاستلام العرض *',
+        fieldCondo: 'المجمع / المرسى / حظيرة الطائرات / إحداثيات الوصول *',
+        fieldCondoPh: 'مثال: مجمع الواحة البوابة الجنوبية / مرسى اليخوت رصيف B',
+        fieldContactPerson: 'الشخص المطلوب مقابلته في الموقع لإجراء الزيارة *',
+        fieldContactPersonPh: 'مثال: السيد سامي (مدير المنزل) / أمن البوابة الرئيسية',
+        fieldAccessNotes: 'إحداثيات الدخول، رمز البوابة أو تعليمات الوصول',
+        fieldAccessNotesPh: 'مثال: التعريف كفريق أوريا الهندسي وطلب السيد سامي عند البوابة',
+        fieldDetails: 'تفاصيل الطلب أو المساحة أو المواصفات',
+        fieldDetailsPh: 'مثال: طلاء فاخر بدون رائحة (80 م²) + تنظيف بعد البناء',
+        submitBooking: 'تأكيد الزيارة وإصدار تصريح الدخول',
+        sync1: 'جاري حجز مواعيد الخبراء في تقويم Google...',
+        sync2: 'جاري إنشاء رمز السرية والإحداثيات...',
+        sync3: 'جاري الاتصال بكونسيرج واتساب...',
+        wsLive: 'Google Workspace • التحكم بالوصول والمعاينة الفنية',
+        wsTitle: 'مركز القيادة، المعاينة الفنية والعقود',
+        wsSub: 'إدارة الزيارات مع إحداثيات الوصول، وتعبئة قائمة الفحص الفني (Checklist) لإعداد العرض وتوقيع الطلب رقمياً.',
+        wsNewBtn: '+ باقة / زيارة جديدة',
+        wsFilterAll: 'جميع الطلبات',
+        wsVisitAt: 'زيارة في',
+        wsContactPoint: 'المسؤول في الموقع:',
+        wsChecklistBtn: 'قائمة الفحص الفني (المعاينة)',
+        wsProposalBtn: 'العرض والتوقيع الرقمي',
+        wsSendWa: 'واتساب',
+        modalTag: 'تم حجز الزيارة الفنية • رقم المرجع',
+        modalTitle: 'تم تسجيل باقة النخبة وإحداثيات الوصول',
+        modalDesc: 'تم إنشاء المرجع بنجاح. أرسل الملخص عبر واتساب لتنسيق دخول الفريق:',
+        modalWaBtn: 'إتمام عبر واتساب',
+        modalWsBtn: 'فتح لوحة التحكم وقائمة الفحص',
+        floatBadge: 'باقة VIP وواتساب',
+        footerDesc: 'عمارة 3D BIM، إدارة اليخوت، الطيران الخاص، السيارات المصفحة، الحدائق، الطلاء الفاخر والتنظيف.',
+        weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
+        months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        statusAvail: 'متاح',
+        statusConsult: 'حسب الطلب',
+        statusPrime: 'مناوبة النخبة',
+        statusSlots: 'موعدان',
+        occupied: 'محجوز',
+        chkModalTitle: 'قائمة الفحص الفني للمعاينة الميدانية (Checklist)',
+        chkModalSub: 'يقوم الأخصائي بتعبئتها أثناء الزيارة الفنية لتكون أساساً لحساب التكلفة وإصدار العرض التجاري.',
+        chkAreaLabel: 'المساحة المقاسة / الأبعاد / الكميات',
+        chkConditionLabel: 'التشخيص الفني / حالة الأسطح والمعدات',
+        chkMaterialsLabel: 'المواد والدهانات / القطع والمعدات المطلوبة',
+        chkHoursLabel: 'المدة التقديرية للتنفيذ وحجم الفريق الفني',
+        chkEstimateLabel: 'التكلفة الأساسية المحسوبة من قائمة الفحص',
+        chkSaveBtn: 'حفظ قائمة الفحص وتغذية العرض التجاري',
+        chkSavedBadge: 'تم إكمال قائمة الفحص الفني',
+        propModalTitle: 'العرض التجاري واتفاقية القبول الرقمي',
+        propStep1: '1. إعداد العرض التجاري (بناءً على قائمة الفحص الفني)',
+        propValueLabel: 'إجمالي الاستثمار الموحد',
+        propPaymentLabel: 'شروط الدفع',
+        propDeadlineLabel: 'مدة التنفيذ / التسليم',
+        propNdaLabel: 'تضمين بند السرية وحماية الهوية المجهولة (NDA)',
+        propGenerateBtn: 'إصدار العرض الرسمي وتفعيل التوقيع',
+        propClientSection: '2. الاعتماد والتوقيع الرقمي للعميل',
+        propSignLabel: 'التوقيع الرقمي للعميل (الاسم / الرمز المستعار / الهوية)',
+        propSignPh: 'أدخل الاسم الكامل أو الرمز المستعار لتأكيد الطلب',
+        propApproveBtn: 'تأكيد الطلب والتوقيع رقمياً',
+        propPrintBtn: 'طباعة / حفظ PDF',
+        propSignedBadge: 'تم اعتماد الطلب وتوقيعه رقمياً',
+        accessModalTitle: 'التحكم بالوصول وملف التشغيل',
+        accessModalSub: 'التبديل بين واجهة العميل (مع خيار السرية التامة) وواجهة الأخصائي / الإدارة.',
+        accessPinLabel: 'رمز الدخول للأخصائيين / الإدارة (تجريبي: 2026)',
+        accessUnlockBtn: 'تأكيد الصلاحية'
       }
     };
 
     // =========================================================================
-    // 2. ZONAS DE GEOLOCALIZAÇÃO & 9 VERTICAIS PRIME
+    // 2. ZONAS DE GEOLOCALIZAÇÃO, 9 VERTICAIS PRIME & TEMPLATES DE CHECKLIST
     // =========================================================================
     const GEO_ZONES = [
       { id: 'paiva', name: 'Condomínio Reserva do Paiva • Cabo de Santo Agostinho', factor: 1.0, etaBase: 14 },
@@ -359,6 +1393,76 @@
       { id: 'heliporto', name: 'Heliponto Executivo / Aeroporto Internacional • Hangar VIP', factor: 1.05, etaBase: 15 },
       { id: 'carneiros', name: 'Praia dos Carneiros / Tamandaré • Litoral Sul Prime', factor: 1.55, etaBase: 42 }
     ];
+
+    // Itens técnicos de Checklist por vertical (traduzidos dinamicamente)
+    const CHECKLIST_ITEMS_BY_LANG = {
+      'pt-BR': {
+        pintura: [
+          'Medição a laser de m² (paredes, tetos e pé-direito duplo)',
+          'Teste de umidade e mapeamento de microfissuras / patologias',
+          'Mapeamento de isolamento eletrostático (mármores, obras de arte e marcenaria)',
+          'Definição de acabamento (Fosco Aveludado, Toque de Seda, Velvet ou Cimento Queimado)'
+        ],
+        arquitetura: [
+          'Escaneamento 3D e levantamento de prumadas hidráulicas, gás e elétrica (Raio-X)',
+          'Verificação de quadro elétrico, carga térmica de climatização e luminotécnica',
+          'Conferência de interferências estruturais e vãos de marcenaria'
+        ],
+        yachting: [
+          'Inspeção de espessura de gelcoat, oxidacão e pontos de polimento náutico',
+          'Avaliação de desgaste da madeira teca e vedação de calafetação',
+          'Check-up de casa de máquinas, baterias, bombas de porão e eletrônica'
+        ],
+        housekeeping: [
+          'Mapeamento de superfícies nobres (Mármore Travertino, Metais Dourados, Cristais)',
+          'Identificação de resíduos pós-obra (respingos de tinta, gesso, silicone e poeira fina)',
+          'Definição de protocolo de vapor e assinatura olfativa final'
+        ],
+        automotivo: [
+          'Inspeção de verniz com luz de detalhamento e medição de micragem',
+          'Avaliação de delaminação ou cuidados específicos nos vidros blindados',
+          'Check-up de couro interno, oxi-sanitização e ponto de energia/vaga no subsolo'
+        ],
+        default: [
+          'Levantamento dimensional e técnico completo no local',
+          'Verificação de requisitos de acesso, horários de silêncio e logística do condomínio',
+          'Validação de insumos, equipamentos especiais e equipe técnica necessária'
+        ]
+      },
+      'en-US': {
+        pintura: [
+          'Laser sq ft / m² measurement (walls, ceilings & double-height spaces)',
+          'Moisture testing & micro-crack / substrate pathology mapping',
+          'Electrostatic shielding plan (imported marble, fine art & custom millwork)',
+          'Finish specification (Velvet Matte, Silk Touch, Limewash or Microcement)'
+        ],
+        arquitetura: [
+          '3D As-Built scan & hidden plumbing, gas and electrical riser mapping (X-Ray)',
+          'Breaker panel capacity, HVAC thermal load & lighting layout check',
+          'Structural clearance & custom cabinetry tolerances verification'
+        ],
+        yachting: [
+          'Gelcoat thickness inspection, oxidation & marine polishing assessment',
+          'Teak deck wear evaluation & caulking seam integrity check',
+          'Engine room, battery banks, bilge pumps & navigation electronics check-up'
+        ],
+        housekeeping: [
+          'Noble surface mapping (Travertine Marble, Brushed Brass, Chandeliers)',
+          'Post-construction residue audit (paint specks, plaster, silicone & fine dust)',
+          'Steam sanitization protocol & final olfactory signature selection'
+        ],
+        automotivo: [
+          'Paintwork swirl inspection under detailing light & micron gauge reading',
+          'Armored glass edge & delamination inspection protocol',
+          'Interior leather conditioning, ozone treatment & garage stall logistics'
+        ],
+        default: [
+          'Complete on-site dimensional and technical diagnostic survey',
+          'Verification of gatehouse access rules, quiet hours & condo logistics',
+          'Validation of specialized inputs, equipment & certified crew size'
+        ]
+      }
+    };
 
     const ORBITAL_SERVICES = [
       {
@@ -402,8 +1506,7 @@
             skillScore: 99,
             availScore: 98,
             baseKm: 4.1,
-            nextSlot: 'Hoje • 14:30',
-            calendarId: 'agenda.arquitetura@aureaconcierge.com.br'
+            nextSlot: 'Hoje • 14:30'
           },
           {
             name: 'Arq. Rodrigo Azevedo',
@@ -413,8 +1516,52 @@
             skillScore: 95,
             availScore: 91,
             baseKm: 8.9,
-            nextSlot: 'Amanhã • 10:00',
-            calendarId: 'agenda.interiores@aureaconcierge.com.br'
+            nextSlot: 'Amanhã • 10:00'
+          }
+        ]
+      },
+      {
+        id: 'pintura',
+        labels: { 'pt-BR': 'Pintura Fina', 'en-US': 'Fine Painting', 'es-ES': 'Pintura Fina', 'fr-FR': 'Peinture Fine', 'it-IT': 'Pittura Fine', 'de-DE': 'Feinmalerei', 'zh-CN': '无味艺术涂装', 'ja-JP': '無臭ファイン塗装', 'ar-AE': 'الطلاء الفاخر' },
+        category: 'Acabamento Arquitetônico',
+        title: 'Pintura Residencial Interna & Externa sem Odor',
+        desc: 'Isolamento integral do mobiliário e obras de arte, lixamento com aspiração zero poeira, tintas sem odor e efeitos decorativos contemporâneos.',
+        iconName: 'Paintbrush',
+        color: '#F59E0B',
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+        packages: [
+          {
+            id: 'pintura-refresh',
+            name: 'Refresh de Ambientes (Living / Suítes)',
+            duration: 'Vistoria Técnica (1h)',
+            badge: 'Orçamento Sob Medida',
+            includes: ['Proteção integral de móveis, pisos e luminárias', 'Correção de microfissuras e nivelamento fino', 'Aplicação de tinta premium sem odor (secagem rápida)', 'Entrega com limpeza fina do ambiente']
+          },
+          {
+            id: 'pintura-efeitos',
+            name: 'Parede Assinatura (Velvet / Cimento / Marmorizado)',
+            duration: 'Visita & Amostras (1h)',
+            badge: 'Sob Orçamento',
+            includes: ['Consultoria de paleta integrada ao projeto luminotécnico', 'Aplicação artesanal de efeito decorativo exclusivo', 'Resina protetora hidro-repelente', 'Amostra física aprovada previamente no local']
+          },
+          {
+            id: 'pintura-fachada',
+            name: 'Restauração de Fachada & Muros Externos',
+            duration: 'Inspeção Técnica (1h30)',
+            badge: 'Proposta Detalhada',
+            includes: ['Hidrojateamento controlado e tratamento anti-fungos', 'Selador elastomérico impermeabilizante', 'Pintura externa resistente a maresia e raios UV', 'Cronograma compartilhado no Google Sheets']
+          }
+        ],
+        candidates: [
+          {
+            name: 'Mestre Carlos Eduardo Lima',
+            role: 'Especialista em Acabamento Fino & Texturas',
+            avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=85',
+            certs: ['Airless Zero Poeira', 'Tintas Sem Odor', 'NR-35 Trabalho em Altura'],
+            skillScore: 99,
+            availScore: 96,
+            baseKm: 5.2,
+            nextSlot: 'Hoje • 15:00'
           }
         ]
       },
@@ -459,19 +1606,7 @@
             skillScore: 99,
             availScore: 97,
             baseKm: 3.2,
-            nextSlot: 'Hoje • 16:00',
-            calendarId: 'agenda.yachting@aureaconcierge.com.br'
-          },
-          {
-            name: 'Eng. Lucas Marinho',
-            role: 'Engenheiro Naval & Sistemas Propulsores',
-            avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=85',
-            certs: ['Volvo Penta / MTU / MAN', 'Vistoria Pré-Compra'],
-            skillScore: 96,
-            availScore: 89,
-            baseKm: 9.5,
-            nextSlot: 'Amanhã • 09:00',
-            calendarId: 'agenda.naval@aureaconcierge.com.br'
+            nextSlot: 'Hoje • 16:00'
           }
         ]
       },
@@ -498,13 +1633,6 @@
             duration: 'Avaliação In Loco (1h)',
             badge: 'Sob Orçamento',
             includes: ['Higienização a vapor de estofados, cortinas e colchões', 'Limpeza de vidros altos, lustres e áreas gourmet', 'Organização padrão hotelaria 5 estrelas', 'Checklist de 85 pontos no Google Drive']
-          },
-          {
-            id: 'hk-pre-evento',
-            name: 'Concierge Pré & Pós-Recepção / Eventos',
-            duration: 'Briefing & Visita (1h)',
-            badge: 'Atendimento VIP',
-            includes: ['Preparação impecável do imóvel antes dos convidados', 'Polimento de cristais, prataria e lavabos', 'Restauração completa do ambiente na manhã seguinte', 'Equipe com termo de confidencialidade']
           }
         ],
         candidates: [
@@ -516,8 +1644,7 @@
             skillScore: 100,
             availScore: 95,
             baseKm: 4.9,
-            nextSlot: 'Hoje • 14:00',
-            calendarId: 'agenda.housekeeping@aureaconcierge.com.br'
+            nextSlot: 'Hoje • 14:00'
           }
         ]
       },
@@ -544,13 +1671,6 @@
             duration: 'Inspeção de Frota (1h)',
             badge: 'Plano Customizado',
             includes: ['Atendimento programado na garagem do condomínio', 'Calibragem com nitrogênio e check-up de fluidos/bateria', 'Planilha de controle preventivo no Google Sheets', 'Alerta automático de revisão via WhatsApp']
-          },
-          {
-            id: 'auto-vitrificacao',
-            name: 'Vitrificação Cerâmica & Vidros Blindados',
-            duration: 'Avaliação de Verniz (45min)',
-            badge: 'Sob Orçamento',
-            includes: ['Correção técnica de verniz (polimento fino)', 'Coating cerâmico de alta dureza', 'Cristalização hidrófoba de para-brisa e teto panorâmico', 'Certificado digital no Google Drive']
           }
         ],
         candidates: [
@@ -562,8 +1682,7 @@
             skillScore: 99,
             availScore: 97,
             baseKm: 2.8,
-            nextSlot: 'Hoje • 15:00',
-            calendarId: 'agenda.frota@aureaconcierge.com.br'
+            nextSlot: 'Hoje • 15:00'
           }
         ]
       },
@@ -590,13 +1709,6 @@
             duration: 'Vistoria Botânica (1h)',
             badge: 'Proposta Personalizada',
             includes: ['Visitas quinzenais programadas no Google Calendar', 'Controle preventivo de pragas sem odor', 'Calibração de irrigação automatizada', 'Suporte prioritário via WhatsApp']
-          },
-          {
-            id: 'paisagismo-revitalizacao',
-            name: 'Implantação & Revitalização de Jardim Vertical',
-            duration: 'Visita & Projeto (1h30)',
-            badge: 'Sob Orçamento',
-            includes: ['Substituição e curadoria de espécies nobres', 'Tratamento de substrato e drenagem', 'Check-up de iluminação cênica', 'Garantia botânica assistida']
           }
         ],
         candidates: [
@@ -608,54 +1720,7 @@
             skillScore: 98,
             availScore: 94,
             baseKm: 6.1,
-            nextSlot: 'Amanhã • 08:30',
-            calendarId: 'agenda.paisagismo@aureaconcierge.com.br'
-          }
-        ]
-      },
-      {
-        id: 'pintura',
-        labels: { 'pt-BR': 'Pintura Fina', 'en-US': 'Fine Painting', 'es-ES': 'Pintura Fina', 'fr-FR': 'Peinture Fine', 'it-IT': 'Pittura Fine', 'de-DE': 'Feinmalerei', 'zh-CN': '无味艺术涂装', 'ja-JP': '無臭ファイン塗装', 'ar-AE': 'الطلاء الفاخر' },
-        category: 'Acabamento Arquitetônico',
-        title: 'Pintura Residencial Interna & Externa sem Odor',
-        desc: 'Isolamento integral do mobiliário e obras de arte, lixamento com aspiração zero poeira, tintas sem odor e efeitos decorativos contemporâneos.',
-        iconName: 'Paintbrush',
-        color: '#F59E0B',
-        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
-        packages: [
-          {
-            id: 'pintura-refresh',
-            name: 'Refresh de Ambientes (Living / Suítes)',
-            duration: 'Vistoria Técnica (1h)',
-            badge: 'Orçamento Sob Medida',
-            includes: ['Proteção integral de móveis, pisos e luminárias', 'Correção de microfissuras e nivelamento fino', 'Aplicação de tinta premium sem odor (secagem rápida)', 'Entrega com limpeza fina do ambiente']
-          },
-          {
-            id: 'pintura-efeitos',
-            name: 'Parede Assinatura (Velvet / Cimento / Marmorizado)',
-            duration: 'Visita & Amostras (1h)',
-            badge: 'Sob Orçamento',
-            includes: ['Consultoria de paleta integrada ao projeto luminotécnico', 'Aplicação artesanal de efeito decorativo exclusivo', 'Resina protetora hidro-repelente', 'Amostra física aprovada previamente no local']
-          },
-          {
-            id: 'pintura-fachada',
-            name: 'Restauração de Fachada & Muros Externos',
-            duration: 'Inspeção Técnica (1h30)',
-            badge: 'Proposta Detalhada',
-            includes: ['Hidrojateamento controlado e tratamento anti-fungos', 'Selador elastomérico impermeabilizante', 'Pintura externa resistente a maresia e raios UV', 'Cronograma compartilhado no Google Sheets']
-          }
-        ],
-        candidates: [
-          {
-            name: 'Mestre Carlos Eduardo Lima',
-            role: 'Especialista em Acabamento Fino & Texturas',
-            avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=85',
-            certs: ['Airless Zero Poeira', 'Tintas Sem Odor', 'NR-35 Trabalho em Altura'],
-            skillScore: 97,
-            availScore: 93,
-            baseKm: 7.0,
-            nextSlot: 'Amanhã • 09:30',
-            calendarId: 'agenda.pintura@aureaconcierge.com.br'
+            nextSlot: 'Amanhã • 08:30'
           }
         ]
       },
@@ -675,13 +1740,6 @@
             duration: 'Briefing de Voo (30min)',
             badge: 'Cotação Imediata',
             includes: ['Aeronaves bimotor e jatos homologados RBAC 135', 'Coordenação de plano de voo e heliponto privado', 'Catering VIP a bordo', 'Sigilo absoluto de passageiros']
-          },
-          {
-            id: 'av-detail',
-            name: 'Detailing Aeronáutico & Higienização de Cabine',
-            duration: 'Inspeção no Hangar (1h)',
-            badge: 'Sob Orçamento',
-            includes: ['Produtos certificados para aviação (Boeing/Airbus spec)', 'Hidratação de couro aeronáutico e tratamento de acrílicos', 'Polimento de bordos de ataque', 'Laudo técnico no Google Drive']
           }
         ],
         candidates: [
@@ -693,8 +1751,7 @@
             skillScore: 99,
             availScore: 96,
             baseKm: 7.8,
-            nextSlot: 'Sob Demanda • 45min',
-            calendarId: 'agenda.aviacao@aureaconcierge.com.br'
+            nextSlot: 'Sob Demanda • 45min'
           }
         ]
       },
@@ -714,13 +1771,6 @@
             duration: 'Curadoria de Menu (1h)',
             badge: 'Menu Sob Medida',
             includes: ['Menu autoral em 5 ou 7 tempos com insumos selecionados', 'Serviço completo de mesa, louças e sommelier', 'Cozinha entregue 100% higienizada após o evento', 'Harmonização personalizada com sua adega']
-          },
-          {
-            id: 'chef-adega',
-            name: 'Curadoria, Inventário & Gestão de Adega',
-            duration: 'Visita Técnica (1h30)',
-            badge: 'Sob Orçamento',
-            includes: ['Catalogação digital de rótulos e safras no Google Sheets', 'Controle de temperatura, umidade e janela de consumo', 'Aquisição de rótulos raros sob encomenda', 'Relatório atualizado no Google Drive']
           }
         ],
         candidates: [
@@ -732,8 +1782,7 @@
             skillScore: 98,
             availScore: 92,
             baseKm: 4.5,
-            nextSlot: 'Hoje • 18:00',
-            calendarId: 'agenda.gastronomia@aureaconcierge.com.br'
+            nextSlot: 'Hoje • 18:00'
           }
         ]
       },
@@ -764,8 +1813,7 @@
             skillScore: 99,
             availScore: 95,
             baseKm: 5.4,
-            nextSlot: 'Hoje • 15:30',
-            calendarId: 'agenda.seguranca@aureaconcierge.com.br'
+            nextSlot: 'Hoje • 15:30'
           }
         ]
       }
@@ -774,19 +1822,32 @@
     const INITIAL_BOOKINGS = [
       {
         id: 'AUR-2026-910',
-        clientName: 'Dr. Eduardo & Dra. Camila Montenegro',
-        condo: 'Condomínio Reserva do Paiva • Casa 14',
+        isAnonymous: true,
+        clientAlias: 'VIP-PAIVA-014 (Titular sob Sigilo NDA)',
+        clientName: 'Dr. Eduardo Montenegro',
+        condo: 'Condomínio Reserva do Paiva • Portaria Sul (Casa 14)',
+        contactPerson: 'Sr. Carlos Alberto (Mordomo / Governança)',
+        accessNotes: 'Identificar-se na Guarita Sul como Engenharia Aurea; Sr. Carlos acompanhará a vistoria.',
         phone: '+55 (81) 98709-1982',
-        serviceIds: ['arquitetura', 'housekeeping'],
-        bundleSummary: 'Arquitetura 3D (Arq. Mariana Valença) + Housekeeping Pós-Obra (Beatriz Alencar)',
-        date: '2026-12-02',
+        serviceIds: ['pintura', 'housekeeping'],
+        bundleSummary: 'Pintura Fina (Mestre Carlos Eduardo Lima) + Housekeeping Pós-Obra (Beatriz Alencar)',
+        date: '2026-12-04',
         time: '14:30',
-        details: 'Levantamento 3D BIM + Raio-X Hidráulico/Gás e protocolo pós-obra pronto para morar',
-        status: 'Proposta Emitida',
+        details: 'Pintura sem odor no Living (95m²) + higienização pós-pintura',
+        status: 'Vistoria Concluída',
+        checklist: {
+          completed: true,
+          checkedItems: [0, 1, 2, 3],
+          measuredArea: '95 m² de parede + 42 m² teto pé-direito duplo',
+          surfaceCondition: 'Reboco curado, 3 microfissuras na parede sul, piso em Mármore Travertino exige proteção total',
+          materialsRequired: '3 latas Tinta Acrílica Toque de Seda Zero Odor (Branco Neve), lixadeira orbital com aspiração, filme eletrostático e manta acolchoada',
+          estimatedTimeline: '4 dias úteis • Equipe de 3 especialistas',
+          baseEstimate: 'R$ 14.800,00'
+        },
         proposal: {
-          amount: 'R$ 18.500,00',
-          paymentTerms: '40% na assinatura + 60% na entrega dos modelos 3D e pós-obra',
-          deadline: '15 dias úteis após assinatura',
+          amount: 'R$ 14.800,00',
+          paymentTerms: '40% na assinatura + 60% na entrega final pronta para morar',
+          deadline: '4 dias úteis após assinatura',
           ndaIncluded: true,
           signedBy: '',
           signedAt: ''
@@ -794,22 +1855,35 @@
       },
       {
         id: 'AUR-2026-911',
+        isAnonymous: false,
+        clientAlias: 'Marcelo Albuquerque',
         clientName: 'Marcelo Albuquerque',
-        condo: 'Recife Marina / Cabanga Iate Clube • Pier VIP',
+        condo: 'Recife Marina / Cabanga Iate Clube • Pier VIP B',
+        contactPerson: 'Comte. Jonas (Marinheiro da Embarcação)',
+        accessNotes: 'Acesso autorizado pela administração da Marina; embarcação atracada na vaga B-12.',
         phone: '+55 (81) 98709-1982',
         serviceIds: ['yachting', 'gastronomy'],
         bundleSummary: 'Yachting & Marina (Comte. Felipe Albuquerque) + Chef & Sommelier (Chef Gabriel Vasconcelos)',
-        date: '2026-12-03',
+        date: '2026-12-05',
         time: '10:00',
         details: 'Detailing de iate 68 pés + jantar degustação a bordo',
         status: 'Pedido Firmado',
+        checklist: {
+          completed: true,
+          checkedItems: [0, 1, 2],
+          measuredArea: 'Iate 68 pés • Casco + Flybridge + Deck Teca (48m²)',
+          surfaceCondition: 'Gelcoat com leve oxidação solar a boreste; madeira teca íntegra precisando limpeza e selagem',
+          materialsRequired: 'Composto polidor marítimo, selante cerâmico SiO2 náutico, óleo de teca importado',
+          estimatedTimeline: '2 dias • Equipe Náutica + Chef embarcado',
+          baseEstimate: 'R$ 12.900,00'
+        },
         proposal: {
           amount: 'R$ 12.900,00',
           paymentTerms: '50% na reserva + 50% na conclusão do embarque',
-          deadline: '05/12/2026 • Entrega na Marina',
+          deadline: '06/12/2026 • Entrega na Marina',
           ndaIncluded: true,
           signedBy: 'Marcelo Albuquerque (CPF ***.482.914-**)',
-          signedAt: '02/12/2026 às 10:14'
+          signedAt: '03/12/2026 às 16:20'
         }
       }
     ];
@@ -1029,12 +2103,12 @@
                         className="w-2 h-2 rounded-full animate-pulse"
                         style={{ backgroundColor: focusedService.color }}
                       />
-                      <span>{focusedService.category}</span>
+                      <span>{focusedService.labels[lang] || focusedService.category}</span>
                     </div>
 
                     <div className="absolute bottom-4 left-5 right-5">
                       <h2 className="font-serif-luxury text-2xl font-semibold text-white leading-snug">
-                        {focusedService.title}
+                        {focusedService.labels[lang] || focusedService.title}
                       </h2>
                     </div>
                   </div>
@@ -1544,7 +2618,6 @@
         headboard.position.set(0, 0.68, -1.18);
         suiteGroup.add(headboard);
 
-        // Camadas Raio-X
         const createPipe = (points, colorHex, radius = 0.045) => {
           const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(p[0], p[1], p[2])));
           const geo = new THREE.TubeGeometry(curve, 32, radius, 12, false);
@@ -1837,7 +2910,7 @@
     }
 
     // =========================================================================
-    // 6. APLICAÇÃO PRINCIPAL (MULTI-SERVIÇOS + FORMALIZAÇÃO DE PEDIDO DIGITAL)
+    // 6. APLICAÇÃO PRINCIPAL (I18N TOTAL + CONTROLE ACESSO ANÔNIMO + CHECKLIST VISTORIA)
     // =========================================================================
     function App() {
       const [lang, setLang] = useState('pt-BR');
@@ -1848,19 +2921,28 @@
         document.documentElement.dir = currentLangObj.dir;
       }, [lang, currentLangObj]);
 
-      const t = useMemo(() => UI_TEXT[lang] || UI_TEXT['pt-BR'], [lang]);
+      // Garante que qualquer um dos 9 idiomas carregue 100% das chaves sem fallback quebrado
+      const t = useMemo(() => {
+        return UI_TEXT[lang] ? { ...UI_TEXT['en-US'], ...UI_TEXT[lang] } : UI_TEXT['pt-BR'];
+      }, [lang]);
+
+      // Controle de Acesso / Perfil de Operação ('client_anon' | 'specialist' | 'concierge')
+      const [userRole, setUserRole] = useState('client_anon');
+      const [showAccessModal, setShowAccessModal] = useState(false);
+      const [pinInput, setPinInput] = useState('');
+      const [pendingRole, setPendingRole] = useState('specialist');
 
       const [activeTab, setActiveTab] = useState('orbital');
-      const [focusedServiceId, setFocusedServiceId] = useState('arquitetura');
-      const [selectedBundleIds, setSelectedBundleIds] = useState(['arquitetura']);
+      const [focusedServiceId, setFocusedServiceId] = useState('pintura');
+      const [selectedBundleIds, setSelectedBundleIds] = useState(['pintura']);
 
       const [assignedSpecialists, setAssignedSpecialists] = useState({
         arquitetura: 'Arq. Mariana Valença',
+        pintura: 'Mestre Carlos Eduardo Lima',
         yachting: 'Comte. Felipe Albuquerque',
         housekeeping: 'Beatriz Alencar',
         automotivo: 'Rafael Monteiro',
         paisagismo: 'Eng. Henrique Vasconcellos',
-        pintura: 'Mestre Carlos Eduardo Lima',
         aviation: 'Cmte. Alexandre Siqueira',
         gastronomy: 'Chef Gabriel Vasconcelos',
         security: 'Eng. Thiago Cavalcanti'
@@ -1868,11 +2950,11 @@
 
       const [selectedPackagesMap, setSelectedPackagesMap] = useState({
         arquitetura: 'arq-projeto-interiores',
+        pintura: 'pintura-refresh',
         yachting: 'yacht-detail',
         housekeeping: 'hk-pos-obra',
         automotivo: 'auto-detail',
         paisagismo: 'paisagismo-pontual',
-        pintura: 'pintura-refresh',
         aviation: 'av-charter',
         gastronomy: 'chef-dinner',
         security: 'sec-auditoria'
@@ -1882,11 +2964,15 @@
       const [weekOffset, setWeekOffset] = useState(0);
       const [bookingTime, setBookingTime] = useState('14:30');
 
+      // Controle de Anonimato e Coordenadas de Acesso
+      const [isAnonymousMode, setIsAnonymousMode] = useState(true);
+      const [clientAlias, setClientAlias] = useState('VIP-PAIVA-08');
       const [clientName, setClientName] = useState('');
       const [clientPhone, setClientPhone] = useState('');
       const [condoAddress, setCondoAddress] = useState('');
+      const [contactPersonOnSite, setContactPersonOnSite] = useState('');
+      const [accessNotes, setAccessNotes] = useState('');
       const [serviceDetails, setServiceDetails] = useState('');
-      const [scentPreference, setScentPreference] = useState('White Tea & Mediterranean Fig');
 
       const [isSyncing, setIsSyncing] = useState(false);
       const [syncStep, setSyncStep] = useState(0);
@@ -1894,7 +2980,75 @@
       const [confirmedModal, setConfirmedModal] = useState(null);
       const [workspaceFilter, setWorkspaceFilter] = useState('all');
 
-      // Estado do Modal de Formalização Comercial & Aceite Digital
+      // Estado do Modal de Checklist Técnico de Vistoria
+      const [activeChecklistOrderId, setActiveChecklistOrderId] = useState(null);
+      const [chkCheckedIndices, setChkCheckedIndices] = useState([0, 1, 2]);
+      const [chkArea, setChkArea] = useState('');
+      const [chkCondition, setChkCondition] = useState('');
+      const [chkMaterials, setChkMaterials] = useState('');
+      const [chkTimeline, setChkTimeline] = useState('');
+      const [chkEstimate, setChkEstimate] = useState('');
+
+      const activeChecklistOrder = useMemo(
+        () => bookingsList.find((b) => b.id === activeChecklistOrderId) || null,
+        [bookingsList, activeChecklistOrderId]
+      );
+
+      const currentChecklistTemplate = useMemo(() => {
+        if (!activeChecklistOrder) return [];
+        const primarySrvId = activeChecklistOrder.serviceIds[0] || 'pintura';
+        const langDict = CHECKLIST_ITEMS_BY_LANG[lang] || CHECKLIST_ITEMS_BY_LANG['en-US'];
+        return langDict[primarySrvId] || langDict.default;
+      }, [activeChecklistOrder, lang]);
+
+      const openChecklistModal = (order) => {
+        setActiveChecklistOrderId(order.id);
+        setChkCheckedIndices(order.checklist?.checkedItems || [0, 1]);
+        setChkArea(order.checklist?.measuredArea || '85 m²');
+        setChkCondition(order.checklist?.surfaceCondition || '');
+        setChkMaterials(order.checklist?.materialsRequired || '');
+        setChkTimeline(order.checklist?.estimatedTimeline || '3 dias úteis');
+        setChkEstimate(order.checklist?.baseEstimate || 'R$ 12.500,00');
+      };
+
+      const handleToggleChecklistItem = (idx) => {
+        setChkCheckedIndices((prev) =>
+          prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
+        );
+      };
+
+      const handleSaveChecklist = (e) => {
+        e.preventDefault();
+        if (!activeChecklistOrderId) return;
+        setBookingsList((prev) =>
+          prev.map((item) => {
+            if (item.id !== activeChecklistOrderId) return item;
+            return {
+              ...item,
+              status: item.proposal?.signedBy ? 'Pedido Firmado' : 'Vistoria Concluída',
+              checklist: {
+                completed: true,
+                checkedItems: chkCheckedIndices,
+                measuredArea: chkArea,
+                surfaceCondition: chkCondition,
+                materialsRequired: chkMaterials,
+                estimatedTimeline: chkTimeline,
+                baseEstimate: chkEstimate
+              },
+              proposal: {
+                ...(item.proposal || {}),
+                amount: chkEstimate || item.proposal?.amount || 'R$ 15.000,00',
+                paymentTerms: item.proposal?.paymentTerms || '40% na assinatura + 60% na conclusão',
+                deadline: chkTimeline || item.proposal?.deadline || '5 dias úteis',
+                ndaIncluded: true
+              }
+            };
+          })
+        );
+        setActiveChecklistOrderId(null);
+      };
+
+      // Estado do Modal de Proposta Comercial & Aceite Digital
       const [activeProposalOrderId, setActiveProposalOrderId] = useState(null);
       const [propAmount, setPropAmount] = useState('R$ 24.800,00');
       const [propPayment, setPropPayment] = useState('40% na assinatura + 60% na entrega final');
@@ -1909,9 +3063,9 @@
 
       const openProposalModal = (order) => {
         setActiveProposalOrderId(order.id);
-        setPropAmount(order.proposal?.amount || 'R$ 22.500,00');
+        setPropAmount(order.checklist?.baseEstimate || order.proposal?.amount || 'R$ 18.500,00');
         setPropPayment(order.proposal?.paymentTerms || '40% na assinatura + 60% na entrega');
-        setPropDeadline(order.proposal?.deadline || '15 dias úteis');
+        setPropDeadline(order.checklist?.estimatedTimeline || order.proposal?.deadline || '10 dias úteis');
         setPropNda(order.proposal?.ndaIncluded ?? true);
         setClientSignatureInput(order.proposal?.signedBy || '');
       };
@@ -1957,6 +3111,26 @@
             };
           })
         );
+      };
+
+      const handleSwitchRole = (targetRole) => {
+        if (targetRole === 'client_anon') {
+          setUserRole('client_anon');
+          setShowAccessModal(false);
+          return;
+        }
+        setPendingRole(targetRole);
+        setPinInput('2026');
+        setShowAccessModal(true);
+      };
+
+      const handleUnlockRole = (e) => {
+        e.preventDefault();
+        if (pinInput.trim() === '2026') {
+          setUserRole(pendingRole);
+          setShowAccessModal(false);
+          setActiveTab('workspace');
+        }
       };
 
       const extendedDays = useMemo(() => {
@@ -2048,7 +3222,8 @@
 
       const handleBookSubmit = (e) => {
         e.preventDefault();
-        if (!clientName.trim() || !clientPhone.trim() || !condoAddress.trim()) return;
+        if (!condoAddress.trim() || !contactPersonOnSite.trim()) return;
+        if (!isAnonymousMode && (!clientName.trim() || !clientPhone.trim())) return;
 
         setIsSyncing(true);
         setSyncStep(1);
@@ -2064,19 +3239,22 @@
 
           const newItem = {
             id: `AUR-2026-${Math.floor(920 + Math.random() * 75)}`,
-            clientName: clientName.trim(),
+            isAnonymous: isAnonymousMode,
+            clientAlias: isAnonymousMode
+              ? `${clientAlias.trim() || 'VIP-ANON'} (Identidade Protegida)`
+              : clientName.trim(),
+            clientName: isAnonymousMode ? 'Titular sob Sigilo (Modo Anônimo)' : clientName.trim(),
             condo: condoAddress.trim(),
-            phone: clientPhone.trim(),
+            contactPerson: contactPersonOnSite.trim(),
+            accessNotes: accessNotes.trim() || 'Coordenadas confirmadas via Concierge',
+            phone: isAnonymousMode ? 'Canal Criptografado / Via Interlocutor' : clientPhone.trim(),
             serviceIds: [...selectedBundleIds],
             bundleSummary: summaryParts.join(' + '),
             date: bookingDate,
             time: bookingTime,
-            details:
-              serviceDetails.trim() ||
-              (selectedBundleIds.includes('housekeeping')
-                ? `Olfativo: ${scentPreference}`
-                : 'Visita técnica integrada & orçamento sob medida'),
+            details: serviceDetails.trim() || 'Vistoria técnica diagnóstica & checklist in loco',
             status: 'Visita Agendada',
+            checklist: null,
             proposal: null
           };
 
@@ -2091,16 +3269,28 @@
         const lines = [
           `*AUREA CONCIERGE [${lang.toUpperCase()}] | PROTOCOLO PRIME*`,
           `Protocolo: *${item.id}* (${item.serviceIds.length} serviço(s))`,
-          `Status: *${item.status}*`,
+          `Privacidade: *${item.isAnonymous ? 'MODO ANÔNIMO (SIGILO)' : 'IDENTIFICAÇÃO NOMINAL'}*`,
           `------------------------------------`,
-          `*Contratante:* ${item.clientName}`,
-          `*WhatsApp:* ${item.phone}`,
-          `*Local / Marina / Condomínio:* ${item.condo}`,
+          `*Titular / Alias:* ${item.clientAlias}`,
+          `*Local / Coordenadas:* ${item.condo}`,
+          `*Procurar no Local:* ${item.contactPerson}`,
+          `*Instruções de Acesso:* ${item.accessNotes}`,
           `*Serviços & Especialistas:*`,
-          `• ${item.bundleSummary.split(' + ').join('\n• ')}`,
+          `• ${item.bundleSummary.split(' + ').join('
+• ')}`,
           `*Data & Horário:* ${item.date.split('-').reverse().join('/')} às ${item.time}`,
           `*Detalhes:* ${item.details}`
         ];
+
+        if (item.checklist?.completed) {
+          lines.push(
+            `------------------------------------`,
+            `*CHECKLIST TÉCNICO DE VISTORIA CONCLUÍDO*`,
+            `• Área/Medição: ${item.checklist.measuredArea}`,
+            `• Diagnóstico: ${item.checklist.surfaceCondition}`,
+            `• Base Calculada: *${item.checklist.baseEstimate}*`
+          );
+        }
 
         if (item.proposal) {
           lines.push(
@@ -2115,7 +3305,8 @@
           );
         }
 
-        return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+        return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('
+'))}`;
       };
 
       const filteredBookings = useMemo(() => {
@@ -2125,14 +3316,9 @@
 
       return (
         <div className="min-h-screen bg-[#080A0D] text-[#F5F3EF] font-sans-clean selection:bg-[#D4AF37] selection:text-[#080A0D] overflow-x-hidden">
-          {/* BARRA GLOBAL DE IDIOMAS */}
+          {/* BARRA SUPERIOR: SELETOR DE 9 IDIOMAS (i18n) + CONTROLE DE ACESSO */}
           <div className="bg-[#050709] border-b border-white/10 py-2 px-4" dir="ltr">
-            <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-              <div className="hidden md:flex items-center gap-2 text-[11px] text-neutral-400 shrink-0">
-                <LucideIcon name="Globe" className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span className="uppercase tracking-widest font-semibold text-[#E8D595]">Global Edition</span>
-              </div>
-
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
                 {LANGUAGES.map((item) => {
                   const isActive = lang === item.id;
@@ -2150,11 +3336,24 @@
                     >
                       <span className="text-sm leading-none">{item.flag}</span>
                       <span className="font-mono text-[10px] text-[#D4AF37] font-bold">{item.id}</span>
-                      <span className="hidden sm:inline text-neutral-300">• {item.nationality}</span>
+                      <span className="hidden md:inline text-neutral-300">• {item.nationality}</span>
                     </button>
                   );
                 })}
               </div>
+
+              {/* Botão de Controle de Acesso / Perfil */}
+              <button
+                onClick={() => setShowAccessModal(true)}
+                className="px-3 py-1 rounded-lg bg-[#12161F] hover:bg-[#19202D] border border-[#D4AF37]/40 text-[11px] text-[#E8D595] font-semibold flex items-center gap-1.5 shrink-0 transition-all"
+              >
+                <LucideIcon name="Lock" className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>
+                  {userRole === 'client_anon' && t.roleAnonClient}
+                  {userRole === 'specialist' && t.roleSpecialist}
+                  {userRole === 'concierge' && t.roleConcierge}
+                </span>
+              </button>
             </div>
           </div>
 
@@ -2176,7 +3375,7 @@
                       AUREA CONCIERGE
                     </span>
                     <span className="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">
-                      Omnichannel
+                      {lang}
                     </span>
                   </div>
                   <p className="text-[10px] text-[#D4AF37]/85 tracking-wide">
@@ -2216,7 +3415,7 @@
                         : 'text-neutral-400 hover:text-white'
                     }`}
                   >
-                    <LucideIcon name="FileCheck2" className="w-4 h-4" />
+                    <LucideIcon name="ClipboardCheck" className="w-4 h-4" />
                     <span className="hidden sm:inline">{t.navWorkspace}</span>
                     <span className="sm:hidden">{t.navWorkspaceShort}</span>
                     <span className="px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500/20 text-emerald-300">
@@ -2228,7 +3427,7 @@
             </div>
           </header>
 
-          {/* ABA 1: HUB ORBITAL + MOTOR DE DECISÃO IA + 3D BIM + AGENDAMENTO MULTI-SERVIÇOS */}
+          {/* ABA 1: HUB ORBITAL + MOTOR DE DECISÃO IA + 3D BIM + AGENDAMENTO COM ANONIMATO */}
           {activeTab === 'orbital' && (
             <main>
               <OrbitalConstellationHub
@@ -2260,7 +3459,7 @@
                 }}
               />
 
-              {/* BOOKING HUB MULTI-SERVIÇOS */}
+              {/* BOOKING HUB MULTI-SERVIÇOS + MODO ANÔNIMO & COORDENADAS */}
               <section id="booking-hub" className="py-20 bg-[#0A0D12]">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="text-center mb-10">
@@ -2335,7 +3534,7 @@
                       </div>
                     </div>
 
-                    {/* PASSO 2: ESCOPO POR SERVIÇO SELECIONADO */}
+                    {/* PASSO 2: ESCOPO POR SERVIÇO */}
                     <div className="space-y-4">
                       <label className="block text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
                         {t.scopeSectionTitle}
@@ -2357,7 +3556,9 @@
                                     className="w-2.5 h-2.5 rounded-full"
                                     style={{ backgroundColor: srv.color }}
                                   />
-                                  <h4 className="text-sm font-bold text-white">{srv.title}</h4>
+                                  <h4 className="text-sm font-bold text-white">
+                                    {srv.labels[lang] || srv.title}
+                                  </h4>
                                 </div>
                                 <span className="text-xs text-emerald-400 font-medium">
                                   {t.leadSpecialistBadge}: <strong>{specName}</strong>
@@ -2513,45 +3714,116 @@
                       </div>
                     </div>
 
-                    {/* PASSO 4: DADOS DO TITULAR */}
+                    {/* PASSO 4: CONTROLE DE PRIVACIDADE (MODO ANÔNIMO) & COORDENADAS DE VISITA */}
                     <div className="space-y-4 pt-2 border-t border-white/10">
                       <label className="block text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
                         {t.step3Title}
                       </label>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {/* Interruptor de Anonimato VIP */}
+                      <div
+                        onClick={() => setIsAnonymousMode((v) => !v)}
+                        className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start justify-between gap-4 ${
+                          isAnonymousMode
+                            ? 'bg-emerald-500/10 border-emerald-400/50'
+                            : 'bg-[#080A0D] border-white/15'
+                        }`}
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+                            <LucideIcon name="EyeOff" className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <p className="text-xs sm:text-sm font-bold text-white">{t.anonToggleTitle}</p>
+                            <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">{t.anonToggleDesc}</p>
+                          </div>
+                        </div>
+                        <span
+                          className={`px-3 py-1 rounded-full text-[11px] font-bold shrink-0 ${
+                            isAnonymousMode
+                              ? 'bg-emerald-500 text-[#051B11]'
+                              : 'bg-white/10 text-neutral-400'
+                          }`}
+                        >
+                          {isAnonymousMode ? 'ON' : 'OFF'}
+                        </span>
+                      </div>
+
+                      {isAnonymousMode ? (
                         <div>
-                          <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldName}</label>
+                          <label className="block text-xs text-emerald-300 font-semibold mb-1.5">
+                            {t.fieldAliasLabel}
+                          </label>
                           <input
                             type="text"
                             required
-                            value={clientName}
-                            onChange={(e) => setClientName(e.target.value)}
-                            placeholder={t.fieldNamePh}
+                            value={clientAlias}
+                            onChange={(e) => setClientAlias(e.target.value)}
+                            placeholder="VIP-PAIVA-08"
+                            className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-emerald-500/40 text-sm font-mono text-emerald-300 focus:outline-none focus:border-emerald-400"
+                          />
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldName}</label>
+                            <input
+                              type="text"
+                              required
+                              value={clientName}
+                              onChange={(e) => setClientName(e.target.value)}
+                              placeholder={t.fieldNamePh}
+                              className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldPhone}</label>
+                            <input
+                              type="tel"
+                              required
+                              value={clientPhone}
+                              onChange={(e) => setClientPhone(e.target.value)}
+                              placeholder="+55 (81) 98709-1982"
+                              className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldCondo}</label>
+                          <input
+                            type="text"
+                            required
+                            value={condoAddress}
+                            onChange={(e) => setCondoAddress(e.target.value)}
+                            placeholder={t.fieldCondoPh}
                             className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldPhone}</label>
+                          <label className="block text-xs text-[#E8D595] font-semibold mb-1.5">
+                            {t.fieldContactPerson}
+                          </label>
                           <input
-                            type="tel"
+                            type="text"
                             required
-                            value={clientPhone}
-                            onChange={(e) => setClientPhone(e.target.value)}
-                            placeholder="+55 (81) 98709-1982"
-                            className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                            value={contactPersonOnSite}
+                            onChange={(e) => setContactPersonOnSite(e.target.value)}
+                            placeholder={t.fieldContactPersonPh}
+                            className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-[#D4AF37]/40 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldCondo}</label>
+                        <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldAccessNotes}</label>
                         <input
                           type="text"
-                          required
-                          value={condoAddress}
-                          onChange={(e) => setCondoAddress(e.target.value)}
-                          placeholder={t.fieldCondoPh}
+                          value={accessNotes}
+                          onChange={(e) => setAccessNotes(e.target.value)}
+                          placeholder={t.fieldAccessNotesPh}
                           className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
                         />
                       </div>
@@ -2566,22 +3838,6 @@
                           className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
                         />
                       </div>
-
-                      {selectedBundleIds.includes('housekeeping') && (
-                        <div>
-                          <label className="block text-xs text-neutral-400 mb-1.5">{t.fieldScent}</label>
-                          <select
-                            value={scentPreference}
-                            onChange={(e) => setScentPreference(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
-                          >
-                            <option value="White Tea & Mediterranean Fig">White Tea & Mediterranean Fig</option>
-                            <option value="Oud Wood & Warm Amber">Oud Wood & Warm Amber</option>
-                            <option value="Orange Blossom & Rosemary">Orange Blossom & Rosemary</option>
-                            <option value="Hypoallergenic Fragrance-Free">Hypoallergenic Fragrance-Free</option>
-                          </select>
-                        </div>
-                      )}
                     </div>
 
                     <button
@@ -2613,7 +3869,7 @@
             </main>
           )}
 
-          {/* ABA 2: PAINEL OPERACIONAL GOOGLE WORKSPACE + FORMALIZAÇÃO DE PEDIDO DIGITAL */}
+          {/* ABA 2: PAINEL OPERACIONAL WORKSPACE + CHECKLIST TÉCNICO + CONTRATOS */}
           {activeTab === 'workspace' && (
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
@@ -2657,7 +3913,7 @@
               <div className="space-y-4">
                 {filteredBookings.map((item) => {
                   const isSigned = Boolean(item.proposal?.signedBy);
-                  const hasProposal = Boolean(item.proposal);
+                  const hasChecklist = Boolean(item.checklist?.completed);
 
                   return (
                     <div
@@ -2671,13 +3927,18 @@
                           <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-[#D4AF37]/15 text-[#D4AF37]">
                             {item.id}
                           </span>
+                          {item.isAnonymous && (
+                            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30 font-semibold">
+                              🔒 Anônimo
+                            </span>
+                          )}
                           <span
                             className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
                               isSigned
                                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                                : hasProposal
-                                ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
-                                : 'bg-sky-500/15 text-sky-300'
+                                : hasChecklist
+                                ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40'
+                                : 'bg-amber-500/15 text-amber-300'
                             }`}
                           >
                             {isSigned ? `✓ ${item.status}` : `● ${item.status}`}
@@ -2687,17 +3948,29 @@
                           </span>
                         </div>
 
-                        <h3 className="text-lg font-bold text-white">{item.clientName}</h3>
+                        <h3 className="text-lg font-bold text-white">
+                          {item.isAnonymous ? item.clientAlias : item.clientName}
+                        </h3>
                         <p className="text-xs text-neutral-300">📍 {item.condo}</p>
+                        <p className="text-xs text-emerald-300 font-semibold">
+                          👤 {t.wsContactPoint} {item.contactPerson}
+                        </p>
                         <p className="text-xs text-[#E8D595] font-medium">{item.bundleSummary}</p>
-                        <p className="text-xs text-neutral-400">{item.details}</p>
 
-                        {hasProposal && (
-                          <div className="mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs">
+                        {hasChecklist && (
+                          <div className="mt-2 p-3 rounded-xl bg-[#080A0D] border border-sky-500/30 text-xs space-y-1">
+                            <p className="text-sky-300 font-bold">
+                              ✓ Checklist Técnico: {item.checklist.measuredArea} • Base: {item.checklist.baseEstimate}
+                            </p>
+                            <p className="text-neutral-400">{item.checklist.surfaceCondition}</p>
+                          </div>
+                        )}
+
+                        {item.proposal && (
+                          <div className="pt-2 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs">
                             <span className="text-white font-bold">
                               Proposta: <span className="text-[#D4AF37]">{item.proposal.amount}</span>
                             </span>
-                            <span className="text-neutral-400">{item.proposal.paymentTerms}</span>
                             {isSigned && (
                               <span className="text-emerald-400 font-semibold">
                                 ✍️ Firmado por: {item.proposal.signedBy} ({item.proposal.signedAt})
@@ -2708,6 +3981,14 @@
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button
+                          onClick={() => openChecklistModal(item)}
+                          className="px-4 py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-sky-300 font-bold text-xs flex items-center gap-2 transition-all"
+                        >
+                          <LucideIcon name="ClipboardList" className="w-4 h-4" />
+                          <span>{t.wsChecklistBtn}</span>
+                        </button>
+
                         <button
                           onClick={() => openProposalModal(item)}
                           className="px-4 py-3 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/50 text-[#E8D595] font-bold text-xs flex items-center gap-2 transition-all"
@@ -2733,7 +4014,129 @@
             </main>
           )}
 
-          {/* MODAL DE PROPOSTA COMERCIAL & TERMO DE ACEITE DIGITAL (CONTRATO FIRMADO) */}
+          {/* MODAL 1: CHECKLIST TÉCNICO DE VISTORIA IN LOCO (PARA EMBASAR ORÇAMENTO) */}
+          {activeChecklistOrder && (
+            <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+              <div className="bg-[#12161F] border border-sky-400/50 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+                <button
+                  onClick={() => setActiveChecklistOrderId(null)}
+                  className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-neutral-400 hover:text-white"
+                >
+                  <LucideIcon name="X" className="w-5 h-5" />
+                </button>
+
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400">
+                  AUREA ENGINEERING • PROTOCOLO {activeChecklistOrder.id}
+                </span>
+                <h3 className="font-serif-luxury text-2xl font-semibold text-white mt-1">
+                  {t.chkModalTitle}
+                </h3>
+                <p className="text-xs text-neutral-400 mt-1">{t.chkModalSub}</p>
+
+                <div className="mt-4 p-3.5 rounded-2xl bg-[#080A0D] border border-white/10 text-xs space-y-1">
+                  <p className="text-white font-bold">{activeChecklistOrder.bundleSummary}</p>
+                  <p className="text-emerald-300">
+                    👤 {t.wsContactPoint} <strong>{activeChecklistOrder.contactPerson}</strong> • 📍 {activeChecklistOrder.condo}
+                  </p>
+                </div>
+
+                <form onSubmit={handleSaveChecklist} className="mt-5 space-y-4">
+                  {/* Itens Verificados em Campo */}
+                  <div className="space-y-2">
+                    {currentChecklistTemplate.map((itemLabel, idx) => {
+                      const checked = chkCheckedIndices.includes(idx);
+                      return (
+                        <label
+                          key={idx}
+                          onClick={() => handleToggleChecklistItem(idx)}
+                          className={`p-3 rounded-xl border cursor-pointer flex items-center gap-3 text-xs transition-all ${
+                            checked
+                              ? 'bg-sky-500/15 border-sky-400/50 text-white font-medium'
+                              : 'bg-[#080A0D] border-white/10 text-neutral-400'
+                          }`}
+                        >
+                          <span
+                            className={`w-5 h-5 rounded flex items-center justify-center font-bold shrink-0 ${
+                              checked ? 'bg-sky-400 text-[#080A0D]' : 'bg-white/10 text-transparent'
+                            }`}
+                          >
+                            ✓
+                          </span>
+                          <span>{itemLabel}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs text-neutral-400 mb-1">{t.chkAreaLabel}</label>
+                      <input
+                        type="text"
+                        required
+                        value={chkArea}
+                        onChange={(e) => setChkArea(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-neutral-400 mb-1">{t.chkHoursLabel}</label>
+                      <input
+                        type="text"
+                        required
+                        value={chkTimeline}
+                        onChange={(e) => setChkTimeline(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-neutral-400 mb-1">{t.chkConditionLabel}</label>
+                    <input
+                      type="text"
+                      required
+                      value={chkCondition}
+                      onChange={(e) => setChkCondition(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-neutral-400 mb-1">{t.chkMaterialsLabel}</label>
+                    <input
+                      type="text"
+                      required
+                      value={chkMaterials}
+                      onChange={(e) => setChkMaterials(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-[#D4AF37] font-bold mb-1">{t.chkEstimateLabel}</label>
+                    <input
+                      type="text"
+                      required
+                      value={chkEstimate}
+                      onChange={(e) => setChkEstimate(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl bg-[#080A0D] border border-[#D4AF37]/50 text-base font-bold text-[#D4AF37] focus:outline-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-[#080A0D] font-bold text-sm flex items-center justify-center gap-2 shadow-lg"
+                  >
+                    <LucideIcon name="ClipboardCheck" className="w-4 h-4" />
+                    <span>{t.chkSaveBtn}</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL 2: PROPOSTA COMERCIAL & TERMO DE ACEITE DIGITAL */}
           {activeProposalOrder && (
             <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
               <div
@@ -2747,7 +4150,6 @@
                   <LucideIcon name="X" className="w-5 h-5" />
                 </button>
 
-                {/* Cabeçalho Formal do Documento */}
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/15">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
@@ -2757,7 +4159,7 @@
                       {t.propModalTitle}
                     </h3>
                     <p className="text-xs text-neutral-400 mt-0.5">
-                      Responsável Técnico: Eng° Produção Alan Gondim • WhatsApp: {OFFICIAL_WHATSAPP_DISPLAY}
+                      Designed by Eng° Produção Alan Gondim • WhatsApp: {OFFICIAL_WHATSAPP_DISPLAY}
                     </p>
                   </div>
 
@@ -2768,25 +4170,33 @@
                   )}
                 </div>
 
-                {/* Dados do Contratante e Escopo */}
                 <div className="mt-5 bg-[#080A0D] border border-white/10 rounded-2xl p-4 space-y-2 text-xs">
                   <div className="flex justify-between gap-2">
-                    <span className="text-neutral-400">Contratante Titular:</span>
-                    <span className="font-bold text-white text-right">{activeProposalOrder.clientName}</span>
+                    <span className="text-neutral-400">Contratante / Código VIP:</span>
+                    <span className="font-bold text-white text-right">
+                      {activeProposalOrder.isAnonymous ? activeProposalOrder.clientAlias : activeProposalOrder.clientName}
+                    </span>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-neutral-400">Ativo / Localização:</span>
+                    <span className="text-neutral-400">Local / Coordenadas:</span>
                     <span className="text-neutral-200 text-right">{activeProposalOrder.condo}</span>
                   </div>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-neutral-400">{t.wsContactPoint}</span>
+                    <span className="text-emerald-300 font-semibold text-right">{activeProposalOrder.contactPerson}</span>
+                  </div>
+                  {activeProposalOrder.checklist?.completed && (
+                    <div className="pt-2 border-t border-white/10 text-sky-300">
+                      ✓ Base Técnica Vistoriada: {activeProposalOrder.checklist.measuredArea} ({activeProposalOrder.checklist.surfaceCondition})
+                    </div>
+                  )}
                   <div className="pt-2 border-t border-white/10">
-                    <span className="text-neutral-400 block mb-1">Escopo & Especialistas Designados:</span>
                     <p className="text-[#E8D595] font-medium leading-relaxed">
                       {activeProposalOrder.bundleSummary}
                     </p>
                   </div>
                 </div>
 
-                {/* Etapa 1: Definição Comercial pela Empresa */}
                 <div className="mt-6 space-y-4">
                   <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
                     {t.propStep1}
@@ -2853,7 +4263,6 @@
                   </div>
                 </div>
 
-                {/* Etapa 2: Aceite Digital & Assinatura do Contratante */}
                 <form onSubmit={handleSignContract} className="mt-6 pt-5 border-t border-white/15 space-y-4">
                   <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-400">
                     {t.propClientSection}
@@ -2894,7 +4303,7 @@
                       className="py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#071A0E] font-bold text-xs sm:text-sm flex items-center justify-center gap-2"
                     >
                       <LucideIcon name="MessageSquare" className="w-4 h-4" />
-                      <span>Enviar via WhatsApp</span>
+                      <span>WhatsApp</span>
                     </a>
                   </div>
                 </form>
@@ -2902,7 +4311,82 @@
             </div>
           )}
 
-          {/* MODAL DE CONFIRMAÇÃO DE AGENDAMENTO */}
+          {/* MODAL 3: CONTROLE DE ACESSO (CLIENTE ANÔNIMO / ESPECIALISTA / CONCIERGE) */}
+          {showAccessModal && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="bg-[#131720] border border-[#D4AF37]/50 rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+                <button
+                  onClick={() => setShowAccessModal(false)}
+                  className="absolute top-5 right-5 text-neutral-400 hover:text-white"
+                >
+                  <LucideIcon name="X" className="w-5 h-5" />
+                </button>
+                <h3 className="font-serif-luxury text-2xl font-semibold text-white">{t.accessModalTitle}</h3>
+                <p className="text-xs text-neutral-400 mt-1">{t.accessModalSub}</p>
+
+                <div className="mt-5 space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchRole('client_anon')}
+                    className={`w-full p-3.5 rounded-xl border text-left text-xs font-bold flex items-center justify-between ${
+                      userRole === 'client_anon'
+                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
+                        : 'bg-[#080A0D] border-white/10 text-white'
+                    }`}
+                  >
+                    <span>🔒 {t.roleAnonClient}</span>
+                    <span>{userRole === 'client_anon' ? '✓' : '→'}</span>
+                  </button>
+
+                  <form onSubmit={handleUnlockRole} className="pt-3 border-t border-white/10 space-y-3">
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPendingRole('specialist')}
+                        className={`p-2.5 rounded-xl border text-xs font-semibold ${
+                          pendingRole === 'specialist'
+                            ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#E8D595]'
+                            : 'bg-[#080A0D] border-white/10 text-neutral-400'
+                        }`}
+                      >
+                        🛠️ {t.roleSpecialist}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPendingRole('concierge')}
+                        className={`p-2.5 rounded-xl border text-xs font-semibold ${
+                          pendingRole === 'concierge'
+                            ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#E8D595]'
+                            : 'bg-[#080A0D] border-white/10 text-neutral-400'
+                        }`}
+                      >
+                        👑 {t.roleConcierge}
+                      </button>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] text-neutral-400 mb-1">{t.accessPinLabel}</label>
+                      <input
+                        type="password"
+                        value={pinInput}
+                        onChange={(e) => setPinInput(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#080A0D] border border-white/15 text-sm text-white font-mono"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full py-3 rounded-xl bg-[#D4AF37] text-[#080A0D] font-bold text-xs"
+                    >
+                      {t.accessUnlockBtn}
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL 4: CONFIRMAÇÃO DE AGENDAMENTO */}
           {confirmedModal && (
             <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
               <div className="bg-[#131720] border border-[#D4AF37]/50 rounded-3xl max-w-lg w-full p-7 shadow-2xl relative">
@@ -2920,9 +4404,11 @@
                   {t.modalDesc} <strong className="text-emerald-400" dir="ltr">{OFFICIAL_WHATSAPP_DISPLAY}</strong>
                 </p>
 
-                <div className="mt-4 p-3.5 rounded-xl bg-[#080A0D] border border-white/10 text-xs text-neutral-200 space-y-1">
-                  <p className="font-bold text-[#D4AF37]">{confirmedModal.clientName}</p>
-                  <p className="text-neutral-300">{confirmedModal.bundleSummary}</p>
+                <div className="mt-4 p-3.5 rounded-xl bg-[#080A0D] border border-white/10 text-xs text-neutral-200 space-y-1.5">
+                  <p className="font-bold text-[#D4AF37]">{confirmedModal.clientAlias}</p>
+                  <p className="text-emerald-300">👤 {t.wsContactPoint} {confirmedModal.contactPerson}</p>
+                  <p className="text-neutral-300">📍 {confirmedModal.condo}</p>
+                  <p className="text-neutral-400">{confirmedModal.bundleSummary}</p>
                 </div>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
